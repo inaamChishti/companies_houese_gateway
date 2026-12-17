@@ -15,14 +15,19 @@ class AccountsPackageService
 
     public function build(FilingDraft $draft): string
     {
-        if (! $draft->approved_snapshot || ! $draft->snapshot_hash) {
-            throw new RuntimeException('An approved immutable snapshot is required before XML envelope preparation.');
+        if (! app(FilingSnapshotService::class)->verify($draft)) {
+            throw new RuntimeException('Approved snapshot is missing or its SHA-256 integrity check failed.');
         }
         if (! $draft->ixbrl_path || ! Storage::disk('local')->exists($draft->ixbrl_path)) {
             throw new RuntimeException('Generated iXBRL file is missing.');
         }
         if (! data_get($draft->ixbrl_validation, 'passed')) {
             throw new RuntimeException('A passing Arelle validation result is required before XML envelope preparation.');
+        }
+        $ixbrlAbsolutePath = Storage::disk('local')->path($draft->ixbrl_path);
+        $validatedFileHash = (string) data_get($draft->ixbrl_validation, 'file_sha256');
+        if (! $validatedFileHash || ! hash_equals($validatedFileHash, hash_file('sha256', $ixbrlAbsolutePath))) {
+            throw new RuntimeException('The iXBRL file changed after Arelle validation. Re-run validation before packaging.');
         }
         if (! $draft->company_auth_code || ! preg_match('/^[A-Za-z0-9]{6,8}$/', $draft->company_auth_code)) {
             throw new RuntimeException('A valid 6–8 character company authentication code must be saved in disclosures.');
@@ -37,8 +42,8 @@ class AccountsPackageService
         $authValue = strtolower(trim((string) ($xmlConfig['test_auth_value'] ?? '')));
         $email = trim((string) ($xmlConfig['test_email'] ?? ''));
         $packageReference = trim((string) ($xmlConfig['test_package_reference'] ?? '0012'));
-        if (! preg_match('/^[A-Za-z0-9]{11}$/', $presenterId)) {
-            throw new RuntimeException('CH_XML_TEST_PRESENTER_ID must be the 11-character test Presenter ID issued by Companies House.');
+        if (! preg_match('/^(?:[0-9]{11}|E[0-9]{10})$/', $presenterId)) {
+            throw new RuntimeException('CH_XML_TEST_PRESENTER_ID must be an 11-digit legacy ID or an E followed by 10 digits.');
         }
         if (! preg_match('/^[a-f0-9]{32}$/', $authValue)) {
             throw new RuntimeException('CH_XML_TEST_AUTH_VALUE must be the 32-character lowercase MD5 value supplied for the test presenter.');
@@ -46,8 +51,8 @@ class AccountsPackageService
         if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new RuntimeException('A valid CH_XML_TEST_EMAIL is required.');
         }
-        if ($packageReference === '') {
-            throw new RuntimeException('A Companies House package reference is required. Test guidance specifies 0012.');
+        if ($packageReference !== '0012') {
+            throw new RuntimeException('Companies House test submissions must use package reference 0012.');
         }
 
         if (! preg_match('/^[0-9]{1,12}$/', (string) $draft->company_number)) {
@@ -63,14 +68,16 @@ class AccountsPackageService
         }
 
         $ixbrl = Storage::disk('local')->get($draft->ixbrl_path);
-        if (strlen(base64_encode($ixbrl)) > 1200000) {
-            throw new RuntimeException('The base64-encoded iXBRL attachment exceeds the current 1.2 million character filing limit.');
+        if (strlen(base64_encode($ixbrl)) > 30000000) {
+            throw new RuntimeException('The base64-encoded iXBRL attachment exceeds the FormSubmission-v2-11 XSD maximum length.');
         }
 
-        $submissionNumber = $draft->gateway_submission_number
-            ?: strtoupper(substr(hash('sha256', $draft->id.'|'.$draft->snapshot_hash), 0, 6));
-        $transactionId = $draft->gateway_transaction_id
-            ?: (string) ((int) floor(microtime(true) * 1000));
+        do {
+            $submissionNumber = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        } while (FilingDraft::where('gateway_submission_number', $submissionNumber)->exists());
+        do {
+            $transactionId = (string) ((int) floor(microtime(true) * 1000)).str_pad((string) random_int(0, 999), 3, '0', STR_PAD_LEFT);
+        } while (FilingDraft::where('gateway_transaction_id', $transactionId)->exists());
 
         $formSubmission = $this->buildFormSubmission($draft, $ixbrl, $submissionNumber, $packageReference, $xmlConfig);
         $this->validateFormSubmission($formSubmission, $schemaPath);
@@ -105,7 +112,7 @@ class AccountsPackageService
         $this->appendText($document, $header, 'CompanyAuthenticationCode', (string) $draft->company_auth_code);
         $this->appendText($document, $header, 'PackageReference', $packageReference);
         $this->appendText($document, $header, 'Language', 'EN');
-        $this->appendText($document, $header, 'FormIdentifier', 'Accounts');
+        $this->appendText($document, $header, 'FormIdentifier', 'AA');
         $this->appendText($document, $header, 'SubmissionNumber', $submissionNumber);
 
         $contactName = trim((string) ($config['test_contact_name'] ?? ''));
@@ -160,7 +167,7 @@ class AccountsPackageService
         $root->appendChild($header);
         $details = $document->createElementNS(self::GOVTALK_NAMESPACE, 'MessageDetails');
         $header->appendChild($details);
-        $this->appendText($document, $details, 'Class', 'Accounts');
+        $this->appendText($document, $details, 'Class', 'AA');
         $this->appendText($document, $details, 'Qualifier', 'request');
         $this->appendText($document, $details, 'Function', 'submit');
         $this->appendText($document, $details, 'Transformation', 'XML');

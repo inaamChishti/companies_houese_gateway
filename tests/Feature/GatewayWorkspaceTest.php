@@ -45,6 +45,25 @@ class GatewayWorkspaceTest extends TestCase
             ->assertOk();
     }
 
+    public function test_admin_can_manage_accountant_reviewer_permissions_and_accountant_can_open_taxonomy_register(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin)
+            ->get(route('admin.accountant-reviewers.index'))
+            ->assertOk()
+            ->assertSee('Accountant reviewers');
+
+        $reviewer = User::factory()->create();
+        $this->put(route('admin.users.accountant-reviewer', $reviewer), ['is_accountant' => 1])
+            ->assertRedirect();
+        $this->assertTrue($reviewer->fresh()->is_accountant);
+
+        $this->actingAs($reviewer->fresh())
+            ->get(route('admin.taxonomy-mappings.index'))
+            ->assertOk()
+            ->assertSee('Taxonomy mapping register');
+    }
+
     public function test_admin_settings_encrypt_api_credentials_at_rest(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));

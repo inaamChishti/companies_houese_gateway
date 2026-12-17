@@ -21,8 +21,8 @@
 <div><small>{{ str_replace('_',' ',ucfirst($period)) }}</small>
 @if(!$screen['complete'])<strong>Incomplete</strong>
 @else
-<strong>{{ $screen['met'] }} of 3 tests met ? {{ $screen['eligible'] ? 'Size tests met' : 'Size tests not met' }}</strong>
-<div class="page-subtitle">Turnover: ?{{ number_format($screen['checks']['turnover']['value']) }} / ?{{ number_format($screen['checks']['turnover']['limit']) }} ? Assets: ?{{ number_format($screen['checks']['assets']['value']) }} / ?{{ number_format($screen['checks']['assets']['limit']) }} ? Employees: {{ $screen['checks']['employees']['value'] }} / {{ $screen['checks']['employees']['limit'] }}</div>
+<strong>{{ $screen['met'] }} of 3 tests met &middot; {{ $screen['eligible'] ? 'Size tests met' : 'Size tests not met' }}</strong>
+<div class="page-subtitle">Turnover: &pound;{{ number_format($screen['checks']['turnover']['value']) }} / &pound;{{ number_format($screen['checks']['turnover']['limit']) }} &middot; Assets: &pound;{{ number_format($screen['checks']['assets']['value']) }} / &pound;{{ number_format($screen['checks']['assets']['limit']) }} &middot; Employees: {{ $screen['checks']['employees']['value'] }} / {{ $screen['checks']['employees']['limit'] }}</div>
 @endif</div>
 @endforeach
 </div>
@@ -63,9 +63,9 @@
 </div>
 @if($draft->ixbrl_validation)<div class="module-alert {{ data_get($draft->ixbrl_validation,'passed') ? 'success' : 'warning' }}">Arelle: {{ data_get($draft->ixbrl_validation,'engine') }} · {{ data_get($draft->ixbrl_validation,'passed') ? 'Passed' : 'Not passed' }}<pre>{{ data_get($draft->ixbrl_validation,'output',implode(' ',data_get($draft->ixbrl_validation,'errors',[]))) }}</pre></div>@endif
 @endif
-<div class="module-section-title gateway-section"><div><h2>5. Local package and simulated gateway</h2><p>No external Companies House filing is performed by these actions.</p></div></div>
+<div class="module-section-title gateway-section"><div><h2>5. GovTalk XML envelope and simulated gateway</h2><p>FormSubmission-v2-11 is schema-validated locally. No external Companies House filing is performed by these actions.</p></div></div>
 @if($draft->ixbrl_path && data_get($draft->ixbrl_validation,'passed'))
-<div class="module-actions"><form method="POST" action="{{ route('filings.package',$draft) }}">@csrf<button class="module-button" type="submit">Build local XML/IXBRL package</button></form>
+<div class="module-actions"><form method="POST" action="{{ route('filings.package',$draft) }}">@csrf<button class="module-button" type="submit">Build test-mode GovTalk envelope</button></form>
 @if($draft->package_path)<form method="POST" action="{{ route('filings.simulated-submit',$draft) }}">@csrf<button class="module-button secondary" type="submit">Create simulated submission</button></form>@endif</div>
 @endif
 @if($submissions->isNotEmpty())
@@ -73,7 +73,7 @@
 @foreach($submissions as $submission)<tr><td>{{ $submission->submission_reference }}</td><td>{{ strtoupper($submission->mode) }}</td><td>{{ strtoupper($submission->status) }}</td><td>{{ $submission->poll_count }}</td><td>{{ $submission->updated_at?->format('d M Y H:i') }}</td><td>@if(!in_array($submission->status,['accepted','rejected','failed']))<form method="POST" action="{{ route('filings.submissions.poll',[$draft,$submission]) }}">@csrf<button class="module-button secondary" type="submit">Poll simulation</button></form>@endif</td></tr>@foreach($submission->events as $event)<tr><td colspan="6">{{ $event->created_at?->format('d M Y H:i:s') }} · {{ $event->from_status ?? 'created' }} → {{ $event->to_status }} · {{ $event->message }}</td></tr>@endforeach @endforeach
 </tbody></table></div>
 @endif
-<div class="module-warning">A simulated “accepted” status is only an internal test result. It is not a Companies House acceptance, and this package is not yet confirmed as the official GovTalk XML envelope.</div>
+<div class="result-grid"><div><small>Gateway submission number</small><strong>{{ $draft->gateway_submission_number ?? "Not prepared" }}</strong></div><div><small>Gateway transaction ID</small><strong>{{ $draft->gateway_transaction_id ?? "Not prepared" }}</strong></div><div><small>XML package SHA-256</small><strong>{{ $draft->package_hash ? substr($draft->package_hash,0,16)."?" : "Not prepared" }}</strong></div></div><div class="module-warning">The GovTalk envelope follows the TIS structure and its FormSubmission-v2-11 body passed the published XSD. The envelope itself has not been validated against a separate GovTalk envelope XSD or accepted by the official gateway. A simulated ?accepted? status is not a Companies House acceptance.</div>
 </div>
 <div class="module-card draft-list"><div class="module-section-title"><div><h2>Change history</h2><p>Application-level append-only audit entries.</p></div></div>
 @if($changes->isEmpty())<div class="empty-module">No edits recorded.</div>@else<div class="table-wrap"><table class="module-table"><thead><tr><th>Action</th><th>User</th><th>Time</th></tr></thead><tbody>@foreach($changes as $change)<tr><td>{{ strtoupper($change->action) }}</td><td>{{ $change->user?->name ?? 'Deleted user' }}</td><td>{{ $change->created_at?->format('d M Y H:i:s') }}</td></tr>@endforeach</tbody></table></div>@endif

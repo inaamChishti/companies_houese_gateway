@@ -13,14 +13,16 @@ class IxbrlGenerationService
         if (! app(FilingSnapshotService::class)->verify($draft)) {
             throw new RuntimeException('Approved snapshot is missing or its SHA-256 integrity check failed.');
         }
+
         $snapshot = $draft->approved_snapshot;
         $mappings = collect($snapshot['taxonomy_mappings'] ?? [])->keyBy('field_code');
         if ($mappings->isEmpty()) {
             throw new RuntimeException('Snapshot contains no approved taxonomy mapping register.');
         }
+
         $schemaRef = config('services.companies_house.taxonomy_schema');
         if (! filled($schemaRef)) {
-            throw new RuntimeException('Configure COMPANIES_HOUSE_TAXONOMY_SCHEMA with the exact official schema URI before generating iXBRL.');
+            throw new RuntimeException('Configure COMPANIES_HOUSE_TAXONOMY_SCHEMA with the Companies House accepted FRS 102 entry point.');
         }
 
         $values = $snapshot['figures'] ?? [];
@@ -37,58 +39,81 @@ class IxbrlGenerationService
                 || ! preg_match('/^([A-Za-z_][A-Za-z0-9_.-]*):([A-Za-z_][A-Za-z0-9_.-]*)$/', (string) ($mapping['qname'] ?? ''), $match)
                 || ! in_array($mapping['sign_rule'] ?? null, ['positive', 'negative', 'as_reported'], true)
                 || ! in_array($mapping['context_type'] ?? null, ['instant', 'duration'], true)
-                || ! in_array($mapping['unit'] ?? null, ['GBP', 'pure'], true)
-                || ! empty($mapping['dimensions'])) {
+                || ! in_array($mapping['unit'] ?? null, ['GBP', 'pure'], true)) {
                 throw new RuntimeException('Mapping '.$mapping['field_code'].' has not passed QName, sign, context and unit checks.');
             }
-            if (isset($prefixes[$match[1]]) && $prefixes[$match[1]] !== $mapping['namespace']) {
-                throw new RuntimeException('QName prefix '.$match[1].' maps to multiple namespaces.');
+
+            $this->addPrefix($prefixes, $match[1], $mapping['namespace'] ?? null);
+            foreach ($this->normaliseDimensions($mapping['dimensions'] ?? null) as $dimension) {
+                foreach (['dimension', 'member'] as $part) {
+                    if (! preg_match('/^([A-Za-z_][A-Za-z0-9_.-]*):([A-Za-z_][A-Za-z0-9_.-]*)$/', (string) ($dimension[$part] ?? ''), $dimensionMatch)) {
+                        throw new RuntimeException('Invalid '.$part.' QName in mapping '.$mapping['field_code'].'.');
+                    }
+                    $this->addPrefix($prefixes, $dimensionMatch[1], $dimension['namespace'] ?? $mapping['namespace'] ?? null);
+                }
             }
-            $prefixes[$match[1]] = $mapping['namespace'];
             $taxonomyVersions[] = $mapping['taxonomy_version'] ?? null;
         }
+
         if (count(array_unique($taxonomyVersions)) !== 1 || in_array(null, $taxonomyVersions, true)) {
             throw new RuntimeException('All approved mappings must use the same confirmed taxonomy version.');
         }
 
-        $namespaceAttrs = ' xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:iso4217="http://www.xbrl.org/2003/iso4217"';
+        $identityNameMapping = $mappings->get('company_name');
+        $identityNumberMapping = $mappings->get('company_number');
+        foreach (['company_name' => $identityNameMapping, 'company_number' => $identityNumberMapping] as $identityField => $mapping) {
+            if (! $mapping || ($mapping['status'] ?? null) !== 'APPROVED'
+                || ! in_array($mapping['context_type'] ?? null, ['instant', 'duration'], true)) {
+                throw new RuntimeException('Approved taxonomy mapping is required for '.$identityField.'.');
+            }
+        }
+
+        $namespaceAttrs = ' xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:iso4217="http://www.xbrl.org/2003/iso4217"';
         foreach ($prefixes as $prefix => $namespace) {
             $namespaceAttrs .= ' xmlns:'.e($prefix).'="'.e($namespace).'"';
         }
 
+        $company = $snapshot['company'];
+        $nameContext = $this->contextId($identityNameMapping, 'current_year');
+        $numberContext = $this->contextId($identityNumberMapping, 'current_year');
         $facts = '';
+
         foreach ($values as $field => $periodValues) {
             $mapping = $mappings->get($field);
             if (! $mapping) {
                 throw new RuntimeException('No approved taxonomy mapping exists for '.$field.'.');
             }
+
             foreach (['current_year', 'previous_year'] as $period) {
                 $value = data_get($periodValues, $period);
                 if (! is_numeric($value)) {
                     throw new RuntimeException('Missing numeric '.$period.' value for '.$field.'.');
                 }
-                $context = $mapping['context_type'] === 'instant'
-                    ? ($period === 'current_year' ? 'current_instant' : 'previous_instant')
-                    : ($period === 'current_year' ? 'current_duration' : 'previous_duration');
+
+                $context = $this->contextId($mapping, $period);
                 $unit = $mapping['unit'] === 'pure' ? 'pure' : 'GBP';
                 $number = (int) $value;
-                $negative = $mapping['sign_rule'] === 'negative'
-                    ? $number > 0
-                    : ($mapping['sign_rule'] === 'as_reported' && $number < 0);
+                $negative = match ($mapping['sign_rule']) {
+                    'negative' => $number !== 0,
+                    'as_reported' => $number < 0,
+                    default => false,
+                };
                 $sign = $negative ? ' sign="-"' : '';
                 $facts .= '<ix:nonFraction name="'.e($mapping['qname']).'" contextRef="'.$context.'" unitRef="'.$unit.'" decimals="0"'.$sign.'>'.abs($number).'</ix:nonFraction>';
             }
         }
 
-        $company = $snapshot['company'];
         $header = '<ix:header><ix:references><link:schemaRef xlink:type="simple" xlink:href="'.e($schemaRef).'" /></ix:references><ix:resources>'
-            .$this->contexts($snapshot)
+            .$this->contexts($snapshot, $mappings)
             .'<xbrli:unit id="GBP"><xbrli:measure>iso4217:GBP</xbrli:measure></xbrli:unit>'
             .'<xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>'
             .'</ix:resources></ix:header>';
-        $body = '<h1>'.e($company['name']).'</h1><p>Company number: '.e($company['number']).'</p>'
-            .'<p>Development draft. Narrative statutory disclosure tagging and visual rendering require further review.</p>'.$facts;
-        $html = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+
+        $body = '<h1><ix:nonNumeric name="'.e($identityNameMapping['qname']).'" contextRef="'.$nameContext.'">'.e($company['name']).'</ix:nonNumeric></h1>'
+            .'<p>Company number: <ix:nonNumeric name="'.e($identityNumberMapping['qname']).'" contextRef="'.$numberContext.'">'.e($company['number']).'</ix:nonNumeric></p>'
+            .'<p>Development draft. Statutory narrative disclosures and final visual presentation still require mapping and review.</p>'.$facts;
+
+        $html = '<?xml version="1.0"?>'."\n"
             .'<html'.$namespaceAttrs.'><head><title>Micro-entity accounts draft</title><meta charset="UTF-8" /></head><body>'.$header.$body.'</body></html>';
 
         $relative = 'filings/'.$draft->id.'/accounts-'.$draft->snapshot_hash.'.xhtml';
@@ -105,7 +130,42 @@ class IxbrlGenerationService
         return $relative;
     }
 
-    private function contexts(array $snapshot): string
+    private function addPrefix(array &$prefixes, string $prefix, ?string $namespace): void
+    {
+        if (! filled($namespace)) {
+            throw new RuntimeException('No namespace URI supplied for QName prefix '.$prefix.'.');
+        }
+        if (isset($prefixes[$prefix]) && $prefixes[$prefix] !== $namespace) {
+            throw new RuntimeException('QName prefix '.$prefix.' maps to multiple namespaces.');
+        }
+        $prefixes[$prefix] = $namespace;
+    }
+
+    private function normaliseDimensions(mixed $dimensions): array
+    {
+        if (! is_array($dimensions) || $dimensions === []) {
+            return [];
+        }
+        if (isset($dimensions['dimension'], $dimensions['member'])) {
+            return [$dimensions];
+        }
+
+        return array_values($dimensions);
+    }
+
+    private function contextId(array $mapping, string $period): string
+    {
+        $prefix = $period === 'current_year' ? 'current' : 'previous';
+        $type = $mapping['context_type'] === 'instant' ? 'instant' : 'duration';
+        $dimensions = $this->normaliseDimensions($mapping['dimensions'] ?? null);
+        if ($dimensions === []) {
+            return $prefix.'_'.$type;
+        }
+
+        return $prefix.'_'.$type.'_d'.substr(hash('sha256', json_encode($dimensions, JSON_UNESCAPED_SLASHES)), 0, 12);
+    }
+
+    private function contexts(array $snapshot, $mappings): string
     {
         $company = e($snapshot['company']['number']);
         $start = e($snapshot['period']['start']);
@@ -115,11 +175,35 @@ class IxbrlGenerationService
         if (! $priorStart || ! $priorEnd) {
             throw new RuntimeException('Comparative period dates are required for iXBRL contexts.');
         }
-        $scheme = 'https://www.gov.uk/government/organisations/companies-house';
 
-        return '<xbrli:context id="current_instant"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>'.$end.'</xbrli:instant></xbrli:period></xbrli:context>'
-            .'<xbrli:context id="previous_instant"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>'.$priorEnd.'</xbrli:instant></xbrli:period></xbrli:context>'
-            .'<xbrli:context id="current_duration"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>'.$start.'</xbrli:startDate><xbrli:endDate>'.$end.'</xbrli:endDate></xbrli:period></xbrli:context>'
-            .'<xbrli:context id="previous_duration"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>'.$priorStart.'</xbrli:startDate><xbrli:endDate>'.$priorEnd.'</xbrli:endDate></xbrli:period></xbrli:context>';
+        $scheme = 'http://www.companieshouse.gov.uk/';
+        $periods = [
+            'current_year' => ['start' => $start, 'end' => $end],
+            'previous_year' => ['start' => $priorStart, 'end' => $priorEnd],
+        ];
+        $contexts = [];
+
+        foreach ($mappings as $mapping) {
+            foreach ($periods as $periodKey => $dates) {
+                $id = $this->contextId($mapping, $periodKey);
+                if (isset($contexts[$id])) {
+                    continue;
+                }
+
+                $periodXml = $mapping['context_type'] === 'instant'
+                    ? '<xbrli:instant>'.$dates['end'].'</xbrli:instant>'
+                    : '<xbrli:startDate>'.$dates['start'].'</xbrli:startDate><xbrli:endDate>'.$dates['end'].'</xbrli:endDate>';
+
+                $dimensionsXml = '';
+                foreach ($this->normaliseDimensions($mapping['dimensions'] ?? null) as $dimension) {
+                    $dimensionsXml .= '<xbrldi:explicitMember dimension="'.e($dimension['dimension']).'">'.e($dimension['member']).'</xbrldi:explicitMember>';
+                }
+                $scenario = $dimensionsXml !== '' ? '<xbrli:scenario>'.$dimensionsXml.'</xbrli:scenario>' : '';
+
+                $contexts[$id] = '<xbrli:context id="'.$id.'"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period>'.$periodXml.'</xbrli:period>'.$scenario.'</xbrli:context>';
+            }
+        }
+
+        return implode('', $contexts);
     }
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\FilingDraft;
+use App\Models\FilingDraftChange;
 use App\Models\FilingSubmissionEvent;
 use App\Models\TaxonomyMapping;
 use App\Models\User;
@@ -16,6 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use LogicException;
+use RuntimeException;
 use Tests\TestCase;
 
 class FilingWorkflowTest extends TestCase
@@ -33,6 +35,7 @@ class FilingWorkflowTest extends TestCase
                 'namespace' => 'https://example.test/taxonomy',
                 'taxonomy_version' => 'TEST-TAXONOMY-1',
                 'sign_rule' => 'as_reported',
+                'dimensions' => null,
                 'status' => 'APPROVED',
                 'verified_by' => 'test-accountant',
                 'verified_at' => now(),
@@ -87,6 +90,20 @@ class FilingWorkflowTest extends TestCase
             'director_approved_at' => now(),
             'director_approved_by' => $owner->id,
         ]);
+    }
+
+    public function test_frc_2026_candidate_mapping_register_is_seeded_but_not_auto_approved(): void
+    {
+        $this->assertSame(23, TaxonomyMapping::count());
+
+        $withinYear = TaxonomyMapping::where('field_code', 'creditors_due_within_one_year')->firstOrFail();
+        $this->assertSame('core:Creditors', $withinYear->qname);
+        $this->assertSame('core:WithinOneYear', $withinYear->dimensions[0]['member']);
+        $this->assertSame('PENDING', $withinYear->status);
+
+        $companyName = TaxonomyMapping::where('field_code', 'company_name')->firstOrFail();
+        $this->assertSame('bus:EntityCurrentLegalOrRegisteredName', $companyName->qname);
+        $this->assertSame('PENDING', $companyName->status);
     }
 
     public function test_only_assigned_accountant_can_approve_a_taxonomy_mapping(): void
@@ -200,6 +217,36 @@ class FilingWorkflowTest extends TestCase
         $document = new \DOMDocument;
         $this->assertTrue($document->loadXML(Storage::disk('local')->get($relative)));
         $this->assertSame('html', $document->documentElement->localName);
+        $this->assertStringStartsWith('<?xml version="1.0"?>', Storage::disk('local')->get($relative));
+        $this->assertStringContainsString('<ix:nonNumeric', Storage::disk('local')->get($relative));
+        $this->assertStringContainsString('00000006', Storage::disk('local')->get($relative));
+    }
+
+    public function test_ixbrl_generation_creates_explicit_dimension_contexts_for_creditor_maturities(): void
+    {
+        $owner = User::factory()->create();
+        $accountant = User::factory()->create(['is_accountant' => true]);
+        $this->actingAs($owner);
+        $draft = $this->makeReadyDraft($owner, $accountant);
+
+        TaxonomyMapping::where('field_code', 'creditors_due_within_one_year')->firstOrFail()->forceFill([
+            'dimensions' => [[
+                'dimension' => 'ch:FinancialInstrumentCurrentNon-currentDimension',
+                'member' => 'ch:WithinOneYear',
+            ]],
+        ])->save();
+
+        app(FilingSnapshotService::class)->create($draft);
+        config(['services.companies_house.taxonomy_schema' => 'https://example.test/taxonomy.xsd']);
+        $relative = app(IxbrlGenerationService::class)->generate($draft->fresh());
+        $document = new \DOMDocument;
+        $this->assertTrue($document->loadXML(Storage::disk('local')->get($relative)));
+
+        $xpath = new \DOMXPath($document);
+        $xpath->registerNamespace('xbrli', 'http://www.xbrl.org/2003/instance');
+        $xpath->registerNamespace('xbrldi', 'http://xbrl.org/2006/xbrldi');
+        $this->assertSame('ch:FinancialInstrumentCurrentNon-currentDimension', $xpath->evaluate('string((//xbrli:context[xbrli:scenario]/xbrli:scenario/xbrldi:explicitMember)[1]/@dimension)'));
+        $this->assertSame('ch:WithinOneYear', $xpath->evaluate('string((//xbrli:context[xbrli:scenario]/xbrli:scenario/xbrldi:explicitMember)[1])'));
     }
 
     public function test_arelle_service_reports_missing_binary_without_claiming_validation_passed(): void
@@ -219,13 +266,17 @@ class FilingWorkflowTest extends TestCase
         $this->assertSame('not-installed', $result['engine']);
     }
 
-    public function test_xml_package_contains_the_validated_ixbrl_and_is_labelled_as_local_staging(): void
+    public function test_govtalk_xml_envelope_contains_xsd_validated_form_submission_and_stays_test_only(): void
     {
         $owner = User::factory()->create();
         $accountant = User::factory()->create(['is_accountant' => true]);
         $this->actingAs($owner);
         $draft = $this->makeReadyDraft($owner, $accountant);
+        $draft->forceFill(['company_auth_code' => 'ABC123'])->save();
+        $encryptedCode = DB::table('filing_drafts')->where('id', $draft->id)->value('company_auth_code');
+        $this->assertNotSame('ABC123', $encryptedCode);
         app(FilingSnapshotService::class)->create($draft);
+        $this->assertArrayNotHasKey('company_auth_code', $draft->fresh()->approved_snapshot);
         config(['services.companies_house.taxonomy_schema' => 'https://example.test/taxonomy.xsd']);
         config(['services.companies_house.xml' => [
             'mode' => 'test', 'test_flag' => '1', 'test_presenter_id' => '12345678901',
@@ -253,12 +304,21 @@ class FilingWorkflowTest extends TestCase
         $xpath = new \DOMXPath($document);
         $xpath->registerNamespace('gov', 'http://www.govtalk.gov.uk/CM/envelope');
         $xpath->registerNamespace('ch', 'http://xmlgw.companieshouse.gov.uk/Header');
-        $this->assertSame('Accounts', $xpath->evaluate('string(//gov:Class)'));
+        $this->assertSame('AA', $xpath->evaluate('string(//gov:Class)'));
         $this->assertSame('1', $xpath->evaluate('string(//gov:GatewayTest)'));
-        $this->assertSame('Accounts', $xpath->evaluate('string(//ch:FormIdentifier)'));
+        $this->assertSame('AA', $xpath->evaluate('string(//ch:FormIdentifier)'));
         $this->assertSame('0012', $xpath->evaluate('string(//ch:PackageReference)'));
+        $this->assertMatchesRegularExpression('/^[0-9]{6}$/', $xpath->evaluate('string(//ch:SubmissionNumber)'));
+        $this->assertMatchesRegularExpression('/^[0-9]{16}$/', $xpath->evaluate('string(//gov:TransactionID)'));
         $this->assertNotSame('', $xpath->evaluate('string(//ch:Document/ch:Data)'));
+        $this->assertSame('application/xml', $xpath->evaluate('string(//ch:Document/ch:ContentType)'));
+        $this->assertSame(md5('12345678901'), $xpath->evaluate('string(//gov:SenderID)'));
+        $this->assertSame(md5('synthetic-test-auth'), $xpath->evaluate('string(//gov:Authentication/gov:Value)'));
         $this->assertStringNotContainsString('ABC123', $draft->fresh()->snapshot_hash);
+
+        $firstNumber = $draft->fresh()->gateway_submission_number;
+        app(AccountsPackageService::class)->build($draft->fresh());
+        $this->assertNotSame($firstNumber, $draft->fresh()->gateway_submission_number);
     }
 
     public function test_director_approval_requires_the_named_signing_director_and_ready_disclosures(): void
@@ -320,6 +380,90 @@ class FilingWorkflowTest extends TestCase
         $this->assertTrue($result['periods']['previous_year']['eligible']);
         $this->assertTrue($result['current_year_qualifies']);
         $this->assertFalse($result['both_years_fail']);
+        $figures['turnover']['current_year'] = 900000;
+        $figures['fixed_assets']['current_year'] = 450000;
+        $figures['current_assets']['current_year'] = 0;
+        $figures['average_employees']['current_year'] = 9;
+        $figures['turnover']['previous_year'] = 1200000;
+        $figures['fixed_assets']['previous_year'] = 600000;
+        $figures['current_assets']['previous_year'] = 0;
+        $figures['average_employees']['previous_year'] = 12;
+        $draft->forceFill(['imported_figures' => $figures])->save();
+        $result = app(\App\Services\MicroEntityEligibilityService::class)->evaluate($draft->fresh());
+        $this->assertTrue($result['periods']['current_year']['eligible']);
+        $this->assertFalse($result['periods']['previous_year']['eligible']);
+        $this->assertFalse($result['current_year_qualifies']);
+        $this->assertTrue($result['review_required']);
+
+    }
+
+    public function test_company_auth_code_is_encrypted_and_not_in_snapshot_or_change_history(): void
+    {
+        $owner = User::factory()->create();
+        $accountant = User::factory()->create(['is_accountant' => true]);
+        $this->actingAs($owner);
+        $draft = $this->makeReadyDraft($owner, $accountant);
+
+        $storedValue = DB::table('filing_drafts')->where('id', $draft->id)->value('company_auth_code');
+        $this->assertNotSame('ABC123', $storedValue);
+        $this->assertSame('ABC123', $draft->fresh()->company_auth_code);
+
+        $result = app(FilingSnapshotService::class)->create($draft->fresh());
+        $this->assertArrayNotHasKey('company_auth_code', $result['snapshot']);
+        $this->assertStringNotContainsString('ABC123', json_encode($draft->changes()->get()));
+    }
+
+    public function test_production_xml_envelope_generation_is_blocked_even_if_test_package_is_configured(): void
+    {
+        $owner = User::factory()->create();
+        $accountant = User::factory()->create(['is_accountant' => true]);
+        $this->actingAs($owner);
+        $draft = $this->makeReadyDraft($owner, $accountant);
+        app(FilingSnapshotService::class)->create($draft);
+        config(['services.companies_house.taxonomy_schema' => 'https://example.test/taxonomy.xsd']);
+        $relative = app(IxbrlGenerationService::class)->generate($draft->fresh());
+        $absolute = Storage::disk('local')->path($relative);
+        $draft->forceFill(['ixbrl_validation' => [
+            'passed' => true,
+            'engine' => 'test fixture',
+            'file_sha256' => hash_file('sha256', $absolute),
+        ]])->save();
+
+        config(['services.companies_house.xml' => [
+            'mode' => 'production',
+            'test_flag' => '1',
+            'test_presenter_id' => '12345678901',
+            'test_auth_value' => md5('synthetic-test-auth'),
+            'test_email' => 'gateway-test@example.test',
+            'test_package_reference' => '0012',
+            'form_submission_schema' => resource_path('schemas/companies-house/FormSubmission-v2-11.xsd'),
+        ]]);
+
+        $this->expectException(RuntimeException::class);
+        app(AccountsPackageService::class)->build($draft->fresh());
+    }
+
+    public function test_filing_draft_change_history_is_append_only(): void
+    {
+        $owner = User::factory()->create();
+        $draft = FilingDraft::create([
+            'user_id' => $owner->id,
+            'company_number' => '00000006',
+            'company_name' => 'Example Ltd',
+            'imported_figures' => [],
+            'status' => 'draft',
+        ]);
+        $change = FilingDraftChange::create([
+            'filing_draft_id' => $draft->id,
+            'user_id' => $owner->id,
+            'action' => 'test_event',
+            'before_data' => [],
+            'after_data' => ['value' => 'original'],
+        ]);
+
+        $this->expectException(LogicException::class);
+        $change->action = 'tampered';
+        $change->save();
     }
 
     public function test_simulated_submission_is_idempotent_and_keeps_append_only_status_history(): void

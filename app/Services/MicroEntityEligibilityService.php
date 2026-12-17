@@ -76,7 +76,7 @@ class MicroEntityEligibilityService
 
         // For a subsequent financial year, a change in size qualification
         // takes effect only after the condition changes in two consecutive years.
-        $currentYearQualifies = $bothComplete && ($current['eligible'] || $previous['eligible']);
+        $currentYearQualifies = $bothComplete && $previous['eligible'];
         $bothFail = $bothComplete && ! $current['eligible'] && ! $previous['eligible'];
 
         return [
@@ -84,7 +84,7 @@ class MicroEntityEligibilityService
             'both_years_eligible' => $bothComplete && $current['eligible'] && $previous['eligible'],
             'current_year_qualifies' => $currentYearQualifies,
             'both_years_fail' => $bothFail,
-            'review_required' => ! $bothComplete || ! $annual,
+            'review_required' => ! $bothComplete || ! $annual || (! $previous['eligible'] && $current['eligible']),
             'annual_periods' => $annual,
             'thresholds' => $baseThresholds,
         ];

@@ -193,7 +193,7 @@ class FilingWorkflowController extends Controller
             return back()->withErrors([$exception->getMessage()]);
         }
 
-        return back()->with('status', 'Local staging package prepared: '.$path.'. It is not an official gateway XML message.');
+        return back()->with('status', 'Test-mode GovTalk XML envelope prepared and FormSubmission XSD-validated: '.$path.'. It has not been transmitted to Companies House.');
     }
 
     public function taxonomy()
