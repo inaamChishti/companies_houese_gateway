@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FilingDraft extends Model
 {
@@ -15,4 +16,9 @@ class FilingDraft extends Model
         'calculated_figures' => 'array',
         'validation_errors' => 'array',
     ];
+
+    public function changes(): HasMany
+    {
+        return $this->hasMany(FilingDraftChange::class)->orderBy('id');
+    }
 }
