@@ -1,27 +1,81 @@
 <x-app-layout>
-<div class="module-header"><div><span class="section-kicker">FILING DRAFT #{{ $draft->id }}</span><h1 class="page-title">Accounts figures preview</h1><p class="page-subtitle">Review imported values and preliminary balance-sheet and profit/loss calculations.</p></div><div class="module-actions"><a class="module-button secondary" href="{{ route('filings.edit',$draft) }}">Edit draft</a><a class="module-button secondary" href="{{ route('filings.import') }}">Back to drafts</a></div></div>
+<div class="module-header"><div><span class="section-kicker">FILING DRAFT #{{ $draft->id }}</span><h1 class="page-title">Accounts filing workflow</h1><p class="page-subtitle">Draft preparation, review, approval and local submission simulation.</p></div><div class="module-actions">@if(!$draft->approved_snapshot)<a class="module-button secondary" href="{{ route('filings.edit',$draft) }}">Edit figures</a>@endif<a class="module-button secondary" href="{{ route('filings.import') }}">All drafts</a></div></div>
 @if(session('status'))<div class="module-alert success">{{ session('status') }}</div>@endif
+@if($errors->any())<div class="module-alert error">@foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>@endif
 <div class="module-card">
 <div class="result-top"><div><span class="section-kicker">COMPANY</span><h2>{{ $draft->company_name }}</h2><p class="page-subtitle">{{ $draft->company_number }} · {{ $draft->company_status ?? 'Status not supplied' }}</p></div><span class="draft-status">{{ str_replace('_',' ',strtoupper($draft->status)) }}</span></div>
-<div class="result-grid"><div><small>Accounting period start</small><strong>{{ $draft->period_start?->format('d M Y') ?? 'Not supplied' }}</strong></div><div><small>Accounting period end</small><strong>{{ $draft->period_end?->format('d M Y') ?? 'Not supplied' }}</strong></div><div><small>Imported file</small><strong>{{ $draft->source_filename ?? '—' }}</strong></div></div>
-<div class="module-section-title gateway-section"><div><h2>Imported figures</h2><p>Values are whole GBP amounts. Blank values are not converted to zero.</p></div></div>
-<div class="table-wrap"><table class="module-table"><thead><tr><th>Field code</th><th>Current year (£)</th><th>Previous year (£)</th></tr></thead><tbody>@foreach($draft->imported_figures as $code=>$values)<tr><td><strong>{{ $code }}</strong></td><td>{{ $values['current_year'] ?? 'Missing' }}</td><td>{{ $values['previous_year'] ?? 'Missing' }}</td></tr>@endforeach</tbody></table></div>
+<div class="result-grid"><div><small>Period start</small><strong>{{ $draft->period_start?->format('d M Y') ?? '—' }}</strong></div><div><small>Period end</small><strong>{{ $draft->period_end?->format('d M Y') ?? '—' }}</strong></div><div><small>Source CSV</small><strong>{{ $draft->source_filename ?? '—' }}</strong></div></div>
+<div class="module-section-title gateway-section"><div><h2>1. Imported figures</h2><p>Whole GBP values; missing values remain missing.</p></div></div>
+<div class="table-wrap"><table class="module-table"><thead><tr><th>Field code</th><th>Current year (£)</th><th>Previous year (£)</th></tr></thead><tbody>@foreach($draft->imported_figures ?? [] as $code=>$values)<tr><td><strong>{{ $code }}</strong></td><td>{{ $values['current_year'] ?? 'Missing' }}</td><td>{{ $values['previous_year'] ?? 'Missing' }}</td></tr>@endforeach</tbody></table></div>
 @if(!empty($draft->calculated_figures))
-<div class="module-section-title gateway-section"><div><h2>Calculated totals</h2><p>Calculated independently for each reporting year using the proposed Developer Pack formulas.</p></div></div>
+<div class="module-section-title gateway-section"><div><h2>Calculated totals</h2><p>Preliminary calculations from the proposed CSV contract.</p></div></div>
 <div class="table-wrap"><table class="module-table"><thead><tr><th>Calculated item</th><th>Current year (£)</th><th>Previous year (£)</th></tr></thead><tbody>
 @foreach(['net_current_assets'=>'Net current assets','total_assets_less_current_liabilities'=>'Total assets less current liabilities','net_assets'=>'Net assets','profit_loss'=>'Profit / (loss)'] as $key=>$label)
 <tr><td><strong>{{ $label }}</strong></td><td>{{ isset($draft->calculated_figures['current_year'][$key]) ? number_format($draft->calculated_figures['current_year'][$key]) : '—' }}</td><td>{{ isset($draft->calculated_figures['previous_year'][$key]) ? number_format($draft->calculated_figures['previous_year'][$key]) : '—' }}</td></tr>
 @endforeach
+</tbody></table></div>@endif
+@if(count($draft->validation_errors ?? []))<div class="module-alert warning">@foreach($draft->validation_errors as $error)<div>{{ $error }}</div>@endforeach</div>@else<div class="module-alert success">CSV structure and preliminary arithmetic checks passed.</div>@endif
+<div class="module-section-title gateway-section"><div><h2>Micro-entity size screening</h2><p>Automated screen using the period-specific statutory thresholds. It does not replace checking all legal exclusions or the two-year qualification rules.</p></div></div>
+<div class="result-grid">
+@foreach($eligibility['periods'] as $period=>$screen)
+<div><small>{{ str_replace('_',' ',ucfirst($period)) }}</small>
+@if(!$screen['complete'])<strong>Incomplete</strong>
+@else
+<strong>{{ $screen['met'] }} of 3 tests met ? {{ $screen['eligible'] ? 'Size tests met' : 'Size tests not met' }}</strong>
+<div class="page-subtitle">Turnover: ?{{ number_format($screen['checks']['turnover']['value']) }} / ?{{ number_format($screen['checks']['turnover']['limit']) }} ? Assets: ?{{ number_format($screen['checks']['assets']['value']) }} / ?{{ number_format($screen['checks']['assets']['limit']) }} ? Employees: {{ $screen['checks']['employees']['value'] }} / {{ $screen['checks']['employees']['limit'] }}</div>
+@endif</div>
+@endforeach
+</div>
+@if($eligibility['both_years_fail'])<div class="module-alert error">Both years fail at least two of the three micro-entity size tests. The filing is blocked as outside the supported scope.</div>
+@elseif($eligibility['review_required'])<div class="module-alert warning">Accountant review note required: one or both years do not pass the full two-year size screen, or a period is not a standard 365/366-day year. The reviewer must assess the statutory transition rules.</div>
+@elseif($eligibility['both_years_eligible'])<div class="module-alert success">Both current and comparative years pass the three-condition micro-entity size screen. Other statutory exclusions still require confirmation.</div>@endif
+<div class="module-section-title gateway-section"><div><h2>2. Statutory disclosures</h2><p>Responses must reflect the company's actual circumstances.</p></div><a class="module-button secondary" href="{{ route('filings.disclosures',$draft) }}">Open disclosure form</a></div>
+<div class="result-grid"><div><small>Disclosure status</small><strong>{{ $draft->disclosures ? 'Saved' : 'Not completed' }}</strong></div><div><small>Accountant review</small><strong>{{ strtoupper($draft->accountant_review_status ?? 'pending') }}</strong></div><div><small>Director approval</small><strong>{{ $draft->director_approved_at ? 'Recorded' : 'Pending' }}</strong></div></div>
+@if(auth()->user()->is_accountant && !$draft->approved_snapshot)
+<form method="POST" action="{{ route('filings.accountant-review',$draft) }}" class="module-card">@csrf
+<h3>Accountant review</h3><p>Only the separately assigned accountant reviewer role can record this decision.</p>
+<label>Decision</label><select class="module-input" name="decision"><option value="approved">Approved</option><option value="changes_required">Changes required</option></select>
+<label>Review notes</label><textarea class="module-input" name="notes">{{ $draft->accountant_review_notes }}</textarea>
+<div class="module-actions"><button class="module-button" type="submit">Record accountant review</button></div>
+</form>@endif
+@if(!$draft->approved_snapshot && $draft->accountant_review_status==='approved' && $draft->disclosures)
+<form method="POST" action="{{ route('filings.director-approval',$draft) }}" class="module-card">@csrf
+<h3>Director approval</h3><p>Sign in using the named signing director's account. The account name must match the director entered in disclosures.</p>
+<label>Confirm signing director name</label><input class="module-input" name="director_name_confirmation" value="{{ auth()->user()->name }}" required>
+<label><input type="checkbox" name="confirm" value="1" required> I confirm these accounts and disclosures are approved for filing and the statements are accurate to the best of my knowledge.</label>
+<div class="module-actions"><button class="module-button" type="submit">Record director approval</button></div>
+</form>@endif
+@if($readinessIssues)
+<div class="module-alert warning"><strong>Approval readiness issues</strong>@foreach($readinessIssues as $issue)<div>{{ $issue }}</div>@endforeach</div>
+@endif
+<div class="module-section-title gateway-section"><div><h2>3. Approved snapshot and SHA-256</h2><p>Snapshot freezes source figures, disclosures and approval evidence.</p></div></div>
+@if($draft->approved_snapshot)
+<div class="module-alert {{ $snapshotIntegrity ? 'success' : 'error' }}">Snapshot v{{ $draft->snapshot_version }} · SHA-256: <code>{{ $draft->snapshot_hash }}</code> · Integrity: {{ $snapshotIntegrity ? 'verified' : 'FAILED' }}</div>
+@elseif($draft->director_approved_at)
+<form method="POST" action="{{ route('filings.snapshot',$draft) }}">@csrf<button class="module-button" type="submit">Create immutable snapshot</button></form>
+@else<p>Snapshot remains blocked until accountant review and director approval pass.</p>@endif
+<div class="module-section-title gateway-section"><div><h2>4. Taxonomy and iXBRL</h2><p>{{ $mappingReadiness['approved'] }} / {{ $mappingReadiness['total'] }} mapping rows approved. Unverified mappings block generation.</p></div></div>
+@if(auth()->user()->is_admin || auth()->user()->is_accountant)<a class="module-button secondary" href="{{ route('admin.taxonomy-mappings.index') }}">Manage taxonomy mappings</a>@endif
+@if($draft->approved_snapshot && $snapshotIntegrity)
+<div class="module-actions">
+<form method="POST" action="{{ route('filings.ixbrl',$draft) }}">@csrf<button class="module-button" type="submit">Generate iXBRL</button></form>
+@if($draft->ixbrl_path)<form method="POST" action="{{ route('filings.ixbrl.validate',$draft) }}">@csrf<button class="module-button secondary" type="submit">Run Arelle validation</button></form>@endif
+</div>
+@if($draft->ixbrl_validation)<div class="module-alert {{ data_get($draft->ixbrl_validation,'passed') ? 'success' : 'warning' }}">Arelle: {{ data_get($draft->ixbrl_validation,'engine') }} · {{ data_get($draft->ixbrl_validation,'passed') ? 'Passed' : 'Not passed' }}<pre>{{ data_get($draft->ixbrl_validation,'output',implode(' ',data_get($draft->ixbrl_validation,'errors',[]))) }}</pre></div>@endif
+@endif
+<div class="module-section-title gateway-section"><div><h2>5. Local package and simulated gateway</h2><p>No external Companies House filing is performed by these actions.</p></div></div>
+@if($draft->ixbrl_path && data_get($draft->ixbrl_validation,'passed'))
+<div class="module-actions"><form method="POST" action="{{ route('filings.package',$draft) }}">@csrf<button class="module-button" type="submit">Build local XML/IXBRL package</button></form>
+@if($draft->package_path)<form method="POST" action="{{ route('filings.simulated-submit',$draft) }}">@csrf<button class="module-button secondary" type="submit">Create simulated submission</button></form>@endif</div>
+@endif
+@if($submissions->isNotEmpty())
+<div class="table-wrap"><table class="module-table"><thead><tr><th>Reference</th><th>Mode</th><th>Status</th><th>Polls</th><th>Updated</th><th>Action</th></tr></thead><tbody>
+@foreach($submissions as $submission)<tr><td>{{ $submission->submission_reference }}</td><td>{{ strtoupper($submission->mode) }}</td><td>{{ strtoupper($submission->status) }}</td><td>{{ $submission->poll_count }}</td><td>{{ $submission->updated_at?->format('d M Y H:i') }}</td><td>@if(!in_array($submission->status,['accepted','rejected','failed']))<form method="POST" action="{{ route('filings.submissions.poll',[$draft,$submission]) }}">@csrf<button class="module-button secondary" type="submit">Poll simulation</button></form>@endif</td></tr>@foreach($submission->events as $event)<tr><td colspan="6">{{ $event->created_at?->format('d M Y H:i:s') }} · {{ $event->from_status ?? 'created' }} → {{ $event->to_status }} · {{ $event->message }}</td></tr>@endforeach @endforeach
 </tbody></table></div>
 @endif
-<div class="module-section-title gateway-section"><div><h2>Preliminary validation</h2><p>These checks implement the proposed CSV contract and arithmetic checks only.</p></div></div>
-@if(count($draft->validation_errors ?? []))<div class="module-alert warning">@foreach($draft->validation_errors as $error)<div>{{ $error }}</div>@endforeach</div>@else<div class="module-alert success">CSV structure, required fields and balance-sheet arithmetic checks passed for both years.</div>@endif
-<div class="module-warning">This is not accountant approval or confirmation of statutory compliance. Eligibility, disclosures, final accounting treatment, taxonomy mappings and Companies House filing requirements remain subject to verification. Approval, iXBRL generation and gateway submission remain disabled.</div>
+<div class="module-warning">A simulated “accepted” status is only an internal test result. It is not a Companies House acceptance, and this package is not yet confirmed as the official GovTalk XML envelope.</div>
 </div>
-<div class="module-card draft-list"><div class="module-section-title"><div><h2>Change history</h2><p>Recorded edits are append-only entries. This is an audit trail of application changes, not an approved filing snapshot.</p></div></div>
-@if($changes->isEmpty())<div class="empty-module">No edits have been recorded yet.</div>@else
-<div class="table-wrap"><table class="module-table"><thead><tr><th>Change</th><th>Changed by</th><th>Time</th><th>Validation after change</th></tr></thead><tbody>
-@foreach($changes as $change)<tr><td><strong>{{ strtoupper($change->action) }}</strong></td><td>{{ $change->user?->name ?? 'Deleted user' }}</td><td>{{ $change->created_at?->format('d M Y H:i:s') }}</td><td>{{ count($change->after_data['validation_errors'] ?? []) }} issue(s)</td></tr>@endforeach
-</tbody></table></div>@endif
+<div class="module-card draft-list"><div class="module-section-title"><div><h2>Change history</h2><p>Application-level append-only audit entries.</p></div></div>
+@if($changes->isEmpty())<div class="empty-module">No edits recorded.</div>@else<div class="table-wrap"><table class="module-table"><thead><tr><th>Action</th><th>User</th><th>Time</th></tr></thead><tbody>@foreach($changes as $change)<tr><td>{{ strtoupper($change->action) }}</td><td>{{ $change->user?->name ?? 'Deleted user' }}</td><td>{{ $change->created_at?->format('d M Y H:i:s') }}</td></tr>@endforeach</tbody></table></div>@endif
 </div>
 </x-app-layout>

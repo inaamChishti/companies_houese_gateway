@@ -22,22 +22,26 @@ class FilingDraftController extends Controller
         return view('filings.show', [
             'draft' => $filingDraft,
             'changes' => $filingDraft->changes()->with('user')->get(),
+            'submissions' => $filingDraft->submissions()->with('events')->get(),
+            'readinessIssues' => app(\App\Services\FilingReadinessService::class)->check($filingDraft),
+            'mappingReadiness' => app(\App\Services\TaxonomyMappingService::class)->readiness(),
+            'eligibility' => app(\App\Services\MicroEntityEligibilityService::class)->evaluate($filingDraft),
+            'snapshotIntegrity' => $filingDraft->approved_snapshot ? app(\App\Services\FilingSnapshotService::class)->verify($filingDraft) : null,
         ]);
     }
 
     public function edit(FilingDraft $filingDraft)
     {
         $this->authorizeDraft($filingDraft);
+        abort_if($filingDraft->approved_snapshot, 409, 'Approved snapshots are immutable. Create a new draft to make changes.');
 
-        return view('filings.edit', [
-            'draft' => $filingDraft,
-            'fields' => AccountsCsvImportService::FIELDS,
-        ]);
+        return view('filings.edit', ['draft' => $filingDraft, 'fields' => AccountsCsvImportService::FIELDS]);
     }
 
     public function update(Request $request, FilingDraft $filingDraft, AccountsCsvImportService $importer)
     {
         $this->authorizeDraft($filingDraft);
+        abort_if($filingDraft->approved_snapshot, 409, 'Approved snapshots are immutable. Create a new draft to make changes.');
 
         $validated = $request->validate([
             'company_name' => ['required', 'string', 'max:255'],
@@ -56,11 +60,7 @@ class FilingDraftController extends Controller
             fputcsv($handle, ['field', 'current_year', 'previous_year']);
             foreach (AccountsCsvImportService::FIELDS as $field) {
                 abort_unless(isset($figuresInput[$field]) && is_array($figuresInput[$field]), 422, 'Missing field: '.$field);
-                fputcsv($handle, [
-                    $field,
-                    $figuresInput[$field]['current_year'] ?? '',
-                    $figuresInput[$field]['previous_year'] ?? '',
-                ]);
+                fputcsv($handle, [$field, $figuresInput[$field]['current_year'] ?? '', $figuresInput[$field]['previous_year'] ?? '']);
             }
             fclose($handle);
             $result = $importer->parse($csvPath);
@@ -72,49 +72,34 @@ class FilingDraftController extends Controller
 
         DB::transaction(function () use ($filingDraft, $validated, $result) {
             $draft = FilingDraft::whereKey($filingDraft->id)->lockForUpdate()->firstOrFail();
+            abort_if($draft->approved_snapshot, 409, 'Approved snapshots are immutable.');
             $before = [
-                'company_name' => $draft->company_name,
-                'company_status' => $draft->company_status,
-                'period_start' => $draft->period_start?->toDateString(),
-                'period_end' => $draft->period_end?->toDateString(),
-                'imported_figures' => $draft->imported_figures,
-                'calculated_figures' => $draft->calculated_figures,
-                'validation_errors' => $draft->validation_errors,
-                'status' => $draft->status,
+                'company_name' => $draft->company_name, 'company_status' => $draft->company_status,
+                'period_start' => $draft->period_start?->toDateString(), 'period_end' => $draft->period_end?->toDateString(),
+                'imported_figures' => $draft->imported_figures, 'calculated_figures' => $draft->calculated_figures,
+                'validation_errors' => $draft->validation_errors, 'status' => $draft->status,
             ];
-
             $draft->fill([
-                'company_name' => $validated['company_name'],
-                'company_status' => $validated['company_status'] ?? null,
-                'period_start' => $validated['period_start'],
-                'period_end' => $validated['period_end'],
-                'imported_figures' => $result['figures'],
-                'calculated_figures' => $result['calculated'],
-                'validation_errors' => $result['errors'],
-                'status' => $result['errors'] ? 'import_errors' : 'draft',
+                'company_name' => $validated['company_name'], 'company_status' => $validated['company_status'] ?? null,
+                'period_start' => $validated['period_start'], 'period_end' => $validated['period_end'],
+                'imported_figures' => $result['figures'], 'calculated_figures' => $result['calculated'],
+                'validation_errors' => $result['errors'], 'status' => $result['errors'] ? 'import_errors' : 'draft',
+                'accountant_review_status' => 'pending', 'accountant_review_notes' => null,
+                'accountant_reviewed_by' => null, 'accountant_reviewed_at' => null,
+                'director_approved_at' => null, 'director_approved_by' => null,
             ])->save();
-
             $after = [
-                'company_name' => $draft->company_name,
-                'company_status' => $draft->company_status,
-                'period_start' => $draft->period_start?->toDateString(),
-                'period_end' => $draft->period_end?->toDateString(),
-                'imported_figures' => $draft->imported_figures,
-                'calculated_figures' => $draft->calculated_figures,
-                'validation_errors' => $draft->validation_errors,
-                'status' => $draft->status,
+                'company_name' => $draft->company_name, 'company_status' => $draft->company_status,
+                'period_start' => $draft->period_start?->toDateString(), 'period_end' => $draft->period_end?->toDateString(),
+                'imported_figures' => $draft->imported_figures, 'calculated_figures' => $draft->calculated_figures,
+                'validation_errors' => $draft->validation_errors, 'status' => $draft->status,
             ];
-
             FilingDraftChange::create([
-                'filing_draft_id' => $draft->id,
-                'user_id' => auth()->id(),
-                'action' => 'updated',
-                'before_data' => $before,
-                'after_data' => $after,
+                'filing_draft_id' => $draft->id, 'user_id' => auth()->id(), 'action' => 'updated',
+                'before_data' => $before, 'after_data' => $after,
             ]);
         });
 
-        return redirect()->route('filings.show', $filingDraft)
-            ->with('status', 'Draft updated. All preliminary checks were rerun; any previous approval must not be relied on.');
+        return redirect()->route('filings.show', $filingDraft)->with('status', 'Draft updated and preliminary checks rerun. Previous approval has been cleared.');
     }
 }
