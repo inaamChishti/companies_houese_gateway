@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GetSubmissionStatus xmlns="http://xmlgw.companieshouse.gov.uk">
+  <SubmissionNumber>T00001</SubmissionNumber>
+  <PresenterID>TESTPRES</PresenterID>
+</GetSubmissionStatus>

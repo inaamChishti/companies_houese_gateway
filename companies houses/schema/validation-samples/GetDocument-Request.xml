@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GetDocument xmlns="http://xmlgw.companieshouse.gov.uk">
+  <DocRequestKey>TEST-DOCUMENT-KEY</DocRequestKey>
+</GetDocument>

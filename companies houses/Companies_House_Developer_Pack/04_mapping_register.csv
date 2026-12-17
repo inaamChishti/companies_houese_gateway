@@ -1,0 +1,22 @@
+field,label,statement,context_type,unit,qname,namespace,dimensions,sign_rule,status
+called_up_share_capital_not_paid,Called up share capital not paid,BS,instant,GBP,,,,verify taxonomy,PENDING
+fixed_assets,Fixed assets,BS,instant,GBP,,,,verify taxonomy,PENDING
+current_assets,Current assets,BS,instant,GBP,,,,verify taxonomy,PENDING
+prepayments_accrued_income,Prepayments and accrued income,BS,instant,GBP,,,,verify taxonomy,PENDING
+creditors_due_within_one_year,Creditors due within one year,BS,instant,GBP,,,,verify taxonomy,PENDING
+creditors_due_after_one_year,Creditors due after one year,BS,instant,GBP,,,,verify taxonomy,PENDING
+provisions,Provisions for liabilities,BS,instant,GBP,,,,verify taxonomy,PENDING
+accruals_deferred_income,Accruals and deferred income,BS,instant,GBP,,,,verify taxonomy,PENDING
+capital_and_reserves,Capital and reserves,BS,instant,GBP,,,,verify taxonomy,PENDING
+turnover,Turnover,PL,duration,GBP,,,,verify taxonomy,PENDING
+other_income,Other income,PL,duration,GBP,,,,verify taxonomy,PENDING
+raw_materials_consumables,Raw materials and consumables,PL,duration,GBP,,,,verify taxonomy,PENDING
+staff_costs,Staff costs,PL,duration,GBP,,,,verify taxonomy,PENDING
+depreciation_writeoffs,Depreciation and other amounts written off assets,PL,duration,GBP,,,,verify taxonomy,PENDING
+other_charges,Other charges,PL,duration,GBP,,,,verify taxonomy,PENDING
+tax,Tax,PL,duration,GBP,,,,verify taxonomy,PENDING
+average_employees,Average employees,NOTE,duration,pure,,,,verify taxonomy,PENDING
+net_current_assets,Net current assets,BS,instant,GBP,,,,verify taxonomy,PENDING
+total_assets_less_current_liabilities,Total assets less current liabilities,BS,instant,GBP,,,,verify taxonomy,PENDING
+net_assets,Net assets,BS,instant,GBP,,,,verify taxonomy,PENDING
+profit_loss,Profit or loss,PL,duration,GBP,,,,verify taxonomy,PENDING

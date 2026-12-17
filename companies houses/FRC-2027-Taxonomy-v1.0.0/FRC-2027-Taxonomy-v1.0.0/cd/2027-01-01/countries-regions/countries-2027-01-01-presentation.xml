@@ -1,0 +1,604 @@
+<!--
+UK-Countries-Presentation Linkbase Version 1.0
+Copyright and other information - see http://xbrl.frc.org.uk/legal.html
+--><linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation=" http://www.xbrl.org/2003/linkbase http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd">
+  <presentationLink xlink:type="extended" xlink:role="http://www.xbrl.org/2003/role/link">
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_CountriesRegionsDimension" xlink:label="countries_CountriesRegionsDimension"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_CountriesRegionsHeading" xlink:label="countries_CountriesRegionsHeading"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsDimension" xlink:to="countries_CountriesRegionsHeading" order="1" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_AllCountries" xlink:label="countries_AllCountries"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="countries_AllCountries" order="1" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_OtherCountriesRegions" xlink:label="countries_OtherCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="countries_OtherCountriesRegions" order="2" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_HomeCountriesHeading" xlink:label="countries_HomeCountriesHeading"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="countries_HomeCountriesHeading" order="3" use="optional"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GB" xlink:label="concept_GB_1" xlink:type="locator"/>
+    <presentationArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="concept_GB_1" xlink:type="arc"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_England" xlink:label="countries_England"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_England" order="2" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Scotland" xlink:label="countries_Scotland"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_Scotland" order="3" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Wales" xlink:label="countries_Wales"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_Wales" order="4" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_EnglandWales" xlink:label="countries_EnglandWales"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_EnglandWales" order="5" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_NorthernIreland" xlink:label="countries_NorthernIreland"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_NorthernIreland" order="6" use="optional"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IM" xlink:label="concept_IM_1" xlink:type="locator"/>
+    <presentationArc order="7.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="concept_IM_1" xlink:type="arc"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_ChannelIslands" xlink:label="countries_ChannelIslands"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_ChannelIslands" order="8" use="optional"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JE" xlink:label="concept_JE_1" xlink:type="locator"/>
+    <presentationArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_ChannelIslands" xlink:to="concept_JE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GG" xlink:label="concept_GG_1" xlink:type="locator"/>
+    <presentationArc order="2.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_ChannelIslands" xlink:to="concept_GG_1" xlink:type="arc"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_OtherChannelIslands" xlink:label="countries_OtherChannelIslands"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_ChannelIslands" xlink:to="countries_OtherChannelIslands" order="3" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_GreatBritain" xlink:label="countries_GreatBritain"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_HomeCountriesHeading" xlink:to="countries_GreatBritain" order="9" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_MainRegionsHeading" xlink:label="countries_MainRegionsHeading"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="countries_MainRegionsHeading" order="4" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_RestWorldOutsideUK" xlink:label="countries_RestWorldOutsideUK"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_RestWorldOutsideUK" order="1" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_RestEuropeOutsideUK" xlink:label="countries_RestEuropeOutsideUK"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_RestEuropeOutsideUK" order="2" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_EuropeanCommunity" xlink:label="countries_EuropeanCommunity"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_EuropeanCommunity" order="3" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Europe" xlink:label="countries_Europe"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Europe" order="4" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Americas" xlink:label="countries_Americas"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Americas" order="5" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_NorthAmerica" xlink:label="countries_NorthAmerica"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_NorthAmerica" order="6" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_SouthAmerica" xlink:label="countries_SouthAmerica"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_SouthAmerica" order="7" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_LatinAmericaCaribbean" xlink:label="countries_LatinAmericaCaribbean"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_LatinAmericaCaribbean" order="8" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_LatinAmerica" xlink:label="countries_LatinAmerica"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_LatinAmerica" order="9" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Caribbean" xlink:label="countries_Caribbean"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Caribbean" order="10" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_CentralAmerica" xlink:label="countries_CentralAmerica"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_CentralAmerica" order="11" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_MiddleEast" xlink:label="countries_MiddleEast"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_MiddleEast" order="12" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Africa" xlink:label="countries_Africa"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Africa" order="13" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_EuropeMiddleEastAfrica" xlink:label="countries_EuropeMiddleEastAfrica"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_EuropeMiddleEastAfrica" order="14" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Asia" xlink:label="countries_Asia"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Asia" order="15" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_South-eastAsia" xlink:label="countries_South-eastAsia"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_South-eastAsia" order="16" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_Australasia" xlink:label="countries_Australasia"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_Australasia" order="17" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion1ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" order="18" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion2ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" order="19" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion3ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" order="20" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion4ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" order="21" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion5ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" order="22" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion6ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion6ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion6ComponentAllCountriesRegions" order="23" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion7ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion7ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion7ComponentAllCountriesRegions" order="24" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion8ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion8ComponentAllCountriesRegions"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_MainRegionsHeading" xlink:to="countries_FurtherSpecificRegion8ComponentAllCountriesRegions" order="25" use="optional"/>
+    <loc xlink:type="locator" xlink:href="countries-2027-01-01.xsd#countries_CountryListHeading" xlink:label="countries_CountryListHeading"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="countries_CountryListHeading" order="5" use="optional"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AF" xlink:label="concept_AF_1" xlink:type="locator"/>
+    <presentationArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AX" xlink:label="concept_AX_1" xlink:type="locator"/>
+    <presentationArc order="2.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AX_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AL" xlink:label="concept_AL_1" xlink:type="locator"/>
+    <presentationArc order="3.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DZ" xlink:label="concept_DZ_1" xlink:type="locator"/>
+    <presentationArc order="4.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AS" xlink:label="concept_AS_1" xlink:type="locator"/>
+    <presentationArc order="5.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AD" xlink:label="concept_AD_1" xlink:type="locator"/>
+    <presentationArc order="6.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AO" xlink:label="concept_AO_1" xlink:type="locator"/>
+    <presentationArc order="7.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AI" xlink:label="concept_AI_1" xlink:type="locator"/>
+    <presentationArc order="8.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AQ" xlink:label="concept_AQ_1" xlink:type="locator"/>
+    <presentationArc order="9.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AQ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AG" xlink:label="concept_AG_1" xlink:type="locator"/>
+    <presentationArc order="10.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AR" xlink:label="concept_AR_1" xlink:type="locator"/>
+    <presentationArc order="11.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AM" xlink:label="concept_AM_1" xlink:type="locator"/>
+    <presentationArc order="12.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AW" xlink:label="concept_AW_1" xlink:type="locator"/>
+    <presentationArc order="13.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AU" xlink:label="concept_AU_1" xlink:type="locator"/>
+    <presentationArc order="14.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AT" xlink:label="concept_AT_1" xlink:type="locator"/>
+    <presentationArc order="15.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AZ" xlink:label="concept_AZ_1" xlink:type="locator"/>
+    <presentationArc order="16.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BS" xlink:label="concept_BS_1" xlink:type="locator"/>
+    <presentationArc order="17.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BH" xlink:label="concept_BH_1" xlink:type="locator"/>
+    <presentationArc order="18.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BD" xlink:label="concept_BD_1" xlink:type="locator"/>
+    <presentationArc order="19.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BB" xlink:label="concept_BB_1" xlink:type="locator"/>
+    <presentationArc order="20.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BB_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BY" xlink:label="concept_BY_1" xlink:type="locator"/>
+    <presentationArc order="21.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BE" xlink:label="concept_BE_1" xlink:type="locator"/>
+    <presentationArc order="22.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BZ" xlink:label="concept_BZ_1" xlink:type="locator"/>
+    <presentationArc order="23.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BJ" xlink:label="concept_BJ_1" xlink:type="locator"/>
+    <presentationArc order="24.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BJ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BM" xlink:label="concept_BM_1" xlink:type="locator"/>
+    <presentationArc order="25.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BT" xlink:label="concept_BT_1" xlink:type="locator"/>
+    <presentationArc order="26.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BO" xlink:label="concept_BO_1" xlink:type="locator"/>
+    <presentationArc order="27.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BQ" xlink:label="concept_BQ_1" xlink:type="locator"/>
+    <presentationArc order="28.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BQ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BA" xlink:label="concept_BA_1" xlink:type="locator"/>
+    <presentationArc order="29.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BW" xlink:label="concept_BW_1" xlink:type="locator"/>
+    <presentationArc order="30.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BV" xlink:label="concept_BV_1" xlink:type="locator"/>
+    <presentationArc order="31.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BR" xlink:label="concept_BR_1" xlink:type="locator"/>
+    <presentationArc order="32.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IO" xlink:label="concept_IO_1" xlink:type="locator"/>
+    <presentationArc order="33.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BN" xlink:label="concept_BN_1" xlink:type="locator"/>
+    <presentationArc order="34.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BG" xlink:label="concept_BG_1" xlink:type="locator"/>
+    <presentationArc order="35.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BF" xlink:label="concept_BF_1" xlink:type="locator"/>
+    <presentationArc order="36.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BU" xlink:label="concept_BU_1" xlink:type="locator"/>
+    <presentationArc order="36.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BI" xlink:label="concept_BI_1" xlink:type="locator"/>
+    <presentationArc order="37.25" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KH" xlink:label="concept_KH_1" xlink:type="locator"/>
+    <presentationArc order="38.125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CM" xlink:label="concept_CM_1" xlink:type="locator"/>
+    <presentationArc order="39.0625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CA" xlink:label="concept_CA_1" xlink:type="locator"/>
+    <presentationArc order="40.03125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CV" xlink:label="concept_CV_1" xlink:type="locator"/>
+    <presentationArc order="41.015625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KY" xlink:label="concept_KY_1" xlink:type="locator"/>
+    <presentationArc order="42.007812" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CF" xlink:label="concept_CF_1" xlink:type="locator"/>
+    <presentationArc order="43.003906" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TD" xlink:label="concept_TD_1" xlink:type="locator"/>
+    <presentationArc order="44.001953" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CL" xlink:label="concept_CL_1" xlink:type="locator"/>
+    <presentationArc order="45.000977" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CN" xlink:label="concept_CN_1" xlink:type="locator"/>
+    <presentationArc order="46.00049" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CX" xlink:label="concept_CX_1" xlink:type="locator"/>
+    <presentationArc order="47.000244" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CX_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CC" xlink:label="concept_CC_1" xlink:type="locator"/>
+    <presentationArc order="48.000122" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CO" xlink:label="concept_CO_1" xlink:type="locator"/>
+    <presentationArc order="49.00006" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KM" xlink:label="concept_KM_1" xlink:type="locator"/>
+    <presentationArc order="50.00003" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CG" xlink:label="concept_CG_1" xlink:type="locator"/>
+    <presentationArc order="51.000015" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CD" xlink:label="concept_CD_1" xlink:type="locator"/>
+    <presentationArc order="52.000008" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CK" xlink:label="concept_CK_1" xlink:type="locator"/>
+    <presentationArc order="53.000004" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CR" xlink:label="concept_CR_1" xlink:type="locator"/>
+    <presentationArc order="54.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CI" xlink:label="concept_CI_1" xlink:type="locator"/>
+    <presentationArc order="55.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HR" xlink:label="concept_HR_1" xlink:type="locator"/>
+    <presentationArc order="56.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CU" xlink:label="concept_CU_1" xlink:type="locator"/>
+    <presentationArc order="57.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CW" xlink:label="concept_CW_1" xlink:type="locator"/>
+    <presentationArc order="58.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CY" xlink:label="concept_CY_1" xlink:type="locator"/>
+    <presentationArc order="59.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CZ" xlink:label="concept_CZ_1" xlink:type="locator"/>
+    <presentationArc order="60.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DK" xlink:label="concept_DK_1" xlink:type="locator"/>
+    <presentationArc order="61.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DJ" xlink:label="concept_DJ_1" xlink:type="locator"/>
+    <presentationArc order="62.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DJ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DM" xlink:label="concept_DM_1" xlink:type="locator"/>
+    <presentationArc order="63.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DO" xlink:label="concept_DO_1" xlink:type="locator"/>
+    <presentationArc order="64.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TP" xlink:label="concept_TP_1" xlink:type="locator"/>
+    <presentationArc order="64.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TP_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EC" xlink:label="concept_EC_1" xlink:type="locator"/>
+    <presentationArc order="65.25" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_EC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EG" xlink:label="concept_EG_1" xlink:type="locator"/>
+    <presentationArc order="66.125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_EG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SV" xlink:label="concept_SV_1" xlink:type="locator"/>
+    <presentationArc order="67.0625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GQ" xlink:label="concept_GQ_1" xlink:type="locator"/>
+    <presentationArc order="68.03125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GQ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ER" xlink:label="concept_ER_1" xlink:type="locator"/>
+    <presentationArc order="69.015625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ER_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EE" xlink:label="concept_EE_1" xlink:type="locator"/>
+    <presentationArc order="70.00781" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_EE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SZ" xlink:label="concept_SZ_1" xlink:type="locator"/>
+    <presentationArc order="70.50391" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ET" xlink:label="concept_ET_1" xlink:type="locator"/>
+    <presentationArc order="71.25195" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ET_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FK" xlink:label="concept_FK_1" xlink:type="locator"/>
+    <presentationArc order="72.12598" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FO" xlink:label="concept_FO_1" xlink:type="locator"/>
+    <presentationArc order="73.06299" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FJ" xlink:label="concept_FJ_1" xlink:type="locator"/>
+    <presentationArc order="74.031494" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FJ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FI" xlink:label="concept_FI_1" xlink:type="locator"/>
+    <presentationArc order="75.01575" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FR" xlink:label="concept_FR_1" xlink:type="locator"/>
+    <presentationArc order="76.00787" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GF" xlink:label="concept_GF_1" xlink:type="locator"/>
+    <presentationArc order="77.00394" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PF" xlink:label="concept_PF_1" xlink:type="locator"/>
+    <presentationArc order="78.00197" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TF" xlink:label="concept_TF_1" xlink:type="locator"/>
+    <presentationArc order="79.000984" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GA" xlink:label="concept_GA_1" xlink:type="locator"/>
+    <presentationArc order="80.00049" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GM" xlink:label="concept_GM_1" xlink:type="locator"/>
+    <presentationArc order="81.000244" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GE" xlink:label="concept_GE_1" xlink:type="locator"/>
+    <presentationArc order="82.00012" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DE" xlink:label="concept_DE_1" xlink:type="locator"/>
+    <presentationArc order="83.00006" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_DE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GH" xlink:label="concept_GH_1" xlink:type="locator"/>
+    <presentationArc order="84.00003" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GI" xlink:label="concept_GI_1" xlink:type="locator"/>
+    <presentationArc order="85.000015" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GR" xlink:label="concept_GR_1" xlink:type="locator"/>
+    <presentationArc order="86.00001" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GL" xlink:label="concept_GL_1" xlink:type="locator"/>
+    <presentationArc order="87.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GD" xlink:label="concept_GD_1" xlink:type="locator"/>
+    <presentationArc order="88.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GP" xlink:label="concept_GP_1" xlink:type="locator"/>
+    <presentationArc order="89.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GP_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GU" xlink:label="concept_GU_1" xlink:type="locator"/>
+    <presentationArc order="90.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GT" xlink:label="concept_GT_1" xlink:type="locator"/>
+    <presentationArc order="91.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GT_1" xlink:type="arc"/>
+    <presentationArc order="92.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GN" xlink:label="concept_GN_1" xlink:type="locator"/>
+    <presentationArc order="93.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GW" xlink:label="concept_GW_1" xlink:type="locator"/>
+    <presentationArc order="94.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GY" xlink:label="concept_GY_1" xlink:type="locator"/>
+    <presentationArc order="95.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HT" xlink:label="concept_HT_1" xlink:type="locator"/>
+    <presentationArc order="96.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HM" xlink:label="concept_HM_1" xlink:type="locator"/>
+    <presentationArc order="97.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VA" xlink:label="concept_VA_1" xlink:type="locator"/>
+    <presentationArc order="98.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HN" xlink:label="concept_HN_1" xlink:type="locator"/>
+    <presentationArc order="99.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HK" xlink:label="concept_HK_1" xlink:type="locator"/>
+    <presentationArc order="100.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HU" xlink:label="concept_HU_1" xlink:type="locator"/>
+    <presentationArc order="101.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_HU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IS" xlink:label="concept_IS_1" xlink:type="locator"/>
+    <presentationArc order="102.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IN" xlink:label="concept_IN_1" xlink:type="locator"/>
+    <presentationArc order="103.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ID" xlink:label="concept_ID_1" xlink:type="locator"/>
+    <presentationArc order="104.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ID_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IR" xlink:label="concept_IR_1" xlink:type="locator"/>
+    <presentationArc order="105.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IQ" xlink:label="concept_IQ_1" xlink:type="locator"/>
+    <presentationArc order="106.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IQ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IE" xlink:label="concept_IE_1" xlink:type="locator"/>
+    <presentationArc order="107.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IE_1" xlink:type="arc"/>
+    <presentationArc order="108.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IL" xlink:label="concept_IL_1" xlink:type="locator"/>
+    <presentationArc order="109.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IT" xlink:label="concept_IT_1" xlink:type="locator"/>
+    <presentationArc order="110.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_IT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JM" xlink:label="concept_JM_1" xlink:type="locator"/>
+    <presentationArc order="111.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_JM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JP" xlink:label="concept_JP_1" xlink:type="locator"/>
+    <presentationArc order="112.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_JP_1" xlink:type="arc"/>
+    <presentationArc order="113.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_JE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JO" xlink:label="concept_JO_1" xlink:type="locator"/>
+    <presentationArc order="114.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_JO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KZ" xlink:label="concept_KZ_1" xlink:type="locator"/>
+    <presentationArc order="115.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KE" xlink:label="concept_KE_1" xlink:type="locator"/>
+    <presentationArc order="116.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KI" xlink:label="concept_KI_1" xlink:type="locator"/>
+    <presentationArc order="117.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KP" xlink:label="concept_KP_1" xlink:type="locator"/>
+    <presentationArc order="118.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KP_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KR" xlink:label="concept_KR_1" xlink:type="locator"/>
+    <presentationArc order="119.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KW" xlink:label="concept_KW_1" xlink:type="locator"/>
+    <presentationArc order="120.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KG" xlink:label="concept_KG_1" xlink:type="locator"/>
+    <presentationArc order="121.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LA" xlink:label="concept_LA_1" xlink:type="locator"/>
+    <presentationArc order="122.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LV" xlink:label="concept_LV_1" xlink:type="locator"/>
+    <presentationArc order="123.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LB" xlink:label="concept_LB_1" xlink:type="locator"/>
+    <presentationArc order="124.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LB_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LS" xlink:label="concept_LS_1" xlink:type="locator"/>
+    <presentationArc order="125.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LR" xlink:label="concept_LR_1" xlink:type="locator"/>
+    <presentationArc order="126.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LY" xlink:label="concept_LY_1" xlink:type="locator"/>
+    <presentationArc order="127.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LI" xlink:label="concept_LI_1" xlink:type="locator"/>
+    <presentationArc order="128.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LT" xlink:label="concept_LT_1" xlink:type="locator"/>
+    <presentationArc order="129.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LU" xlink:label="concept_LU_1" xlink:type="locator"/>
+    <presentationArc order="130.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MO" xlink:label="concept_MO_1" xlink:type="locator"/>
+    <presentationArc order="131.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MG" xlink:label="concept_MG_1" xlink:type="locator"/>
+    <presentationArc order="132.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MW" xlink:label="concept_MW_1" xlink:type="locator"/>
+    <presentationArc order="133.75" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MY" xlink:label="concept_MY_1" xlink:type="locator"/>
+    <presentationArc order="134.875" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MV" xlink:label="concept_MV_1" xlink:type="locator"/>
+    <presentationArc order="135.9375" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ML" xlink:label="concept_ML_1" xlink:type="locator"/>
+    <presentationArc order="136.96875" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ML_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MT" xlink:label="concept_MT_1" xlink:type="locator"/>
+    <presentationArc order="137.98438" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MH" xlink:label="concept_MH_1" xlink:type="locator"/>
+    <presentationArc order="138.99219" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MQ" xlink:label="concept_MQ_1" xlink:type="locator"/>
+    <presentationArc order="139.9961" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MQ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MR" xlink:label="concept_MR_1" xlink:type="locator"/>
+    <presentationArc order="140.99805" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MU" xlink:label="concept_MU_1" xlink:type="locator"/>
+    <presentationArc order="141.99902" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YT" xlink:label="concept_YT_1" xlink:type="locator"/>
+    <presentationArc order="142.99951" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_YT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MX" xlink:label="concept_MX_1" xlink:type="locator"/>
+    <presentationArc order="143.99976" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MX_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FM" xlink:label="concept_FM_1" xlink:type="locator"/>
+    <presentationArc order="144.99988" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_FM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MD" xlink:label="concept_MD_1" xlink:type="locator"/>
+    <presentationArc order="145.99994" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MC" xlink:label="concept_MC_1" xlink:type="locator"/>
+    <presentationArc order="146.99997" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MN" xlink:label="concept_MN_1" xlink:type="locator"/>
+    <presentationArc order="147.99998" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ME" xlink:label="concept_ME_1" xlink:type="locator"/>
+    <presentationArc order="149.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ME_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MS" xlink:label="concept_MS_1" xlink:type="locator"/>
+    <presentationArc order="150.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MA" xlink:label="concept_MA_1" xlink:type="locator"/>
+    <presentationArc order="151.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MZ" xlink:label="concept_MZ_1" xlink:type="locator"/>
+    <presentationArc order="152.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MM" xlink:label="concept_MM_1" xlink:type="locator"/>
+    <presentationArc order="153.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NA" xlink:label="concept_NA_1" xlink:type="locator"/>
+    <presentationArc order="154.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NR" xlink:label="concept_NR_1" xlink:type="locator"/>
+    <presentationArc order="155.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NP" xlink:label="concept_NP_1" xlink:type="locator"/>
+    <presentationArc order="156.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NP_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NL" xlink:label="concept_NL_1" xlink:type="locator"/>
+    <presentationArc order="157.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AN" xlink:label="concept_AN_1" xlink:type="locator"/>
+    <presentationArc order="157.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NT" xlink:label="concept_NT_1" xlink:type="locator"/>
+    <presentationArc order="157.75" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NC" xlink:label="concept_NC_1" xlink:type="locator"/>
+    <presentationArc order="158.375" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NZ" xlink:label="concept_NZ_1" xlink:type="locator"/>
+    <presentationArc order="159.1875" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NI" xlink:label="concept_NI_1" xlink:type="locator"/>
+    <presentationArc order="160.09375" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NE" xlink:label="concept_NE_1" xlink:type="locator"/>
+    <presentationArc order="161.04688" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NG" xlink:label="concept_NG_1" xlink:type="locator"/>
+    <presentationArc order="162.02344" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NU" xlink:label="concept_NU_1" xlink:type="locator"/>
+    <presentationArc order="163.01172" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NF" xlink:label="concept_NF_1" xlink:type="locator"/>
+    <presentationArc order="164.00586" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MK" xlink:label="concept_MK_1" xlink:type="locator"/>
+    <presentationArc order="164.50293" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MP" xlink:label="concept_MP_1" xlink:type="locator"/>
+    <presentationArc order="165.25146" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MP_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NO" xlink:label="concept_NO_1" xlink:type="locator"/>
+    <presentationArc order="166.12573" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_NO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_OM" xlink:label="concept_OM_1" xlink:type="locator"/>
+    <presentationArc order="167.06287" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_OM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PK" xlink:label="concept_PK_1" xlink:type="locator"/>
+    <presentationArc order="168.03143" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PW" xlink:label="concept_PW_1" xlink:type="locator"/>
+    <presentationArc order="169.01572" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PS" xlink:label="concept_PS_1" xlink:type="locator"/>
+    <presentationArc order="170.00786" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PA" xlink:label="concept_PA_1" xlink:type="locator"/>
+    <presentationArc order="171.00394" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PG" xlink:label="concept_PG_1" xlink:type="locator"/>
+    <presentationArc order="172.00197" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PY" xlink:label="concept_PY_1" xlink:type="locator"/>
+    <presentationArc order="173.00098" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PE" xlink:label="concept_PE_1" xlink:type="locator"/>
+    <presentationArc order="174.00049" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PH" xlink:label="concept_PH_1" xlink:type="locator"/>
+    <presentationArc order="175.00024" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PN" xlink:label="concept_PN_1" xlink:type="locator"/>
+    <presentationArc order="176.00012" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PL" xlink:label="concept_PL_1" xlink:type="locator"/>
+    <presentationArc order="177.00006" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PT" xlink:label="concept_PT_1" xlink:type="locator"/>
+    <presentationArc order="178.00003" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PR" xlink:label="concept_PR_1" xlink:type="locator"/>
+    <presentationArc order="179.00002" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_QA" xlink:label="concept_QA_1" xlink:type="locator"/>
+    <presentationArc order="180.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_QA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RE" xlink:label="concept_RE_1" xlink:type="locator"/>
+    <presentationArc order="181.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_RE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RO" xlink:label="concept_RO_1" xlink:type="locator"/>
+    <presentationArc order="182.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_RO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RU" xlink:label="concept_RU_1" xlink:type="locator"/>
+    <presentationArc order="183.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_RU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RW" xlink:label="concept_RW_1" xlink:type="locator"/>
+    <presentationArc order="184.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_RW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BL" xlink:label="concept_BL_1" xlink:type="locator"/>
+    <presentationArc order="185.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_BL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SH" xlink:label="concept_SH_1" xlink:type="locator"/>
+    <presentationArc order="186.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KN" xlink:label="concept_KN_1" xlink:type="locator"/>
+    <presentationArc order="187.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_KN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LC" xlink:label="concept_LC_1" xlink:type="locator"/>
+    <presentationArc order="188.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MF" xlink:label="concept_MF_1" xlink:type="locator"/>
+    <presentationArc order="189.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_MF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PM" xlink:label="concept_PM_1" xlink:type="locator"/>
+    <presentationArc order="190.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_PM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VC" xlink:label="concept_VC_1" xlink:type="locator"/>
+    <presentationArc order="191.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_WS" xlink:label="concept_WS_1" xlink:type="locator"/>
+    <presentationArc order="192.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_WS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SM" xlink:label="concept_SM_1" xlink:type="locator"/>
+    <presentationArc order="193.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ST" xlink:label="concept_ST_1" xlink:type="locator"/>
+    <presentationArc order="194.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ST_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SA" xlink:label="concept_SA_1" xlink:type="locator"/>
+    <presentationArc order="195.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SN" xlink:label="concept_SN_1" xlink:type="locator"/>
+    <presentationArc order="196.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RS" xlink:label="concept_RS_1" xlink:type="locator"/>
+    <presentationArc order="197.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_RS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CS" xlink:label="concept_CS_1" xlink:type="locator"/>
+    <presentationArc order="197.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SC" xlink:label="concept_SC_1" xlink:type="locator"/>
+    <presentationArc order="198.25" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SL" xlink:label="concept_SL_1" xlink:type="locator"/>
+    <presentationArc order="199.125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SG" xlink:label="concept_SG_1" xlink:type="locator"/>
+    <presentationArc order="200.0625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SX" xlink:label="concept_SX_1" xlink:type="locator"/>
+    <presentationArc order="201.03125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SX_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SK" xlink:label="concept_SK_1" xlink:type="locator"/>
+    <presentationArc order="202.01562" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SI" xlink:label="concept_SI_1" xlink:type="locator"/>
+    <presentationArc order="203.00781" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SB" xlink:label="concept_SB_1" xlink:type="locator"/>
+    <presentationArc order="204.0039" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SB_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SO" xlink:label="concept_SO_1" xlink:type="locator"/>
+    <presentationArc order="205.00195" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZA" xlink:label="concept_ZA_1" xlink:type="locator"/>
+    <presentationArc order="206.00098" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ZA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GS" xlink:label="concept_GS_1" xlink:type="locator"/>
+    <presentationArc order="207.00049" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SS" xlink:label="concept_SS_1" xlink:type="locator"/>
+    <presentationArc order="208.00024" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SS_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ES" xlink:label="concept_ES_1" xlink:type="locator"/>
+    <presentationArc order="209.00012" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ES_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LK" xlink:label="concept_LK_1" xlink:type="locator"/>
+    <presentationArc order="210.00006" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_LK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SD" xlink:label="concept_SD_1" xlink:type="locator"/>
+    <presentationArc order="211.00003" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SD_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SR" xlink:label="concept_SR_1" xlink:type="locator"/>
+    <presentationArc order="212.00002" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SJ" xlink:label="concept_SJ_1" xlink:type="locator"/>
+    <presentationArc order="213.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SJ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SE" xlink:label="concept_SE_1" xlink:type="locator"/>
+    <presentationArc order="214.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CH" xlink:label="concept_CH_1" xlink:type="locator"/>
+    <presentationArc order="215.75" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_CH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SY" xlink:label="concept_SY_1" xlink:type="locator"/>
+    <presentationArc order="216.875" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_SY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TW" xlink:label="concept_TW_1" xlink:type="locator"/>
+    <presentationArc order="217.9375" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TW_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TJ" xlink:label="concept_TJ_1" xlink:type="locator"/>
+    <presentationArc order="218.96875" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TJ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TZ" xlink:label="concept_TZ_1" xlink:type="locator"/>
+    <presentationArc order="219.98438" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TH" xlink:label="concept_TH_1" xlink:type="locator"/>
+    <presentationArc order="220.99219" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TL" xlink:label="concept_TL_1" xlink:type="locator"/>
+    <presentationArc order="221.9961" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TL_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TG" xlink:label="concept_TG_1" xlink:type="locator"/>
+    <presentationArc order="222.99805" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TK" xlink:label="concept_TK_1" xlink:type="locator"/>
+    <presentationArc order="223.99902" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TK_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TO" xlink:label="concept_TO_1" xlink:type="locator"/>
+    <presentationArc order="224.99951" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TO_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TT" xlink:label="concept_TT_1" xlink:type="locator"/>
+    <presentationArc order="225.99976" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TT_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TN" xlink:label="concept_TN_1" xlink:type="locator"/>
+    <presentationArc order="226.99988" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TR" xlink:label="concept_TR_1" xlink:type="locator"/>
+    <presentationArc order="227.99994" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TM" xlink:label="concept_TM_1" xlink:type="locator"/>
+    <presentationArc order="228.99997" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TC" xlink:label="concept_TC_1" xlink:type="locator"/>
+    <presentationArc order="229.99998" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TC_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TV" xlink:label="concept_TV_1" xlink:type="locator"/>
+    <presentationArc order="231.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_TV_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UG" xlink:label="concept_UG_1" xlink:type="locator"/>
+    <presentationArc order="232.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_UG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UA" xlink:label="concept_UA_1" xlink:type="locator"/>
+    <presentationArc order="233.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_UA_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AE" xlink:label="concept_AE_1" xlink:type="locator"/>
+    <presentationArc order="234.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_AE_1" xlink:type="arc"/>
+    <presentationArc order="235.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_GB_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UM" xlink:label="concept_UM_1" xlink:type="locator"/>
+    <presentationArc order="236.5" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_UM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_US" xlink:label="concept_US_1" xlink:type="locator"/>
+    <presentationArc order="237.25" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_US_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UY" xlink:label="concept_UY_1" xlink:type="locator"/>
+    <presentationArc order="238.125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_UY_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UZ" xlink:label="concept_UZ_1" xlink:type="locator"/>
+    <presentationArc order="239.0625" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_UZ_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VU" xlink:label="concept_VU_1" xlink:type="locator"/>
+    <presentationArc order="240.03125" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VE" xlink:label="concept_VE_1" xlink:type="locator"/>
+    <presentationArc order="241.01562" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VN" xlink:label="concept_VN_1" xlink:type="locator"/>
+    <presentationArc order="242.00781" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VN_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VG" xlink:label="concept_VG_1" xlink:type="locator"/>
+    <presentationArc order="243.0039" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VG_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VI" xlink:label="concept_VI_1" xlink:type="locator"/>
+    <presentationArc order="244.00195" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_VI_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_WF" xlink:label="concept_WF_1" xlink:type="locator"/>
+    <presentationArc order="245.00098" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_WF_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EH" xlink:label="concept_EH_1" xlink:type="locator"/>
+    <presentationArc order="246.00049" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_EH_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YE" xlink:label="concept_YE_1" xlink:type="locator"/>
+    <presentationArc order="247.00024" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_YE_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YU" xlink:label="concept_YU_1" xlink:type="locator"/>
+    <presentationArc order="247.50012" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_YU_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZR" xlink:label="concept_ZR_1" xlink:type="locator"/>
+    <presentationArc order="247.75006" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ZR_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZM" xlink:label="concept_ZM_1" xlink:type="locator"/>
+    <presentationArc order="248.37503" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ZM_1" xlink:type="arc"/>
+    <loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZW" xlink:label="concept_ZW_1" xlink:type="locator"/>
+    <presentationArc order="249.37503" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountryListHeading" xlink:to="concept_ZW_1" xlink:type="arc"/>
+    <loc xlink:type="locator" xlink:href="../../../general/2027-01-01/common/common-2027-01-01.xsd#common_NotApplicableDefault" xlink:label="common_NotApplicableDefault"/>
+    <presentationArc xlink:type="arc" xlink:arcrole="http://www.xbrl.org/2003/arcrole/parent-child" xlink:from="countries_CountriesRegionsHeading" xlink:to="common_NotApplicableDefault" order="6" use="optional"/>
+  </presentationLink>
+</linkbase>

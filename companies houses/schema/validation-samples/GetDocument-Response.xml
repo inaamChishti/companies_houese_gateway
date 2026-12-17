@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://xmlgw.companieshouse.gov.uk">
+  <CompanyNumber>00000006</CompanyNumber>
+  <DocumentDate>2026-12-17</DocumentDate>
+  <DocumentType>ACCOUNTS</DocumentType>
+  <DocumentID>TEST-DOC-001</DocumentID>
+  <DocumentData content-type="application-pdf" content-encoding="base64">VGVzdA==</DocumentData>
+</Document>

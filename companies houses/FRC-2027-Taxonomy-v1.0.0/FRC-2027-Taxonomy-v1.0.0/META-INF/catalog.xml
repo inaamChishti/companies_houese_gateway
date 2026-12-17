@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <rewriteURI rewritePrefix="../FRS-101/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/FRS-101/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../FRS-102/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/FRS-102/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../IFRS/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/IFRS/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../fr/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/fr/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../cd/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/cd/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../general/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/general/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../reports/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/reports/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../dpl/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/dpl/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../cic/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/cic/2027-01-01/"/>
+  <rewriteURI rewritePrefix="../dsep/2027-01-01/" uriStartString="https://xbrl.frc.org.uk/dsep/2027-01-01/"/>
+</catalog>

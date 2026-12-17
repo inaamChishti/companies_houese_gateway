@@ -1,0 +1,946 @@
+<!--
+UK-Countries-Label Linkbase Version 1.0
+Copyright and other information - see http://xbrl.frc.org.uk/legal.html
+--><linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:id="http://www.corefiling.com/ns/id" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.xbrl.org/2003/linkbase http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd">
+   <labelLink xlink:role="http://www.xbrl.org/2003/role/link" xlink:type="extended">
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Africa" xlink:label="countries_Africa" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Africa" xlink:to="lbl_Africa_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Africa_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Africa</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_AllCountries" xlink:label="countries_AllCountries" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_AllCountries" xlink:to="lbl_AllCountries_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_AllCountries_labels" xlink:role="http://www.xbrl.org/2003/role/documentation" xlink:type="resource" xml:lang="en">Aggregator for all countries</label>
+      <label xlink:label="lbl_AllCountries_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">All countries</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Americas" xlink:label="countries_Americas" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Americas" xlink:to="lbl_Americas_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Americas_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Americas</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Asia" xlink:label="countries_Asia" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Asia" xlink:to="lbl_Asia_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Asia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Asia</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Australasia" xlink:label="countries_Australasia" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Australasia" xlink:to="lbl_Australasia_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Australasia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Australasia</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Caribbean" xlink:label="countries_Caribbean" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Caribbean" xlink:to="lbl_Caribbean_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Caribbean_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Caribbean</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_CentralAmerica" xlink:label="countries_CentralAmerica" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_CentralAmerica" xlink:to="lbl_CentralAmerica_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_CentralAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Central America</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_ChannelIslands" xlink:label="countries_ChannelIslands" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_ChannelIslands" xlink:to="lbl_ChannelIslands_labels" xlink:type="arc"/>
+      <label id="id_bbcc42" xlink:label="lbl_ChannelIslands_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Channel Islands</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_CountriesRegionsDimension" xlink:label="countries_CountriesRegionsDimension" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_CountriesRegionsDimension" xlink:to="lbl_CountriesRegionsDimension_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_CountriesRegionsDimension_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Countries and regions [Dimension]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_CountriesRegionsHeading" xlink:label="countries_CountriesRegionsHeading" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_CountriesRegionsHeading" xlink:to="lbl_CountriesRegionsHeading_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_CountriesRegionsHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Countries and regions [heading]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_CountryListHeading" xlink:label="countries_CountryListHeading" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_CountryListHeading" xlink:to="lbl_CountryListHeading_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_CountryListHeading_labels" xlink:role="http://www.xbrl.org/2003/role/documentation" xlink:type="resource" xml:lang="en">Groups list of countries based on International Standards Organisation (ISO) 3166-1.</label>
+      <label xlink:label="lbl_CountryListHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Country list [heading]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_EnglandWales" xlink:label="countries_EnglandWales" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_EnglandWales" xlink:to="lbl_EnglandWales_labels" xlink:type="arc"/>
+      <label id="id_df15fb" xlink:label="lbl_EnglandWales_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">England and Wales</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_England" xlink:label="countries_England" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_England" xlink:to="lbl_England_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_England_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">England</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_EuropeMiddleEastAfrica" xlink:label="countries_EuropeMiddleEastAfrica" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_EuropeMiddleEastAfrica" xlink:to="lbl_EuropeMiddleEastAfrica_labels" xlink:type="arc"/>
+      <label id="id_1c232ee" xlink:label="lbl_EuropeMiddleEastAfrica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Europe, Middle East and Africa</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_EuropeanCommunity" xlink:label="countries_EuropeanCommunity" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_EuropeanCommunity" xlink:to="lbl_EuropeanCommunity_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_EuropeanCommunity_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">European Community</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Europe" xlink:label="countries_Europe" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Europe" xlink:to="lbl_Europe_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Europe_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Europe</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion1ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion1ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 1 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion2ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion2ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 2 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion3ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion3ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 3 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion4ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion4ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 4 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion5ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion5ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 5 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion6ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion6ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion6ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion6ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion6ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 6 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion7ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion7ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion7ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion7ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion7ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 7 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion8ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion8ComponentAllCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_FurtherSpecificRegion8ComponentAllCountriesRegions" xlink:to="lbl_FurtherSpecificRegion8ComponentAllCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_FurtherSpecificRegion8ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Further specific region 8 [component of all countries and regions]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_GreatBritain" xlink:label="countries_GreatBritain" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_GreatBritain" xlink:to="lbl_GreatBritain_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_GreatBritain_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Great Britain</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_HomeCountriesHeading" xlink:label="countries_HomeCountriesHeading" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_HomeCountriesHeading" xlink:to="lbl_HomeCountriesHeading_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_HomeCountriesHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Home countries [heading]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_LatinAmericaCaribbean" xlink:label="countries_LatinAmericaCaribbean" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_LatinAmericaCaribbean" xlink:to="lbl_LatinAmericaCaribbean_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_LatinAmericaCaribbean_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Latin America and Caribbean</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_LatinAmerica" xlink:label="countries_LatinAmerica" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_LatinAmerica" xlink:to="lbl_LatinAmerica_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_LatinAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Latin America</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_MainRegionsHeading" xlink:label="countries_MainRegionsHeading" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_MainRegionsHeading" xlink:to="lbl_MainRegionsHeading_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_MainRegionsHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Main regions [heading]</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_MiddleEast" xlink:label="countries_MiddleEast" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_MiddleEast" xlink:to="lbl_MiddleEast_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_MiddleEast_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Middle East</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_NorthAmerica" xlink:label="countries_NorthAmerica" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_NorthAmerica" xlink:to="lbl_NorthAmerica_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_NorthAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">North America</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_NorthernIreland" xlink:label="countries_NorthernIreland" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_NorthernIreland" xlink:to="lbl_NorthernIreland_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_NorthernIreland_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Northern Ireland</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_OtherChannelIslands" xlink:label="countries_OtherChannelIslands" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_OtherChannelIslands" xlink:to="lbl_OtherChannelIslands_labels" xlink:type="arc"/>
+      <label id="id_1fe299f" xlink:label="lbl_OtherChannelIslands_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Other Channel Islands</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_OtherCountriesRegions" xlink:label="countries_OtherCountriesRegions" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_OtherCountriesRegions" xlink:to="lbl_OtherCountriesRegions_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_OtherCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Other countries and regions</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_RestEuropeOutsideUK" xlink:label="countries_RestEuropeOutsideUK" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_RestEuropeOutsideUK" xlink:to="lbl_RestEuropeOutsideUK_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_RestEuropeOutsideUK_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Rest of Europe, outside UK</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_RestWorldOutsideUK" xlink:label="countries_RestWorldOutsideUK" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_RestWorldOutsideUK" xlink:to="lbl_RestWorldOutsideUK_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_RestWorldOutsideUK_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Rest of world, outside UK</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Scotland" xlink:label="countries_Scotland" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Scotland" xlink:to="lbl_Scotland_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Scotland_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Scotland</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_South-eastAsia" xlink:label="countries_South-eastAsia" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_South-eastAsia" xlink:to="lbl_South-eastAsia_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_South-eastAsia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">South-east Asia</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_SouthAmerica" xlink:label="countries_SouthAmerica" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_SouthAmerica" xlink:to="lbl_SouthAmerica_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_SouthAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">South America</label>
+      <loc xlink:href="countries-2027-01-01.xsd#countries_Wales" xlink:label="countries_Wales" xlink:type="locator"/>
+      <labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="countries_Wales" xlink:to="lbl_Wales_labels" xlink:type="arc"/>
+      <label xlink:label="lbl_Wales_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Wales</label>
+      <link:label id="id_f82b58" xlink:label="lbl_RestWorldOutsideEurope_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="en">Rest of world, outside Europe</link:label>
+      <link:loc xlink:href="countries-2027-01-01.xsd#countries_RestWorldOutsideEurope" xlink:label="lbl_RestWorldOutsideEurope" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_RestWorldOutsideEurope" xlink:to="lbl_RestWorldOutsideEurope_labels" xlink:type="arc"/>
+      <link:label id="id_1791d9f7" xlink:label="lbl_Africa_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Affrica</link:label>
+      <link:label id="id_729501b0" xlink:label="lbl_AllCountries_labels" xlink:role="http://www.xbrl.org/2003/role/documentation" xlink:type="resource" xml:lang="cy">Cyfanredwr ar gyfer pob gwlad</link:label>
+      <link:label id="id_7d5c6932" xlink:label="lbl_AllCountries_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Pob gwlad</link:label>
+      <link:label id="id_153642f" xlink:label="lbl_Americas_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cyfandiroedd America</link:label>
+      <link:label id="id_e2fcc0d" xlink:label="lbl_Asia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Asia</link:label>
+      <link:label id="id_5eec4960" xlink:label="lbl_Australasia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Awstralasia</link:label>
+      <link:label id="id_35df662d" xlink:label="lbl_Caribbean_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Carib&#239;aidd</link:label>
+      <link:label id="id_56481bf6" xlink:label="lbl_CentralAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Canol America</link:label>
+      <link:label id="id_79843ae0" xlink:label="lbl_ChannelIslands_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd y Sianel</link:label>
+      <link:label id="id_79b5b657" xlink:label="lbl_CountriesRegionsDimension_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwledydd a rhanbarthau [Dimensiwn]</link:label>
+      <link:label id="id_1eb4be81" xlink:label="lbl_CountriesRegionsHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwledydd a rhanbarthau [pennawd]</link:label>
+      <link:label id="id_2a7cb1a2" xlink:label="lbl_CountryListHeading_labels" xlink:role="http://www.xbrl.org/2003/role/documentation" xlink:type="resource" xml:lang="cy">Rhestr grwpiau o wledydd yn seiliedig ar Sefydliad Safonau Rhyngwladol (ISO) 3166-1</link:label>
+      <link:label id="id_257ccac5" xlink:label="lbl_CountryListHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhestr gwledydd [pennawd]</link:label>
+      <link:label id="id_62617b84" xlink:label="lbl_England_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Lloegr</link:label>
+      <link:label id="id_6c31dcb8" xlink:label="lbl_EnglandWales_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cymru a Lloegr</link:label>
+      <link:label id="id_4416fb17" xlink:label="lbl_Europe_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ewrop</link:label>
+      <link:label id="id_19aa9127" xlink:label="lbl_EuropeMiddleEastAfrica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">T&#238;m Ewrop, y Dwyrain Canol ac Affrica</link:label>
+      <link:label id="id_309aa512" xlink:label="lbl_EuropeanCommunity_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Gymuned Ewropeaidd</link:label>
+      <link:label id="id_ab47e58" xlink:label="lbl_FurtherSpecificRegion1ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 1 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_39c3bc70" xlink:label="lbl_FurtherSpecificRegion2ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 2 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_6a6bbcd9" xlink:label="lbl_FurtherSpecificRegion3ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 3 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_4887e8d4" xlink:label="lbl_FurtherSpecificRegion4ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 4 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_2333e9f1" xlink:label="lbl_FurtherSpecificRegion5ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 5 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_609ece3d" xlink:label="lbl_FurtherSpecificRegion6ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 6 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_407bc5c8" xlink:label="lbl_FurtherSpecificRegion7ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 7 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_6ca465c4" xlink:label="lbl_FurtherSpecificRegion8ComponentAllCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rhanbarth benodol arall 8 [rhan o'r holl wleydd a rhan barthau]</link:label>
+      <link:label id="id_6293ff90" xlink:label="lbl_GreatBritain_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Prydain</link:label>
+      <link:label id="id_7ebb2fbc" xlink:label="lbl_HomeCountriesHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwledydd Prydain [pennawd]</link:label>
+      <link:label id="id_3d97df2f" xlink:label="lbl_LatinAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">America Ladin</link:label>
+      <link:label id="id_41e82380" xlink:label="lbl_LatinAmericaCaribbean_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">America Ladin a'r Carib&#238;</link:label>
+      <link:label id="id_1908ec6" xlink:label="lbl_MainRegionsHeading_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Prif ranbarthau [pennawd]</link:label>
+      <link:label id="id_2e54bc52" xlink:label="lbl_MiddleEast_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Dwyrain Canol</link:label>
+      <link:label id="id_7fc58996" xlink:label="lbl_NorthAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gogledd America</link:label>
+      <link:label id="id_7308cce1" xlink:label="lbl_NorthernIreland_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gogledd Iwerddon</link:label>
+      <link:label id="id_1fd9e10c" xlink:label="lbl_OtherChannelIslands_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Eraill y Sianel</link:label>
+      <link:label id="id_276ad4a0" xlink:label="lbl_OtherCountriesRegions_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwledydd a rhanbarthau eraill</link:label>
+      <link:label id="id_68762f31" xlink:label="lbl_RestEuropeOutsideUK_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweddill Ewrop, y tu allan i'r DU</link:label>
+      <link:label id="id_56204b61" xlink:label="lbl_RestWorldOutsideUK_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweddill y Byd, y tu allan i'r DU</link:label>
+      <link:label id="id_7efc1a95" xlink:label="lbl_Scotland_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Alban</link:label>
+      <link:label id="id_3f836009" xlink:label="lbl_South-eastAsia_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">De-ddwyrain Asia</link:label>
+      <link:label id="id_24bf616d" xlink:label="lbl_SouthAmerica_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">De America</link:label>
+      <link:label id="id_d0e9091" xlink:label="lbl_Wales_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cymru</link:label>
+      <link:label id="id_65627ea1" xlink:label="lbl_RestWorldOutsideEurope_labels" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweddill y Byd, y tu allan i Ewrop</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IM" xlink:label="concept_IM_1" xlink:type="locator"/>
+      <link:label id="lbl_IM_cy_1" xlink:label="lbl_IM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynys Manaw</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IM_1" xlink:to="lbl_IM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JE" xlink:label="concept_JE_1" xlink:type="locator"/>
+      <link:label id="lbl_JE_cy_1" xlink:label="lbl_JE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Jersey</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_JE_1" xlink:to="lbl_JE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GG" xlink:label="concept_GG_1" xlink:type="locator"/>
+      <link:label id="lbl_GG_cy_1" xlink:label="lbl_GG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guernsey</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GG_1" xlink:to="lbl_GG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AF" xlink:label="concept_AF_1" xlink:type="locator"/>
+      <link:label id="lbl_AF_cy_1" xlink:label="lbl_AF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Affganistan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AF_1" xlink:to="lbl_AF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AX" xlink:label="concept_AX_1" xlink:type="locator"/>
+      <link:label id="lbl_AX_cy_1" xlink:label="lbl_AX_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd &#197;land</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AX_1" xlink:to="lbl_AX_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AL" xlink:label="concept_AL_1" xlink:type="locator"/>
+      <link:label id="lbl_AL_cy_1" xlink:label="lbl_AL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Albania</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AL_1" xlink:to="lbl_AL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DZ" xlink:label="concept_DZ_1" xlink:type="locator"/>
+      <link:label id="lbl_DZ_cy_1" xlink:label="lbl_DZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Algeria</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DZ_1" xlink:to="lbl_DZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AS" xlink:label="concept_AS_1" xlink:type="locator"/>
+      <link:label id="lbl_AS_cy_1" xlink:label="lbl_AS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Samoa America</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AS_1" xlink:to="lbl_AS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AD" xlink:label="concept_AD_1" xlink:type="locator"/>
+      <link:label id="lbl_AD_cy_1" xlink:label="lbl_AD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Andorra</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AD_1" xlink:to="lbl_AD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AO" xlink:label="concept_AO_1" xlink:type="locator"/>
+      <link:label id="lbl_AO_cy_1" xlink:label="lbl_AO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Angola</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AO_1" xlink:to="lbl_AO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AI" xlink:label="concept_AI_1" xlink:type="locator"/>
+      <link:label id="lbl_AI_cy_1" xlink:label="lbl_AI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Anguilla</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AI_1" xlink:to="lbl_AI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AQ" xlink:label="concept_AQ_1" xlink:type="locator"/>
+      <link:label id="lbl_AQ_cy_1" xlink:label="lbl_AQ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Antarctica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AQ_1" xlink:to="lbl_AQ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AG" xlink:label="concept_AG_1" xlink:type="locator"/>
+      <link:label id="lbl_AG_cy_1" xlink:label="lbl_AG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Antigua a Barbuda</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AG_1" xlink:to="lbl_AG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AR" xlink:label="concept_AR_1" xlink:type="locator"/>
+      <link:label id="lbl_AR_cy_1" xlink:label="lbl_AR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ariannin</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AR_1" xlink:to="lbl_AR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AM" xlink:label="concept_AM_1" xlink:type="locator"/>
+      <link:label id="lbl_AM_cy_1" xlink:label="lbl_AM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Armenia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AM_1" xlink:to="lbl_AM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AW" xlink:label="concept_AW_1" xlink:type="locator"/>
+      <link:label id="lbl_AW_cy_1" xlink:label="lbl_AW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Aruba</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AW_1" xlink:to="lbl_AW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AU" xlink:label="concept_AU_1" xlink:type="locator"/>
+      <link:label id="lbl_AU_cy_1" xlink:label="lbl_AU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Awstralia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AU_1" xlink:to="lbl_AU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AT" xlink:label="concept_AT_1" xlink:type="locator"/>
+      <link:label id="lbl_AT_cy_1" xlink:label="lbl_AT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Awstria</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AT_1" xlink:to="lbl_AT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AZ" xlink:label="concept_AZ_1" xlink:type="locator"/>
+      <link:label id="lbl_AZ_cy_1" xlink:label="lbl_AZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Azerbaijan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AZ_1" xlink:to="lbl_AZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BS" xlink:label="concept_BS_1" xlink:type="locator"/>
+      <link:label id="lbl_BS_cy_1" xlink:label="lbl_BS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bahamas</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BS_1" xlink:to="lbl_BS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BH" xlink:label="concept_BH_1" xlink:type="locator"/>
+      <link:label id="lbl_BH_cy_1" xlink:label="lbl_BH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bahrain</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BH_1" xlink:to="lbl_BH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BD" xlink:label="concept_BD_1" xlink:type="locator"/>
+      <link:label id="lbl_BD_cy_1" xlink:label="lbl_BD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bangladesh</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BD_1" xlink:to="lbl_BD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BB" xlink:label="concept_BB_1" xlink:type="locator"/>
+      <link:label id="lbl_BB_cy_1" xlink:label="lbl_BB_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Barbados</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BB_1" xlink:to="lbl_BB_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BY" xlink:label="concept_BY_1" xlink:type="locator"/>
+      <link:label id="lbl_BY_cy_1" xlink:label="lbl_BY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Belarws</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BY_1" xlink:to="lbl_BY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BE" xlink:label="concept_BE_1" xlink:type="locator"/>
+      <link:label id="lbl_BE_cy_1" xlink:label="lbl_BE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad Belg</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BE_1" xlink:to="lbl_BE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BZ" xlink:label="concept_BZ_1" xlink:type="locator"/>
+      <link:label id="lbl_BZ_cy_1" xlink:label="lbl_BZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Belize</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BZ_1" xlink:to="lbl_BZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BJ" xlink:label="concept_BJ_1" xlink:type="locator"/>
+      <link:label id="lbl_BJ_cy_1" xlink:label="lbl_BJ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Benin</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BJ_1" xlink:to="lbl_BJ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BM" xlink:label="concept_BM_1" xlink:type="locator"/>
+      <link:label id="lbl_BM_cy_1" xlink:label="lbl_BM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bermiwda</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BM_1" xlink:to="lbl_BM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BT" xlink:label="concept_BT_1" xlink:type="locator"/>
+      <link:label id="lbl_BT_cy_1" xlink:label="lbl_BT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bhutan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BT_1" xlink:to="lbl_BT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BQ" xlink:label="concept_BQ_1" xlink:type="locator"/>
+      <link:label id="lbl_BQ_cy_1" xlink:label="lbl_BQ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bonaire, Sint Eustatius a Saba</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BQ_1" xlink:to="lbl_BQ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BA" xlink:label="concept_BA_1" xlink:type="locator"/>
+      <link:label id="lbl_BA_cy_1" xlink:label="lbl_BA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bosnia a Herzegovina</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BA_1" xlink:to="lbl_BA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BW" xlink:label="concept_BW_1" xlink:type="locator"/>
+      <link:label id="lbl_BW_cy_1" xlink:label="lbl_BW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Botswana</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BW_1" xlink:to="lbl_BW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BV" xlink:label="concept_BV_1" xlink:type="locator"/>
+      <link:label id="lbl_BV_cy_1" xlink:label="lbl_BV_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynys Bouvet</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BV_1" xlink:to="lbl_BV_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BR" xlink:label="concept_BR_1" xlink:type="locator"/>
+      <link:label id="lbl_BR_cy_1" xlink:label="lbl_BR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Brasil</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BR_1" xlink:to="lbl_BR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IO" xlink:label="concept_IO_1" xlink:type="locator"/>
+      <link:label id="lbl_IO_cy_1" xlink:label="lbl_IO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tiriogaeth Brydeinig Cefnfor yr India</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IO_1" xlink:to="lbl_IO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BN" xlink:label="concept_BN_1" xlink:type="locator"/>
+      <link:label id="lbl_BN_cy_1" xlink:label="lbl_BN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Brwnei Darussalam</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BN_1" xlink:to="lbl_BN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BG" xlink:label="concept_BG_1" xlink:type="locator"/>
+      <link:label id="lbl_BG_cy_1" xlink:label="lbl_BG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bwlgaria</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BG_1" xlink:to="lbl_BG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BF" xlink:label="concept_BF_1" xlink:type="locator"/>
+      <link:label id="lbl_BF_cy_1" xlink:label="lbl_BF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Burkina Faso</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BF_1" xlink:to="lbl_BF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BI" xlink:label="concept_BI_1" xlink:type="locator"/>
+      <link:label id="lbl_BI_cy_1" xlink:label="lbl_BI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Burundi</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BI_1" xlink:to="lbl_BI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KH" xlink:label="concept_KH_1" xlink:type="locator"/>
+      <link:label id="lbl_KH_cy_1" xlink:label="lbl_KH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cambodia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KH_1" xlink:to="lbl_KH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CM" xlink:label="concept_CM_1" xlink:type="locator"/>
+      <link:label id="lbl_CM_cy_1" xlink:label="lbl_CM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Camer&#373;n</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CM_1" xlink:to="lbl_CM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CA" xlink:label="concept_CA_1" xlink:type="locator"/>
+      <link:label id="lbl_CA_cy_1" xlink:label="lbl_CA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Canada</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CA_1" xlink:to="lbl_CA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KY" xlink:label="concept_KY_1" xlink:type="locator"/>
+      <link:label id="lbl_KY_cy_1" xlink:label="lbl_KY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Cayman</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KY_1" xlink:to="lbl_KY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CF" xlink:label="concept_CF_1" xlink:type="locator"/>
+      <link:label id="lbl_CF_cy_1" xlink:label="lbl_CF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweriniaeth Canol Affrica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CF_1" xlink:to="lbl_CF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TD" xlink:label="concept_TD_1" xlink:type="locator"/>
+      <link:label id="lbl_TD_cy_1" xlink:label="lbl_TD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Chad</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TD_1" xlink:to="lbl_TD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CL" xlink:label="concept_CL_1" xlink:type="locator"/>
+      <link:label id="lbl_CL_cy_1" xlink:label="lbl_CL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Chile</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CL_1" xlink:to="lbl_CL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CN" xlink:label="concept_CN_1" xlink:type="locator"/>
+      <link:label id="lbl_CN_cy_1" xlink:label="lbl_CN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tsieina</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CN_1" xlink:to="lbl_CN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CX" xlink:label="concept_CX_1" xlink:type="locator"/>
+      <link:label id="lbl_CX_cy_1" xlink:label="lbl_CX_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynys y Nadolig</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CX_1" xlink:to="lbl_CX_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CC" xlink:label="concept_CC_1" xlink:type="locator"/>
+      <link:label id="lbl_CC_cy_1" xlink:label="lbl_CC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Cocos (Keeling)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CC_1" xlink:to="lbl_CC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CO" xlink:label="concept_CO_1" xlink:type="locator"/>
+      <link:label id="lbl_CO_cy_1" xlink:label="lbl_CO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Colombia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CO_1" xlink:to="lbl_CO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KM" xlink:label="concept_KM_1" xlink:type="locator"/>
+      <link:label id="lbl_KM_cy_1" xlink:label="lbl_KM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Comoros</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KM_1" xlink:to="lbl_KM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CG" xlink:label="concept_CG_1" xlink:type="locator"/>
+      <link:label id="lbl_CG_cy_1" xlink:label="lbl_CG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Congo</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CG_1" xlink:to="lbl_CG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CD" xlink:label="concept_CD_1" xlink:type="locator"/>
+      <link:label id="lbl_CD_cy_1" xlink:label="lbl_CD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Congo (Gweriniaeth Ddemocrataidd)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CD_1" xlink:to="lbl_CD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CK" xlink:label="concept_CK_1" xlink:type="locator"/>
+      <link:label id="lbl_CK_cy_1" xlink:label="lbl_CK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Cook</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CK_1" xlink:to="lbl_CK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CR" xlink:label="concept_CR_1" xlink:type="locator"/>
+      <link:label id="lbl_CR_cy_1" xlink:label="lbl_CR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Costa Rica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CR_1" xlink:to="lbl_CR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CI" xlink:label="concept_CI_1" xlink:type="locator"/>
+      <link:label id="lbl_CI_cy_1" xlink:label="lbl_CI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">C&#244;te d'Ivoire</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CI_1" xlink:to="lbl_CI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HR" xlink:label="concept_HR_1" xlink:type="locator"/>
+      <link:label id="lbl_HR_cy_1" xlink:label="lbl_HR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Croatia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HR_1" xlink:to="lbl_HR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CU" xlink:label="concept_CU_1" xlink:type="locator"/>
+      <link:label id="lbl_CU_cy_1" xlink:label="lbl_CU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cuba</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CU_1" xlink:to="lbl_CU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CW" xlink:label="concept_CW_1" xlink:type="locator"/>
+      <link:label id="lbl_CW_cy_1" xlink:label="lbl_CW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cura&#231;ao</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CW_1" xlink:to="lbl_CW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CY" xlink:label="concept_CY_1" xlink:type="locator"/>
+      <link:label id="lbl_CY_cy_1" xlink:label="lbl_CY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cyprus</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CY_1" xlink:to="lbl_CY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CZ" xlink:label="concept_CZ_1" xlink:type="locator"/>
+      <link:label id="lbl_CZ_cy_1" xlink:label="lbl_CZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Weriniaeth Tsiec</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CZ_1" xlink:to="lbl_CZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DK" xlink:label="concept_DK_1" xlink:type="locator"/>
+      <link:label id="lbl_DK_cy_1" xlink:label="lbl_DK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Denmarc</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DK_1" xlink:to="lbl_DK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DJ" xlink:label="concept_DJ_1" xlink:type="locator"/>
+      <link:label id="lbl_DJ_cy_1" xlink:label="lbl_DJ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Djibouti</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DJ_1" xlink:to="lbl_DJ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DM" xlink:label="concept_DM_1" xlink:type="locator"/>
+      <link:label id="lbl_DM_cy_1" xlink:label="lbl_DM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Dominica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DM_1" xlink:to="lbl_DM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DO" xlink:label="concept_DO_1" xlink:type="locator"/>
+      <link:label id="lbl_DO_cy_1" xlink:label="lbl_DO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweriniaeth Dominica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DO_1" xlink:to="lbl_DO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EC" xlink:label="concept_EC_1" xlink:type="locator"/>
+      <link:label id="lbl_EC_cy_1" xlink:label="lbl_EC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ecuador</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_EC_1" xlink:to="lbl_EC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EG" xlink:label="concept_EG_1" xlink:type="locator"/>
+      <link:label id="lbl_EG_cy_1" xlink:label="lbl_EG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Aifft</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_EG_1" xlink:to="lbl_EG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SV" xlink:label="concept_SV_1" xlink:type="locator"/>
+      <link:label id="lbl_SV_cy_1" xlink:label="lbl_SV_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">El Salvador</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SV_1" xlink:to="lbl_SV_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GQ" xlink:label="concept_GQ_1" xlink:type="locator"/>
+      <link:label id="lbl_GQ_cy_1" xlink:label="lbl_GQ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gini Gyhydeddol</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GQ_1" xlink:to="lbl_GQ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ER" xlink:label="concept_ER_1" xlink:type="locator"/>
+      <link:label id="lbl_ER_cy_1" xlink:label="lbl_ER_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Eritrea</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ER_1" xlink:to="lbl_ER_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EE" xlink:label="concept_EE_1" xlink:type="locator"/>
+      <link:label id="lbl_EE_cy_1" xlink:label="lbl_EE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Estonia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_EE_1" xlink:to="lbl_EE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ET" xlink:label="concept_ET_1" xlink:type="locator"/>
+      <link:label id="lbl_ET_cy_1" xlink:label="lbl_ET_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ethiopia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ET_1" xlink:to="lbl_ET_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FJ" xlink:label="concept_FJ_1" xlink:type="locator"/>
+      <link:label id="lbl_FJ_cy_1" xlink:label="lbl_FJ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Fiji</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_FJ_1" xlink:to="lbl_FJ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FI" xlink:label="concept_FI_1" xlink:type="locator"/>
+      <link:label id="lbl_FI_cy_1" xlink:label="lbl_FI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Ffindir</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_FI_1" xlink:to="lbl_FI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FR" xlink:label="concept_FR_1" xlink:type="locator"/>
+      <link:label id="lbl_FR_cy_1" xlink:label="lbl_FR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ffrainc</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_FR_1" xlink:to="lbl_FR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GF" xlink:label="concept_GF_1" xlink:type="locator"/>
+      <link:label id="lbl_GF_cy_1" xlink:label="lbl_GF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guiana Ffrengig</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GF_1" xlink:to="lbl_GF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PF" xlink:label="concept_PF_1" xlink:type="locator"/>
+      <link:label id="lbl_PF_cy_1" xlink:label="lbl_PF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Polynesia Ffrengig</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PF_1" xlink:to="lbl_PF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TF" xlink:label="concept_TF_1" xlink:type="locator"/>
+      <link:label id="lbl_TF_cy_1" xlink:label="lbl_TF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tiriogaethau Deheuol Ffrengig</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TF_1" xlink:to="lbl_TF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GA" xlink:label="concept_GA_1" xlink:type="locator"/>
+      <link:label id="lbl_GA_cy_1" xlink:label="lbl_GA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gabon</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GA_1" xlink:to="lbl_GA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GM" xlink:label="concept_GM_1" xlink:type="locator"/>
+      <link:label id="lbl_GM_cy_1" xlink:label="lbl_GM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gambia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GM_1" xlink:to="lbl_GM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GE" xlink:label="concept_GE_1" xlink:type="locator"/>
+      <link:label id="lbl_GE_cy_1" xlink:label="lbl_GE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Georgia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GE_1" xlink:to="lbl_GE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_DE" xlink:label="concept_DE_1" xlink:type="locator"/>
+      <link:label id="lbl_DE_cy_1" xlink:label="lbl_DE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Almaen</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_DE_1" xlink:to="lbl_DE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GH" xlink:label="concept_GH_1" xlink:type="locator"/>
+      <link:label id="lbl_GH_cy_1" xlink:label="lbl_GH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ghana</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GH_1" xlink:to="lbl_GH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GI" xlink:label="concept_GI_1" xlink:type="locator"/>
+      <link:label id="lbl_GI_cy_1" xlink:label="lbl_GI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gibraltar</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GI_1" xlink:to="lbl_GI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GR" xlink:label="concept_GR_1" xlink:type="locator"/>
+      <link:label id="lbl_GR_cy_1" xlink:label="lbl_GR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad Groeg</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GR_1" xlink:to="lbl_GR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GL" xlink:label="concept_GL_1" xlink:type="locator"/>
+      <link:label id="lbl_GL_cy_1" xlink:label="lbl_GL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Ynys Las</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GL_1" xlink:to="lbl_GL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GD" xlink:label="concept_GD_1" xlink:type="locator"/>
+      <link:label id="lbl_GD_cy_1" xlink:label="lbl_GD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Grenada</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GD_1" xlink:to="lbl_GD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GP" xlink:label="concept_GP_1" xlink:type="locator"/>
+      <link:label id="lbl_GP_cy_1" xlink:label="lbl_GP_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guadeloupe</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GP_1" xlink:to="lbl_GP_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GU" xlink:label="concept_GU_1" xlink:type="locator"/>
+      <link:label id="lbl_GU_cy_1" xlink:label="lbl_GU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guam</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GU_1" xlink:to="lbl_GU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GT" xlink:label="concept_GT_1" xlink:type="locator"/>
+      <link:label id="lbl_GT_cy_1" xlink:label="lbl_GT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guatemala</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GT_1" xlink:to="lbl_GT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GN" xlink:label="concept_GN_1" xlink:type="locator"/>
+      <link:label id="lbl_GN_cy_1" xlink:label="lbl_GN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guinea</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GN_1" xlink:to="lbl_GN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GW" xlink:label="concept_GW_1" xlink:type="locator"/>
+      <link:label id="lbl_GW_cy_1" xlink:label="lbl_GW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guinea-Bissau</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GW_1" xlink:to="lbl_GW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GY" xlink:label="concept_GY_1" xlink:type="locator"/>
+      <link:label id="lbl_GY_cy_1" xlink:label="lbl_GY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Guyana</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GY_1" xlink:to="lbl_GY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HT" xlink:label="concept_HT_1" xlink:type="locator"/>
+      <link:label id="lbl_HT_cy_1" xlink:label="lbl_HT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Haiti</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HT_1" xlink:to="lbl_HT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HM" xlink:label="concept_HM_1" xlink:type="locator"/>
+      <link:label id="lbl_HM_cy_1" xlink:label="lbl_HM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Heard ac Ynysoedd Mcdonald</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HM_1" xlink:to="lbl_HM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VA" xlink:label="concept_VA_1" xlink:type="locator"/>
+      <link:label id="lbl_VA_cy_1" xlink:label="lbl_VA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Esgobaeth Sanctaidd</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VA_1" xlink:to="lbl_VA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HN" xlink:label="concept_HN_1" xlink:type="locator"/>
+      <link:label id="lbl_HN_cy_1" xlink:label="lbl_HN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Honduras</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HN_1" xlink:to="lbl_HN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HK" xlink:label="concept_HK_1" xlink:type="locator"/>
+      <link:label id="lbl_HK_cy_1" xlink:label="lbl_HK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Hong Kong</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HK_1" xlink:to="lbl_HK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_HU" xlink:label="concept_HU_1" xlink:type="locator"/>
+      <link:label id="lbl_HU_cy_1" xlink:label="lbl_HU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Hwngari</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_HU_1" xlink:to="lbl_HU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IS" xlink:label="concept_IS_1" xlink:type="locator"/>
+      <link:label id="lbl_IS_cy_1" xlink:label="lbl_IS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad yr I&#226;</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IS_1" xlink:to="lbl_IS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IN" xlink:label="concept_IN_1" xlink:type="locator"/>
+      <link:label id="lbl_IN_cy_1" xlink:label="lbl_IN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">India</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IN_1" xlink:to="lbl_IN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ID" xlink:label="concept_ID_1" xlink:type="locator"/>
+      <link:label id="lbl_ID_cy_1" xlink:label="lbl_ID_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Indonesia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ID_1" xlink:to="lbl_ID_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IR" xlink:label="concept_IR_1" xlink:type="locator"/>
+      <link:label id="lbl_IR_cy_1" xlink:label="lbl_IR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Iran (Gweriniaeth Islamaidd)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IR_1" xlink:to="lbl_IR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IQ" xlink:label="concept_IQ_1" xlink:type="locator"/>
+      <link:label id="lbl_IQ_cy_1" xlink:label="lbl_IQ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Irac</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IQ_1" xlink:to="lbl_IQ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IE" xlink:label="concept_IE_1" xlink:type="locator"/>
+      <link:label id="lbl_IE_cy_1" xlink:label="lbl_IE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Iwerddon</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IE_1" xlink:to="lbl_IE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IL" xlink:label="concept_IL_1" xlink:type="locator"/>
+      <link:label id="lbl_IL_cy_1" xlink:label="lbl_IL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Israel</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IL_1" xlink:to="lbl_IL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_IT" xlink:label="concept_IT_1" xlink:type="locator"/>
+      <link:label id="lbl_IT_cy_1" xlink:label="lbl_IT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Eidal</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_IT_1" xlink:to="lbl_IT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JM" xlink:label="concept_JM_1" xlink:type="locator"/>
+      <link:label id="lbl_JM_cy_1" xlink:label="lbl_JM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Jamaica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_JM_1" xlink:to="lbl_JM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JP" xlink:label="concept_JP_1" xlink:type="locator"/>
+      <link:label id="lbl_JP_cy_1" xlink:label="lbl_JP_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Japan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_JP_1" xlink:to="lbl_JP_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_JO" xlink:label="concept_JO_1" xlink:type="locator"/>
+      <link:label id="lbl_JO_cy_1" xlink:label="lbl_JO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad yr Iorddonen</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_JO_1" xlink:to="lbl_JO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KZ" xlink:label="concept_KZ_1" xlink:type="locator"/>
+      <link:label id="lbl_KZ_cy_1" xlink:label="lbl_KZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Kazakhstan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KZ_1" xlink:to="lbl_KZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KE" xlink:label="concept_KE_1" xlink:type="locator"/>
+      <link:label id="lbl_KE_cy_1" xlink:label="lbl_KE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Kenya</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KE_1" xlink:to="lbl_KE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KI" xlink:label="concept_KI_1" xlink:type="locator"/>
+      <link:label id="lbl_KI_cy_1" xlink:label="lbl_KI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Kiribati</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KI_1" xlink:to="lbl_KI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KP" xlink:label="concept_KP_1" xlink:type="locator"/>
+      <link:label id="lbl_KP_cy_1" xlink:label="lbl_KP_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Korea (Gweriniaeth Ddemocrataidd y Bobl)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KP_1" xlink:to="lbl_KP_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KR" xlink:label="concept_KR_1" xlink:type="locator"/>
+      <link:label id="lbl_KR_cy_1" xlink:label="lbl_KR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Korea (Gweriniaeth)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KR_1" xlink:to="lbl_KR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KW" xlink:label="concept_KW_1" xlink:type="locator"/>
+      <link:label id="lbl_KW_cy_1" xlink:label="lbl_KW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Kuwait</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KW_1" xlink:to="lbl_KW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KG" xlink:label="concept_KG_1" xlink:type="locator"/>
+      <link:label id="lbl_KG_cy_1" xlink:label="lbl_KG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Kyrgyzstan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KG_1" xlink:to="lbl_KG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LA" xlink:label="concept_LA_1" xlink:type="locator"/>
+      <link:label id="lbl_LA_cy_1" xlink:label="lbl_LA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweriniaeth Ddemocrataidd Pobl Lao</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LA_1" xlink:to="lbl_LA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LV" xlink:label="concept_LV_1" xlink:type="locator"/>
+      <link:label id="lbl_LV_cy_1" xlink:label="lbl_LV_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Latfia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LV_1" xlink:to="lbl_LV_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LB" xlink:label="concept_LB_1" xlink:type="locator"/>
+      <link:label id="lbl_LB_cy_1" xlink:label="lbl_LB_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Libanus</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LB_1" xlink:to="lbl_LB_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LS" xlink:label="concept_LS_1" xlink:type="locator"/>
+      <link:label id="lbl_LS_cy_1" xlink:label="lbl_LS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Lesotho</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LS_1" xlink:to="lbl_LS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LR" xlink:label="concept_LR_1" xlink:type="locator"/>
+      <link:label id="lbl_LR_cy_1" xlink:label="lbl_LR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Liberia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LR_1" xlink:to="lbl_LR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LY" xlink:label="concept_LY_1" xlink:type="locator"/>
+      <link:label id="lbl_LY_cy_1" xlink:label="lbl_LY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Libya</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LY_1" xlink:to="lbl_LY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LI" xlink:label="concept_LI_1" xlink:type="locator"/>
+      <link:label id="lbl_LI_cy_1" xlink:label="lbl_LI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Liechtenstein</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LI_1" xlink:to="lbl_LI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LT" xlink:label="concept_LT_1" xlink:type="locator"/>
+      <link:label id="lbl_LT_cy_1" xlink:label="lbl_LT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Lithwania</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LT_1" xlink:to="lbl_LT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LU" xlink:label="concept_LU_1" xlink:type="locator"/>
+      <link:label id="lbl_LU_cy_1" xlink:label="lbl_LU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Lwcsembwrg</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LU_1" xlink:to="lbl_LU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MO" xlink:label="concept_MO_1" xlink:type="locator"/>
+      <link:label id="lbl_MO_cy_1" xlink:label="lbl_MO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Macao</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MO_1" xlink:to="lbl_MO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MG" xlink:label="concept_MG_1" xlink:type="locator"/>
+      <link:label id="lbl_MG_cy_1" xlink:label="lbl_MG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Madagasgar</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MG_1" xlink:to="lbl_MG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MW" xlink:label="concept_MW_1" xlink:type="locator"/>
+      <link:label id="lbl_MW_cy_1" xlink:label="lbl_MW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Malawi</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MW_1" xlink:to="lbl_MW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MY" xlink:label="concept_MY_1" xlink:type="locator"/>
+      <link:label id="lbl_MY_cy_1" xlink:label="lbl_MY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Malaysia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MY_1" xlink:to="lbl_MY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MV" xlink:label="concept_MV_1" xlink:type="locator"/>
+      <link:label id="lbl_MV_cy_1" xlink:label="lbl_MV_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Maldives</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MV_1" xlink:to="lbl_MV_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ML" xlink:label="concept_ML_1" xlink:type="locator"/>
+      <link:label id="lbl_ML_cy_1" xlink:label="lbl_ML_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mali</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ML_1" xlink:to="lbl_ML_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MT" xlink:label="concept_MT_1" xlink:type="locator"/>
+      <link:label id="lbl_MT_cy_1" xlink:label="lbl_MT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Malta</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MT_1" xlink:to="lbl_MT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MH" xlink:label="concept_MH_1" xlink:type="locator"/>
+      <link:label id="lbl_MH_cy_1" xlink:label="lbl_MH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Marshall</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MH_1" xlink:to="lbl_MH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MQ" xlink:label="concept_MQ_1" xlink:type="locator"/>
+      <link:label id="lbl_MQ_cy_1" xlink:label="lbl_MQ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Martinique</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MQ_1" xlink:to="lbl_MQ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MR" xlink:label="concept_MR_1" xlink:type="locator"/>
+      <link:label id="lbl_MR_cy_1" xlink:label="lbl_MR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mauritania</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MR_1" xlink:to="lbl_MR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MU" xlink:label="concept_MU_1" xlink:type="locator"/>
+      <link:label id="lbl_MU_cy_1" xlink:label="lbl_MU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mauritius</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MU_1" xlink:to="lbl_MU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YT" xlink:label="concept_YT_1" xlink:type="locator"/>
+      <link:label id="lbl_YT_cy_1" xlink:label="lbl_YT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mayotte</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_YT_1" xlink:to="lbl_YT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MX" xlink:label="concept_MX_1" xlink:type="locator"/>
+      <link:label id="lbl_MX_cy_1" xlink:label="lbl_MX_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mecsico</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MX_1" xlink:to="lbl_MX_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FM" xlink:label="concept_FM_1" xlink:type="locator"/>
+      <link:label id="lbl_FM_cy_1" xlink:label="lbl_FM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Micronesia (Taleithiau Ffederal)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_FM_1" xlink:to="lbl_FM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MC" xlink:label="concept_MC_1" xlink:type="locator"/>
+      <link:label id="lbl_MC_cy_1" xlink:label="lbl_MC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Monaco</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MC_1" xlink:to="lbl_MC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MN" xlink:label="concept_MN_1" xlink:type="locator"/>
+      <link:label id="lbl_MN_cy_1" xlink:label="lbl_MN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mongolia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MN_1" xlink:to="lbl_MN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ME" xlink:label="concept_ME_1" xlink:type="locator"/>
+      <link:label id="lbl_ME_cy_1" xlink:label="lbl_ME_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Montenegro</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ME_1" xlink:to="lbl_ME_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MS" xlink:label="concept_MS_1" xlink:type="locator"/>
+      <link:label id="lbl_MS_cy_1" xlink:label="lbl_MS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Montserrat</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MS_1" xlink:to="lbl_MS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MA" xlink:label="concept_MA_1" xlink:type="locator"/>
+      <link:label id="lbl_MA_cy_1" xlink:label="lbl_MA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Moroco</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MA_1" xlink:to="lbl_MA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MZ" xlink:label="concept_MZ_1" xlink:type="locator"/>
+      <link:label id="lbl_MZ_cy_1" xlink:label="lbl_MZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Mozambique</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MZ_1" xlink:to="lbl_MZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MM" xlink:label="concept_MM_1" xlink:type="locator"/>
+      <link:label id="lbl_MM_cy_1" xlink:label="lbl_MM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Myanmar</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MM_1" xlink:to="lbl_MM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NA" xlink:label="concept_NA_1" xlink:type="locator"/>
+      <link:label id="lbl_NA_cy_1" xlink:label="lbl_NA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Namibia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NA_1" xlink:to="lbl_NA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NR" xlink:label="concept_NR_1" xlink:type="locator"/>
+      <link:label id="lbl_NR_cy_1" xlink:label="lbl_NR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Naoero</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NR_1" xlink:to="lbl_NR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NP" xlink:label="concept_NP_1" xlink:type="locator"/>
+      <link:label id="lbl_NP_cy_1" xlink:label="lbl_NP_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Nepal</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NP_1" xlink:to="lbl_NP_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NC" xlink:label="concept_NC_1" xlink:type="locator"/>
+      <link:label id="lbl_NC_cy_1" xlink:label="lbl_NC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Caledonia Newydd</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NC_1" xlink:to="lbl_NC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NZ" xlink:label="concept_NZ_1" xlink:type="locator"/>
+      <link:label id="lbl_NZ_cy_1" xlink:label="lbl_NZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Seland Newydd</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NZ_1" xlink:to="lbl_NZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NI" xlink:label="concept_NI_1" xlink:type="locator"/>
+      <link:label id="lbl_NI_cy_1" xlink:label="lbl_NI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Nicaragua</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NI_1" xlink:to="lbl_NI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NE" xlink:label="concept_NE_1" xlink:type="locator"/>
+      <link:label id="lbl_NE_cy_1" xlink:label="lbl_NE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Niger</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NE_1" xlink:to="lbl_NE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NG" xlink:label="concept_NG_1" xlink:type="locator"/>
+      <link:label id="lbl_NG_cy_1" xlink:label="lbl_NG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Nigeria</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NG_1" xlink:to="lbl_NG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NU" xlink:label="concept_NU_1" xlink:type="locator"/>
+      <link:label id="lbl_NU_cy_1" xlink:label="lbl_NU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Niue</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NU_1" xlink:to="lbl_NU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NF" xlink:label="concept_NF_1" xlink:type="locator"/>
+      <link:label id="lbl_NF_cy_1" xlink:label="lbl_NF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynys Norfolk</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NF_1" xlink:to="lbl_NF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MP" xlink:label="concept_MP_1" xlink:type="locator"/>
+      <link:label id="lbl_MP_cy_1" xlink:label="lbl_MP_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Gogleddol Mariana</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MP_1" xlink:to="lbl_MP_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NO" xlink:label="concept_NO_1" xlink:type="locator"/>
+      <link:label id="lbl_NO_cy_1" xlink:label="lbl_NO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Norwy</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_NO_1" xlink:to="lbl_NO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_OM" xlink:label="concept_OM_1" xlink:type="locator"/>
+      <link:label id="lbl_OM_cy_1" xlink:label="lbl_OM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Oman</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_OM_1" xlink:to="lbl_OM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PK" xlink:label="concept_PK_1" xlink:type="locator"/>
+      <link:label id="lbl_PK_cy_1" xlink:label="lbl_PK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Pacistan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PK_1" xlink:to="lbl_PK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PW" xlink:label="concept_PW_1" xlink:type="locator"/>
+      <link:label id="lbl_PW_cy_1" xlink:label="lbl_PW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Palau</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PW_1" xlink:to="lbl_PW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PA" xlink:label="concept_PA_1" xlink:type="locator"/>
+      <link:label id="lbl_PA_cy_1" xlink:label="lbl_PA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Panama</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PA_1" xlink:to="lbl_PA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PG" xlink:label="concept_PG_1" xlink:type="locator"/>
+      <link:label id="lbl_PG_cy_1" xlink:label="lbl_PG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Papua Guinea Newydd</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PG_1" xlink:to="lbl_PG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PY" xlink:label="concept_PY_1" xlink:type="locator"/>
+      <link:label id="lbl_PY_cy_1" xlink:label="lbl_PY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Paraguay</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PY_1" xlink:to="lbl_PY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PE" xlink:label="concept_PE_1" xlink:type="locator"/>
+      <link:label id="lbl_PE_cy_1" xlink:label="lbl_PE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Periw</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PE_1" xlink:to="lbl_PE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PH" xlink:label="concept_PH_1" xlink:type="locator"/>
+      <link:label id="lbl_PH_cy_1" xlink:label="lbl_PH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd y Philippines</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PH_1" xlink:to="lbl_PH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PN" xlink:label="concept_PN_1" xlink:type="locator"/>
+      <link:label id="lbl_PN_cy_1" xlink:label="lbl_PN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Pitcairn</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PN_1" xlink:to="lbl_PN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PL" xlink:label="concept_PL_1" xlink:type="locator"/>
+      <link:label id="lbl_PL_cy_1" xlink:label="lbl_PL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad Pwyl</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PL_1" xlink:to="lbl_PL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PT" xlink:label="concept_PT_1" xlink:type="locator"/>
+      <link:label id="lbl_PT_cy_1" xlink:label="lbl_PT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Portiwgal</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PT_1" xlink:to="lbl_PT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PR" xlink:label="concept_PR_1" xlink:type="locator"/>
+      <link:label id="lbl_PR_cy_1" xlink:label="lbl_PR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Puerto Rico</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PR_1" xlink:to="lbl_PR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_QA" xlink:label="concept_QA_1" xlink:type="locator"/>
+      <link:label id="lbl_QA_cy_1" xlink:label="lbl_QA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Qatar</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_QA_1" xlink:to="lbl_QA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RE" xlink:label="concept_RE_1" xlink:type="locator"/>
+      <link:label id="lbl_RE_cy_1" xlink:label="lbl_RE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">R&#233;union</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_RE_1" xlink:to="lbl_RE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RO" xlink:label="concept_RO_1" xlink:type="locator"/>
+      <link:label id="lbl_RO_cy_1" xlink:label="lbl_RO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rwmania</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_RO_1" xlink:to="lbl_RO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RU" xlink:label="concept_RU_1" xlink:type="locator"/>
+      <link:label id="lbl_RU_cy_1" xlink:label="lbl_RU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ffederasiwn Rwsia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_RU_1" xlink:to="lbl_RU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RW" xlink:label="concept_RW_1" xlink:type="locator"/>
+      <link:label id="lbl_RW_cy_1" xlink:label="lbl_RW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Rwanda</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_RW_1" xlink:to="lbl_RW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BL" xlink:label="concept_BL_1" xlink:type="locator"/>
+      <link:label id="lbl_BL_cy_1" xlink:label="lbl_BL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saint-Barth&#233;lemy</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_BL_1" xlink:to="lbl_BL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SH" xlink:label="concept_SH_1" xlink:type="locator"/>
+      <link:label id="lbl_SH_cy_1" xlink:label="lbl_SH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">St Helena, Ascension a Tristan da Cunha</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SH_1" xlink:to="lbl_SH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_KN" xlink:label="concept_KN_1" xlink:type="locator"/>
+      <link:label id="lbl_KN_cy_1" xlink:label="lbl_KN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saint Kitts a Nevis</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_KN_1" xlink:to="lbl_KN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LC" xlink:label="concept_LC_1" xlink:type="locator"/>
+      <link:label id="lbl_LC_cy_1" xlink:label="lbl_LC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saint Lucia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LC_1" xlink:to="lbl_LC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MF" xlink:label="concept_MF_1" xlink:type="locator"/>
+      <link:label id="lbl_MF_cy_1" xlink:label="lbl_MF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saint Martin (Rhan Ffrengig)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_MF_1" xlink:to="lbl_MF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PM" xlink:label="concept_PM_1" xlink:type="locator"/>
+      <link:label id="lbl_PM_cy_1" xlink:label="lbl_PM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">San Pierre a Miquelon</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_PM_1" xlink:to="lbl_PM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VC" xlink:label="concept_VC_1" xlink:type="locator"/>
+      <link:label id="lbl_VC_cy_1" xlink:label="lbl_VC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saint Vincent a'r Grenadines</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VC_1" xlink:to="lbl_VC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_WS" xlink:label="concept_WS_1" xlink:type="locator"/>
+      <link:label id="lbl_WS_cy_1" xlink:label="lbl_WS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Samoa</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_WS_1" xlink:to="lbl_WS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SM" xlink:label="concept_SM_1" xlink:type="locator"/>
+      <link:label id="lbl_SM_cy_1" xlink:label="lbl_SM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">San Marino</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SM_1" xlink:to="lbl_SM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ST" xlink:label="concept_ST_1" xlink:type="locator"/>
+      <link:label id="lbl_ST_cy_1" xlink:label="lbl_ST_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sao Tome a Principe</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ST_1" xlink:to="lbl_ST_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SA" xlink:label="concept_SA_1" xlink:type="locator"/>
+      <link:label id="lbl_SA_cy_1" xlink:label="lbl_SA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Saudi Arabia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SA_1" xlink:to="lbl_SA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SN" xlink:label="concept_SN_1" xlink:type="locator"/>
+      <link:label id="lbl_SN_cy_1" xlink:label="lbl_SN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Senegal</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SN_1" xlink:to="lbl_SN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_RS" xlink:label="concept_RS_1" xlink:type="locator"/>
+      <link:label id="lbl_RS_cy_1" xlink:label="lbl_RS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Serbia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_RS_1" xlink:to="lbl_RS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SC" xlink:label="concept_SC_1" xlink:type="locator"/>
+      <link:label id="lbl_SC_cy_1" xlink:label="lbl_SC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Seychelles</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SC_1" xlink:to="lbl_SC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SL" xlink:label="concept_SL_1" xlink:type="locator"/>
+      <link:label id="lbl_SL_cy_1" xlink:label="lbl_SL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sierra Leone</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SL_1" xlink:to="lbl_SL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SG" xlink:label="concept_SG_1" xlink:type="locator"/>
+      <link:label id="lbl_SG_cy_1" xlink:label="lbl_SG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Singap&#244;r</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SG_1" xlink:to="lbl_SG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SX" xlink:label="concept_SX_1" xlink:type="locator"/>
+      <link:label id="lbl_SX_cy_1" xlink:label="lbl_SX_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sint Maarten (Rhan Iseldiraidd)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SX_1" xlink:to="lbl_SX_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SK" xlink:label="concept_SK_1" xlink:type="locator"/>
+      <link:label id="lbl_SK_cy_1" xlink:label="lbl_SK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Slofacia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SK_1" xlink:to="lbl_SK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SI" xlink:label="concept_SI_1" xlink:type="locator"/>
+      <link:label id="lbl_SI_cy_1" xlink:label="lbl_SI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Slofenia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SI_1" xlink:to="lbl_SI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SB" xlink:label="concept_SB_1" xlink:type="locator"/>
+      <link:label id="lbl_SB_cy_1" xlink:label="lbl_SB_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Solomon</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SB_1" xlink:to="lbl_SB_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SO" xlink:label="concept_SO_1" xlink:type="locator"/>
+      <link:label id="lbl_SO_cy_1" xlink:label="lbl_SO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Somalia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SO_1" xlink:to="lbl_SO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZA" xlink:label="concept_ZA_1" xlink:type="locator"/>
+      <link:label id="lbl_ZA_cy_1" xlink:label="lbl_ZA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">De Affrica</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ZA_1" xlink:to="lbl_ZA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GS" xlink:label="concept_GS_1" xlink:type="locator"/>
+      <link:label id="lbl_GS_cy_1" xlink:label="lbl_GS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd De Georgia a De Sandwich</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_GS_1" xlink:to="lbl_GS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SS" xlink:label="concept_SS_1" xlink:type="locator"/>
+      <link:label id="lbl_SS_cy_1" xlink:label="lbl_SS_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">De Swdan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SS_1" xlink:to="lbl_SS_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ES" xlink:label="concept_ES_1" xlink:type="locator"/>
+      <link:label id="lbl_ES_cy_1" xlink:label="lbl_ES_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sbaen</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ES_1" xlink:to="lbl_ES_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_LK" xlink:label="concept_LK_1" xlink:type="locator"/>
+      <link:label id="lbl_LK_cy_1" xlink:label="lbl_LK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sri Lanka</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_LK_1" xlink:to="lbl_LK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SD" xlink:label="concept_SD_1" xlink:type="locator"/>
+      <link:label id="lbl_SD_cy_1" xlink:label="lbl_SD_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Swdan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SD_1" xlink:to="lbl_SD_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SR" xlink:label="concept_SR_1" xlink:type="locator"/>
+      <link:label id="lbl_SR_cy_1" xlink:label="lbl_SR_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Suriname</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SR_1" xlink:to="lbl_SR_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SJ" xlink:label="concept_SJ_1" xlink:type="locator"/>
+      <link:label id="lbl_SJ_cy_1" xlink:label="lbl_SJ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Svalbard a Jan Mayen</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SJ_1" xlink:to="lbl_SJ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SE" xlink:label="concept_SE_1" xlink:type="locator"/>
+      <link:label id="lbl_SE_cy_1" xlink:label="lbl_SE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Sweden</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SE_1" xlink:to="lbl_SE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CH" xlink:label="concept_CH_1" xlink:type="locator"/>
+      <link:label id="lbl_CH_cy_1" xlink:label="lbl_CH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Y Swistir</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_CH_1" xlink:to="lbl_CH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SY" xlink:label="concept_SY_1" xlink:type="locator"/>
+      <link:label id="lbl_SY_cy_1" xlink:label="lbl_SY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gweriniaeth Arab Syria</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_SY_1" xlink:to="lbl_SY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TW" xlink:label="concept_TW_1" xlink:type="locator"/>
+      <link:label id="lbl_TW_cy_1" xlink:label="lbl_TW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Taiwan (Talaith Tsieina)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TW_1" xlink:to="lbl_TW_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TJ" xlink:label="concept_TJ_1" xlink:type="locator"/>
+      <link:label id="lbl_TJ_cy_1" xlink:label="lbl_TJ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tajicistan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TJ_1" xlink:to="lbl_TJ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TH" xlink:label="concept_TH_1" xlink:type="locator"/>
+      <link:label id="lbl_TH_cy_1" xlink:label="lbl_TH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad Thai</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TH_1" xlink:to="lbl_TH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TL" xlink:label="concept_TL_1" xlink:type="locator"/>
+      <link:label id="lbl_TL_cy_1" xlink:label="lbl_TL_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Timor-Leste</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TL_1" xlink:to="lbl_TL_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TG" xlink:label="concept_TG_1" xlink:type="locator"/>
+      <link:label id="lbl_TG_cy_1" xlink:label="lbl_TG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Togo</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TG_1" xlink:to="lbl_TG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TK" xlink:label="concept_TK_1" xlink:type="locator"/>
+      <link:label id="lbl_TK_cy_1" xlink:label="lbl_TK_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tokelau</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TK_1" xlink:to="lbl_TK_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TO" xlink:label="concept_TO_1" xlink:type="locator"/>
+      <link:label id="lbl_TO_cy_1" xlink:label="lbl_TO_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tonga</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TO_1" xlink:to="lbl_TO_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TT" xlink:label="concept_TT_1" xlink:type="locator"/>
+      <link:label id="lbl_TT_cy_1" xlink:label="lbl_TT_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Trinidad a Tobago</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TT_1" xlink:to="lbl_TT_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TN" xlink:label="concept_TN_1" xlink:type="locator"/>
+      <link:label id="lbl_TN_cy_1" xlink:label="lbl_TN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tunisia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TN_1" xlink:to="lbl_TN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TM" xlink:label="concept_TM_1" xlink:type="locator"/>
+      <link:label id="lbl_TM_cy_1" xlink:label="lbl_TM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tyrcmenistan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TM_1" xlink:to="lbl_TM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TC" xlink:label="concept_TC_1" xlink:type="locator"/>
+      <link:label id="lbl_TC_cy_1" xlink:label="lbl_TC_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Turks a Caicos</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TC_1" xlink:to="lbl_TC_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TV" xlink:label="concept_TV_1" xlink:type="locator"/>
+      <link:label id="lbl_TV_cy_1" xlink:label="lbl_TV_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tuvalu</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_TV_1" xlink:to="lbl_TV_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UG" xlink:label="concept_UG_1" xlink:type="locator"/>
+      <link:label id="lbl_UG_cy_1" xlink:label="lbl_UG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Uganda</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_UG_1" xlink:to="lbl_UG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UA" xlink:label="concept_UA_1" xlink:type="locator"/>
+      <link:label id="lbl_UA_cy_1" xlink:label="lbl_UA_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Wcrain</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_UA_1" xlink:to="lbl_UA_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AE" xlink:label="concept_AE_1" xlink:type="locator"/>
+      <link:label id="lbl_AE_cy_1" xlink:label="lbl_AE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Emiraethau Arabaidd Unedig</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_AE_1" xlink:to="lbl_AE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UM" xlink:label="concept_UM_1" xlink:type="locator"/>
+      <link:label id="lbl_UM_cy_1" xlink:label="lbl_UM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">M&#226;n Ynysoedd Pellennig Unol Daleithiau America</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_UM_1" xlink:to="lbl_UM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UY" xlink:label="concept_UY_1" xlink:type="locator"/>
+      <link:label id="lbl_UY_cy_1" xlink:label="lbl_UY_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Uruguay</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_UY_1" xlink:to="lbl_UY_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_UZ" xlink:label="concept_UZ_1" xlink:type="locator"/>
+      <link:label id="lbl_UZ_cy_1" xlink:label="lbl_UZ_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Wsbecistan</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_UZ_1" xlink:to="lbl_UZ_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VU" xlink:label="concept_VU_1" xlink:type="locator"/>
+      <link:label id="lbl_VU_cy_1" xlink:label="lbl_VU_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Vanuatu</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VU_1" xlink:to="lbl_VU_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VN" xlink:label="concept_VN_1" xlink:type="locator"/>
+      <link:label id="lbl_VN_cy_1" xlink:label="lbl_VN_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Viet Nam</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VN_1" xlink:to="lbl_VN_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VG" xlink:label="concept_VG_1" xlink:type="locator"/>
+      <link:label id="lbl_VG_cy_1" xlink:label="lbl_VG_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd y Wyryf (Prydeinig)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VG_1" xlink:to="lbl_VG_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VI" xlink:label="concept_VI_1" xlink:type="locator"/>
+      <link:label id="lbl_VI_cy_1" xlink:label="lbl_VI_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd y Wyryf (UDA)</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_VI_1" xlink:to="lbl_VI_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_WF" xlink:label="concept_WF_1" xlink:type="locator"/>
+      <link:label id="lbl_WF_cy_1" xlink:label="lbl_WF_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Wallis a Futuna</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_WF_1" xlink:to="lbl_WF_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_EH" xlink:label="concept_EH_1" xlink:type="locator"/>
+      <link:label id="lbl_EH_cy_1" xlink:label="lbl_EH_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gorllewin Sahara*</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_EH_1" xlink:to="lbl_EH_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YE" xlink:label="concept_YE_1" xlink:type="locator"/>
+      <link:label id="lbl_YE_cy_1" xlink:label="lbl_YE_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yemen</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_YE_1" xlink:to="lbl_YE_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZM" xlink:label="concept_ZM_1" xlink:type="locator"/>
+      <link:label id="lbl_ZM_cy_1" xlink:label="lbl_ZM_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Zambia</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ZM_1" xlink:to="lbl_ZM_1" xlink:type="arc"/>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZW" xlink:label="concept_ZW_1" xlink:type="locator"/>
+      <link:label id="lbl_ZW_cy_1" xlink:label="lbl_ZW_1" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Zimbabwe</link:label>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="concept_ZW_1" xlink:to="lbl_ZW_1" xlink:type="arc"/>
+      <link:label id="id_2945468c" xlink:label="lbl_label692405900" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Antilles yr Iseldiroedd (cyn 2010-12-15)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_AN" xlink:label="lbl_AN" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_AN" xlink:to="lbl_label692405900" xlink:type="arc"/>
+      <link:label id="id_65bc0b0d" xlink:label="lbl_label1706822413" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Bolivia (Gwladwriaeth Amlgenhedlig)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BO" xlink:label="lbl_BO" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_BO" xlink:to="lbl_label1706822413" xlink:type="arc"/>
+      <link:label id="id_16f8a658" xlink:label="lbl_label385394264" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Burma (cyn 1989-12-15)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_BU" xlink:label="lbl_BU" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_BU" xlink:to="lbl_label385394264" xlink:type="arc"/>
+      <link:label id="id_28be47c7" xlink:label="lbl_label683558855" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Serbia a Montenegro (cyn 2006-09-26)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CS" xlink:label="lbl_CS" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_CS" xlink:to="lbl_label683558855" xlink:type="arc"/>
+      <link:label id="id_358c2f41" xlink:label="lbl_label898379585" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Cabo Verde</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CV" xlink:label="lbl_CV" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_CV" xlink:to="lbl_label898379585" xlink:type="arc"/>
+      <link:label id="id_62e71be0" xlink:label="lbl_label1659313120" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Falkland [Malvinas]</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FK" xlink:label="lbl_FK" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_FK" xlink:to="lbl_label1659313120" xlink:type="arc"/>
+      <link:label id="id_2981b7f6" xlink:label="lbl_label696367094" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Ynysoedd Ffaro</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_FO" xlink:label="lbl_FO" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_FO" xlink:to="lbl_label696367094" xlink:type="arc"/>
+      <link:label id="id_407ff8ce" xlink:label="lbl_label1082128590" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Teyrnas Unedig Prydain Fawr a Gogledd Iwerddon</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_GB" xlink:label="lbl_GB" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_GB" xlink:to="lbl_label1082128590" xlink:type="arc"/>
+      <link:label id="id_4cec1281" xlink:label="lbl_label1290539649" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Moldofa (Gweriniaeth)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MD" xlink:label="lbl_MD" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_MD" xlink:to="lbl_label1290539649" xlink:type="arc"/>
+      <link:label id="id_9426fca" xlink:label="lbl_label155348938" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gogledd Macedonia</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_MK" xlink:label="lbl_MK" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_MK" xlink:to="lbl_label155348938" xlink:type="arc"/>
+      <link:label id="id_666cc8d0" xlink:label="lbl_label1718405328" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Yr Iseldiroedd (Teyrnas)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NL" xlink:label="lbl_NL" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_NL" xlink:to="lbl_label1718405328" xlink:type="arc"/>
+      <link:label id="id_3f9d0f3c" xlink:label="lbl_label1067257660" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Parth Niwtral (cyn 1993-07-12)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_NT" xlink:label="lbl_NT" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_NT" xlink:to="lbl_label1067257660" xlink:type="arc"/>
+      <link:label id="id_2e009324" xlink:label="lbl_label771789604" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Palesteina, Gwladwriaeth</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_PS" xlink:label="lbl_PS" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_PS" xlink:to="lbl_label771789604" xlink:type="arc"/>
+      <link:label id="id_34504e77" xlink:label="lbl_label877678199" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Eswatini</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_SZ" xlink:label="lbl_SZ" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_SZ" xlink:to="lbl_label877678199" xlink:type="arc"/>
+      <link:label id="id_635fa956" xlink:label="lbl_label1667213654" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Dwyrain Timor (cyn 2002-05-20)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TP" xlink:label="lbl_TP" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_TP" xlink:to="lbl_label1667213654" xlink:type="arc"/>
+      <link:label id="id_46c173ea" xlink:label="lbl_label1187083242" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">T&#252;rkiye</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TR" xlink:label="lbl_TR" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_TR" xlink:to="lbl_label1187083242" xlink:type="arc"/>
+      <link:label id="id_777aa66e" xlink:label="lbl_label2004526702" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Tanzania, Gweriniaeth Unedig</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_TZ" xlink:label="lbl_TZ" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_TZ" xlink:to="lbl_label2004526702" xlink:type="arc"/>
+      <link:label id="id_411b5aa0" xlink:label="lbl_label1092311712" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Unol Daleithiau America</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_US" xlink:label="lbl_US" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_US" xlink:to="lbl_label1092311712" xlink:type="arc"/>
+      <link:label id="id_5d7b02a" xlink:label="lbl_label98021418" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Venezuela (Gweriniaeth Bolivariaidd)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_VE" xlink:label="lbl_VE" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_VE" xlink:to="lbl_label98021418" xlink:type="arc"/>
+      <link:label id="id_ab589fc" xlink:label="lbl_label179669500" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Iwgoslafia (cyn 2003-07-23)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_YU" xlink:label="lbl_YU" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_YU" xlink:to="lbl_label179669500" xlink:type="arc"/>
+      <link:label id="id_2b3441bc" xlink:label="lbl_label724844988" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Zaire (cyn 1997-07-14)</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_ZR" xlink:label="lbl_ZR" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_ZR" xlink:to="lbl_label724844988" xlink:type="arc"/>
+      <link:label id="id_7e6ff445" xlink:label="lbl_label2121266245" xlink:role="http://www.xbrl.org/2003/role/label" xlink:type="resource" xml:lang="cy">Gwlad [Parth]</link:label>
+      <link:loc xlink:href="https://www.xbrl.org/taxonomy/int/country/current/elts.xsd#country_CountryDomain" xlink:label="lbl_CountryDomain" xlink:type="locator"/>
+      <link:labelArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label" xlink:from="lbl_CountryDomain" xlink:to="lbl_label2121266245" xlink:type="arc"/>
+   </labelLink>
+</linkbase>

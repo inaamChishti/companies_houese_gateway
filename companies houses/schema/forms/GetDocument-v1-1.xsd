@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by Authorised User (Companies House) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://xmlgw.companieshouse.gov.uk" targetNamespace="http://xmlgw.companieshouse.gov.uk" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.1" id="DocumentRequest">
+	<xs:include schemaLocation="../baseTypes-v1-1.xsd"/>
+	<xs:element name="GetDocument">
+		<xs:annotation>
+			<xs:documentation>Request Document</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="DocRequestKey"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Document">
+		<xs:annotation>
+			<xs:documentation>Contains encoded document and data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="CompanyNumber"/>
+				<xs:element ref="DocumentDate"/>
+				<xs:element ref="DocumentType"/>
+				<xs:element name="DocumentID" type="xs:string"/>
+				<xs:element name="DocumentData">
+					<xs:complexType>
+						<xs:simpleContent>
+							<xs:extension base="xs:base64Binary">
+								<xs:attribute name="content-type" use="required">
+									<xs:simpleType>
+										<xs:restriction base="xs:ENTITY">
+											<xs:enumeration value="application-pdf"/>
+										</xs:restriction>
+									</xs:simpleType>
+								</xs:attribute>
+								<xs:attribute name="content-encoding" use="required">
+									<xs:simpleType>
+										<xs:restriction base="xs:ENTITY">
+											<xs:enumeration value="base64"/>
+										</xs:restriction>
+									</xs:simpleType>
+								</xs:attribute>
+								<xs:attribute name="filename" type="xs:string" use="optional"/>
+							</xs:extension>
+						</xs:simpleContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

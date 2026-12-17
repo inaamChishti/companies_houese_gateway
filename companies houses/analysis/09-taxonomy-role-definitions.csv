@@ -1,0 +1,469 @@
+﻿source_file,kind,id,roleURI,definition
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,incomeStatementFRS101,http://xbrl.frc.org.uk/fr/core/roles/IncomeStatementFRS101,201 - Income statement (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,incomeStatementFRS101EarlyApplicationIFRS18,http://xbrl.frc.org.uk/fr/core/roles/IncomeStatementFRS101EarlyApplicationIFRS18,201A - Income statement (FRS 101) - Early Application of IFRS 18
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,incomeStatementFRS102,http://xbrl.frc.org.uk/fr/core/roles/IncomeStatementFRS102,202 - Income Statement (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,incomeStatementFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/IncomeStatementFullIFRS,203 - Income Statement (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,incomeStatementFullIFRSEarlyApplicationIFRS18,http://xbrl.frc.org.uk/fr/core/roles/IncomeStatementFullIFRSEarlyApplicationIFRS18,203A - Income Statement (Full IFRS) - Early Application of IFRS 18
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementComprehensiveIncomeFRS101,http://xbrl.frc.org.uk/fr/core/roles/StatementComprehensiveIncomeFRS101,211 - Statement of Comprehensive Income (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementComprehensiveIncomeFRS102,http://xbrl.frc.org.uk/fr/core/roles/StatementComprehensiveIncomeFRS102,212 - Statement of Comprehensive Income (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementComprehensiveIncomeFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/StatementComprehensiveIncomeFullIFRS,213 - Statement of Comprehensive Income (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,balanceSheetFRS101,http://xbrl.frc.org.uk/fr/core/roles/BalanceSheetFRS101,221 - Balance Sheet (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,balanceSheetFRS102,http://xbrl.frc.org.uk/fr/core/roles/BalanceSheetFRS102,222 - Balance Sheet (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementFinancialPositionFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/StatementFinancialPositionFullIFRS,223 - Statement of Financial Position / Balance Sheet (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementChangesEquityFRS101,http://xbrl.frc.org.uk/fr/core/roles/StatementChangesEquityFRS101,231 - Statement of Changes in Equity (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementChangesEquityFRS102,http://xbrl.frc.org.uk/fr/core/roles/StatementChangesEquityFRS102,232 - Statement of Changes in Equity (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,statementChangesEquityFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/StatementChangesEquityFullIFRS,233 - Statement of Changes in Equity (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,cashFlowStatementFRS101,http://xbrl.frc.org.uk/fr/core/roles/CashFlowStatementFRS101,241 - Cash Flow Statement (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,cashFlowStatementFRS101EarlyApplicationIFRS18,http://xbrl.frc.org.uk/fr/core/roles/CashFlowStatementFRS101EarlyApplicationIFRS18,241A - Cash Flow Statement (FRS 101) - Early Application of IFRS 18
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,cashFlowStatementFRS102,http://xbrl.frc.org.uk/fr/core/roles/CashFlowStatementFRS102,242 - Cash Flow Statement (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,cashFlowStatementFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/CashFlowStatementFullIFRS,243 - Cash Flow Statement (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,cashFlowStatementFullIFRSEarlyApplicationIFRS18,http://xbrl.frc.org.uk/fr/core/roles/CashFlowStatementFullIFRSEarlyApplicationIFRS18,243A - Cash Flow Statement (Full IFRS) - Early Application of IFRS 18
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,notesAndDetailedDisclosuresFRS101,http://xbrl.frc.org.uk/fr/core/roles/NotesAndDetailedDisclosuresFRS101,301 - Notes and Detailed Disclosures (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,notesAndDetailedDisclosuresFRS102,http://xbrl.frc.org.uk/fr/core/roles/NotesAndDetailedDisclosuresFRS102,302 - Notes and Detailed Disclosures (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,notesAndDetailedDisclosuresFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/NotesAndDetailedDisclosuresFullIFRS,303 - Notes and Detailed Disclosures (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,additionalIndustrySectorDataFRS101,http://xbrl.frc.org.uk/fr/core/roles/AdditionalIndustrySectorDataFRS101,401 - Additional Industry Sector Data (FRS 101)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,additionalIndustrySectorDataFRS102,http://xbrl.frc.org.uk/fr/core/roles/AdditionalIndustrySectorDataFRS102,402 - Additional Industry Sector Data (FRS 102)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,additionalIndustrySectorDataFullIFRS,http://xbrl.frc.org.uk/fr/core/roles/AdditionalIndustrySectorDataFullIFRS,403 - Additional Industry Sector Data (Full IFRS)
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-ContinuingAndDiscontinuedOperations,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ContinuingAndDiscontinuedOperations,6040 - Dimension - Continuing and Discontinued Operations
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Exceptionals,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Exceptionals,6041 - Dimension - Exceptionals
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-EquityClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-EquityClasses,6042 - Dimension - Equity Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-GeographicSegments,http://xbrl.frc.org.uk/fr/core/roles/Dimension-GeographicSegments,6043 - Dimension - Geographic Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-OperatingSegments,http://xbrl.frc.org.uk/fr/core/roles/Dimension-OperatingSegments,6044 - Dimension - Operating Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-ProductsAndServices,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ProductsAndServices,6045 - Dimension - Products and Services
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-MajorCustomers,http://xbrl.frc.org.uk/fr/core/roles/Dimension-MajorCustomers,6046 - Dimension - Major Customers
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-SegmentReconciliation,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SegmentReconciliation,6047 - Dimension - Segment Reconciliation
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-BusinessCombinations,http://xbrl.frc.org.uk/fr/core/roles/Dimension-BusinessCombinations,6048 - Dimension - Business Combinations
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-OwnershipOfAssets,http://xbrl.frc.org.uk/fr/core/roles/Dimension-OwnershipOfAssets,6049 - Dimension - Ownership Of Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-OperatingLeasePurpose,http://xbrl.frc.org.uk/fr/core/roles/Dimension-OperatingLeasePurpose,6050 - Dimension - Operating Lease Purpose
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-TaxJurisdiction,http://xbrl.frc.org.uk/fr/core/roles/Dimension-TaxJurisdiction,6051 - Dimension - Tax Jurisdiction
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-PPEClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-PPEClasses,6052 - Dimension - PPE Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-PPEOwnership,http://xbrl.frc.org.uk/fr/core/roles/Dimension-PPEOwnership,6053 - Dimension - PPE Ownership
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-IntangibleAssetClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-IntangibleAssetClasses,6054 - Dimension - Intangible Asset Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-IntangibleAssetsGenerationType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-IntangibleAssetsGenerationType,6055 - Dimension - Intangible Assets Generation Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-IntangibleAssetsLifeType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-IntangibleAssetsLifeType,6056 - Dimension - Intangible Assets Life Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-InvestmentPropertyOwnershipType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-InvestmentPropertyOwnershipType,6057 - Dimension - Investment Property Ownership Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-BiologicalAssetClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-BiologicalAssetClasses,6058 - Dimension - Biological Asset Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-BiologicalAssetMaturity,http://xbrl.frc.org.uk/fr/core/roles/Dimension-BiologicalAssetMaturity,6059 - Dimension - Biological Asset Maturity
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Subsidiaries,6080 - Dimension - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Associates,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Associates,6081 - Dimension - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Dimension-JointVentures,6082 - Dimension - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-UnconsolidatedStructuredEntities,http://xbrl.frc.org.uk/fr/core/roles/Dimension-UnconsolidatedStructuredEntities,6083 - Dimension - Unconsolidated Structured Entities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-InvestmentsMovements,http://xbrl.frc.org.uk/fr/core/roles/Dimension-InvestmentsMovements,6084 - Dimension - Investments Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-CurrentAndNon-CurrentInventories,http://xbrl.frc.org.uk/fr/core/roles/Dimension-CurrentAndNon-CurrentInventories,6085 - Dimension - Current And Non-Current Inventories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-ParentEntities,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ParentEntities,6086 - Dimension - Parent Entities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-OtherRelatedPartyType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-OtherRelatedPartyType,6087 - Dimension - Other Related Party Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinanceLeaseContractType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinanceLeaseContractType,6088 - Dimension - Finance Lease Contract Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-ProvisionsClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ProvisionsClasses,6089 - Dimension - Provisions Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialInstrumentsClassesAndCategories,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialInstrumentsClassesAndCategories,6090 - Dimension - Financial Instruments Classes And Categories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialAssetsClassesAndCategories,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialAssetsClassesAndCategories,6091 - Dimension - Financial Assets Classes And Categories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialLiabilitiesClassesAndCategories,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialLiabilitiesClassesAndCategories,6092 - Dimension - Financial Liabilities Classes And Categories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-EquityClassesHeld,http://xbrl.frc.org.uk/fr/core/roles/Dimension-EquityClassesHeld,6093 - Dimension - Equity Classes Held
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-DerivativesTypes,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DerivativesTypes,6096 - Dimension - Derivatives Types
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-DerivativesContracts,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DerivativesContracts,6097 - Dimension - Derivatives Contracts
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-DerivativePurpose,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DerivativePurpose,6098 - Dimension - Derivative Purpose
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialInstrumentValueType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialInstrumentValueType,6099 - Dimension - Financial Instrument Value Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialInstrumentCurrentAndNon-Current,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialInstrumentCurrentAndNon-Current,6100 - Dimension - Financial Instrument Current And Non-Current
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-MaturitiesOrExpirationPeriods,http://xbrl.frc.org.uk/fr/core/roles/Dimension-MaturitiesOrExpirationPeriods,6101 - Dimension - Maturities Or Expiration Periods
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-InterestRateType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-InterestRateType,6102 - Dimension - Interest Rate Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Listed-Unlisted,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Listed-Unlisted,6103 - Dimension - Listed - Unlisted
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-LiquidityFeatures,http://xbrl.frc.org.uk/fr/core/roles/Dimension-LiquidityFeatures,6110 - Dimension - Liquidity Features
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-PositionType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-PositionType,6111 - Dimension - Position Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-SecuredStatus,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SecuredStatus,6112 - Dimension - Secured Status
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialInstrumentsHeldForSale,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialInstrumentsHeldForSale,6113 - Dimension - Financial Instruments Held For Sale
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FairValueMovement,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FairValueMovement,6114 - Dimension - Fair Value Movement
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FairValueMeasurementType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FairValueMeasurementType,6115 - Dimension - Fair Value Measurement Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialInstrumentLevel,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialInstrumentLevel,6116 - Dimension - Financial Instrument Level
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-AllowanceForImpairment,http://xbrl.frc.org.uk/fr/core/roles/Dimension-AllowanceForImpairment,6117 - Dimension - Allowance For Impairment
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-AllowanceAccountMeasurementType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-AllowanceAccountMeasurementType,6118 - Dimension - Allowance Account Measurement Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-FinancialAssetsReclassification,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialAssetsReclassification,6119 - Dimension - Financial Assets Reclassification
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-CreditRiskExposure,http://xbrl.frc.org.uk/fr/core/roles/Dimension-CreditRiskExposure,6120 - Dimension - Credit Risk Exposure
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-CreditRatings,http://xbrl.frc.org.uk/fr/core/roles/Dimension-CreditRatings,6130 - Dimension - Credit Ratings
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-IndustryConcentrationRisk,http://xbrl.frc.org.uk/fr/core/roles/Dimension-IndustryConcentrationRisk,6131 - Dimension - Industry Concentration Risk
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-RegionAndCountryOfIssuer-Risk,http://xbrl.frc.org.uk/fr/core/roles/Dimension-RegionAndCountryOfIssuer-Risk,6132 - Dimension - Region And Country Of Issuer / Risk
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-CurrencyOfDenominationOfFinancialInstruments,http://xbrl.frc.org.uk/fr/core/roles/Dimension-CurrencyOfDenominationOfFinancialInstruments,6133 - Dimension - Currency Of Denomination Of Financial Instruments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-MarketRiskType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-MarketRiskType,6134 - Dimension - Market Risk Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Range,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Range,6135 - Dimension - Range
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-DeferredTaxAssetAndLiabilityClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DeferredTaxAssetAndLiabilityClasses,6140 - Dimension - Deferred Tax Asset And Liability Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Share-BasedPaymentArrangements,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Share-BasedPaymentArrangements,6141 - Dimension - Share-Based Payment Arrangements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Share-BasedPaymentGrants,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Share-BasedPaymentGrants,6142 - Dimension - Share-Based Payment Grants
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-Post-EmploymentBenefitPlans,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Post-EmploymentBenefitPlans,6143 - Dimension - Post-Employment Benefit Plans
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-RelatedParties,http://xbrl.frc.org.uk/fr/core/roles/Dimension-RelatedParties,6144 - Dimension - Related Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-RelatedPartyTransactionType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-RelatedPartyTransactionType,6145 - Dimension - Related Party Transaction Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-ContingentLiabilitiesClasses,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ContingentLiabilitiesClasses,6146 - Dimension - Contingent Liabilities Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Dimension-RestatementsAndFirstTimeAdoption,http://xbrl.frc.org.uk/fr/core/roles/Dimension-RestatementsAndFirstTimeAdoption,6150 - Dimension - Restatements And First Time Adoption
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionSupplierFinanceArrangements,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SupplierFinanceArrangements,6710 - Dimension - Supplier Finance Arrangements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionSupplierFinanceArrangementsCarryingStatus,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SupplierFinanceArrangementsCarryingStatus,6711 - Dimension - Supplier Finance Arrangements Carrying Status
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BasicGrouping4,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BasicGrouping4,90004 - Hypercube - Basic Grouping 4
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BasicGrouping5,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BasicGrouping5,90005 - Hypercube - Basic Grouping 5
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BasicGrouping6,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BasicGrouping6,90006 - Hypercube - Basic Grouping 6
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BasicGrouping7,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BasicGrouping7,90007 - Hypercube - Basic Grouping 7
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BasicGrouping8,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BasicGrouping8,90008 - Hypercube - Basic Grouping 8
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Basic-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Basic-Analysis1,90009 - Hypercube - Basic Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Shares-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Shares-Analysis1,90111 - Hypercube - Shares Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Shares-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Shares-Grouping1,90112 - Hypercube - Shares Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-PPE,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-PPE,9030 - Hypercube - PPE
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-PPE-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-PPE-Analysis1,90301 - Hypercube - PPE Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-PPE-Range,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-PPE-Range,9031 - Hypercube - PPE - Range
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-PPE-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-PPE-Segments,9032 - Hypercube - PPE - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles,9034 - Hypercube - Intangibles
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles-Analysis1,90341 - Hypercube - Intangibles Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles-Grouping1,90342 - Hypercube - Intangibles Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles-Grouping2,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles-Grouping2,90343 - Hypercube - Intangibles Grouping 2
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles-Range,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles-Range,9035 - Hypercube - Intangibles - Range
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Intangibles-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Intangibles-Segments,9036 - Hypercube - Intangibles - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentProperty,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentProperty,9038 - Hypercube - Investment Property
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentProperty-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentProperty-Analysis1,90381 - Hypercube - Investment Property Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentProperty-Range,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentProperty-Range,9039 - Hypercube - Investment Property - Range
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentProperty-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentProperty-Segments,9040 - Hypercube - Investment Property - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BiologicalAssets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BiologicalAssets,9042 - Hypercube - Biological Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BiologicalAssets-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BiologicalAssets-Analysis1,90421 - Hypercube - Biological Assets Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BiologicalAssets-Range,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BiologicalAssets-Range,9043 - Hypercube - Biological Assets - Range
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BiologicalAssets-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BiologicalAssets-Segments,9044 - Hypercube - Biological Assets - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Provisions,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Provisions,9046 - Hypercube - Provisions
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Provisions-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Provisions-Analysis1,90461 - Hypercube - Provisions Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Provisions-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Provisions-Segments,9047 - Hypercube - Provisions - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialInstruments-Simple,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialInstruments-Simple,9050 - Hypercube - Financial Instruments - Simple
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Basic,9052 - Hypercube - Financial Assets - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Basic-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Basic-Analysis1,90521 - Hypercube - Financial Assets - Basic Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Full,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Full,9053 - Hypercube - Financial Assets - Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Full-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Full-Analysis1,90531 - Hypercube - Financial Assets - Full Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Segments,9054 - Hypercube - Financial Assets - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Simple,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Simple,9055 - Hypercube - Financial Assets - Simple
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-SubsidiariesBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-SubsidiariesBasic,9056 - Hypercube - Financial Assets - Subsidiaries Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-SubsidiariesFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-SubsidiariesFull,9057 - Hypercube - Financial Assets - Subsidiaries Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-AssociatesBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-AssociatesBasic,9058 - Hypercube - Financial Assets - Associates Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-AssociatesFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-AssociatesFull,9059 - Hypercube - Financial Assets - Associates Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-JointVenturesBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-JointVenturesBasic,9060 - Hypercube - Financial Assets - Joint Ventures Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-JointVenturesFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-JointVenturesFull,9061 - Hypercube - Financial Assets - Joint Ventures Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-ParentsBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-ParentsBasic,9062 - Hypercube - Financial Assets - Parents Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-ParentsFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-ParentsFull,9063 - Hypercube - Financial Assets - Parents Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-OtherPartiesBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-OtherPartiesBasic,9064 - Hypercube - Financial Assets - Other Parties Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-OtherPartiesFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-OtherPartiesFull,9065 - Hypercube - Financial Assets - Other Parties Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-EquitiesBasic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-EquitiesBasic,9066 - Hypercube - Financial Assets - Equities Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-EquitiesFull,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-EquitiesFull,9067 - Hypercube - Financial Assets - Equities Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialAssets-Reclassification,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialAssets-Reclassification,9068 - Hypercube - Financial Assets - Reclassification
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Basic,9069 - Hypercube - Financial Liabilities - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Basic-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Basic-Analysis1,90691 - Hypercube - Financial Liabilities - Basic Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Full,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Full,9070 - Hypercube - Financial Liabilities - Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Full-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Full-Analysis1,90701 - Hypercube - Financial Liabilities - Full Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-BankLoan-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-BankLoan-Grouping1,90702 - Hypercube - Financial Liabilities - Bank Loan Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Segments,9071 - Hypercube - Financial Liabilities - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FinancialLiabilities-Simple,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FinancialLiabilities-Simple,9072 - Hypercube - Financial Liabilities - Simple
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Derivatives-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Derivatives-Basic,9074 - Hypercube - Derivatives - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Derivatives-Full,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Derivatives-Full,9075 - Hypercube - Derivatives - Full
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Derivatives-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Derivatives-Segments,9076 - Hypercube - Derivatives - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Derivatives-Simple,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Derivatives-Simple,9077 - Hypercube - Derivatives - Simple
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Main,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main,9080 - Hypercube - Income - Main
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Main-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-Analysis1,90801 - Hypercube - Income - Main Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Assets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Assets,9081 - Hypercube - Income - Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-PPE,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-PPE,9082 - Hypercube - Income - PPE
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-PPE-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-PPE-Grouping1,90821 - Hypercube - Income - PPE Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Intangibles,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Intangibles,9083 - Hypercube - Income - Intangibles
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Intangibles-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Intangibles-Grouping1,90831 - Hypercube - Income - Intangibles Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-InvestmentProperty,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-InvestmentProperty,9084 - Hypercube - Income - Investment Property
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-BiologicalAssets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-BiologicalAssets,9085 - Hypercube - Income - Biological Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Subsidiaries,9088 - Hypercube - Income - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Associates,9089 - Hypercube - Income - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-JointVentures,9090 - Hypercube - Income - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-OperatingLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-OperatingLeases,9095 - Hypercube - Income - Operating Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-FinanceLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-FinanceLeases,9096 - Hypercube - Income - Finance Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Provisions,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Provisions,9097 - Hypercube - Income - Provisions
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-BusinessCombinations,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-BusinessCombinations,9098 - Hypercube - Income - Business Combinations
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Parents,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Parents,9099 - Hypercube - Income - Parents
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-OtherRelatedParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-OtherRelatedParties,9100 - Hypercube - Income - Other Related Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Income-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Basic,9101 - Hypercube - Income - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-AuditFees,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-AuditFees,9105 - Hypercube - Audit Fees
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Segments-Text,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Segments-Text,9106 - Hypercube - Segments - Text
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Continuing-Discontinued,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Continuing-Discontinued,9107 - Hypercube - Continuing - Discontinued
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Continuing-Discontinued-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Continuing-Discontinued-Analysis1,91071 - Hypercube - Continuing - Discontinued Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Continuing-Discontinued-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Continuing-Discontinued-Segments,9108 - Hypercube - Continuing - Discontinued - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EPS,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EPS,9110 - Hypercube - EPS
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Inventories,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Inventories,9111 - Hypercube - Inventories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Inventories-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Inventories-Segments,9112 - Hypercube - Inventories - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Segments-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Inventories-Segments-Analysis1,9113 - Hypercube - Inventories - Segments Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Operating-Leases-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Operating-Leases-Basic,9115 - Hypercube - Operating Leases - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Operating-Leases-Main,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Operating-Leases-Main,9116 - Hypercube - Operating Leases - Main
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Operating-Leases-Assets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Operating-Leases-Assets,9117 - Hypercube - Operating Leases - Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Operating-Leases-Liabilities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Operating-Leases-Liabilities,9118 - Hypercube - Operating Leases - Liabilities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Finance-Leases-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Finance-Leases-Basic,9120 - Hypercube - Finance Leases - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Finance-Leases-Main,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Finance-Leases-Main,9121 - Hypercube - Finance Leases - Main
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Finance-Leases-Assets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Finance-Leases-Assets,9122 - Hypercube - Finance Leases - Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Finance-Leases-Liabilities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Finance-Leases-Liabilities,9123 - Hypercube - Finance Leases - Liabilities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-DeferredTax,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DeferredTax,9130 - Hypercube - Deferred Tax
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-DeferredTax-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DeferredTax-Analysis1,91301 - Hypercube - Deferred Tax Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-DeferredTax-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DeferredTax-Grouping1,91302 - Hypercube - Deferred Tax Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-DeferredTax-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DeferredTax-Segments,9131 - Hypercube - Deferred Tax - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EntityOfficers-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EntityOfficers-Basic,9140 - Hypercube - Entity Officers-Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Share-BasedPayments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Share-BasedPayments,9141 - Hypercube - Share-based Payments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Share-RelatedParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-RelatedParties,9145 - Hypercube - Related Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-SRelatedParties-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-RelatedParties-Grouping1,91451 - Hypercube - Related Parties Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-RelatedParties-Balances,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-RelatedParties-Balances,9146 - Hypercube - Related Parties - Balances
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-ContingentLiabilities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-ContingentLiabilities,9151 - Hypercube - Contingent Liabilities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations,9154 - Hypercube - Business Combinations
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-Analysis1,91541 - Hypercube - Business Combinations Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-PPE,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-PPE,9155 - Hypercube - Business Combinations - PPE
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-Intangibles,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-Intangibles,9156 - Hypercube - Business Combinations - Intangibles
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-Inventories,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-Inventories,9157 - Hypercube - Business Combinations - Inventories
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinInstruments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinInstruments,9158 - Hypercube - Business Combinations - Fin Instruments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinInstruments-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinInstruments-Analysis1,91581 - Hypercube - Business Combinations - Fin Instruments Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinancialAssets,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinancialAssets,9160 - Hypercube - Business Combinations - Financial Assets
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinancialAssets-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinancialAssets-Analysis1,91601 - Hypercube - Business Combinations - Financial Assets Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-Derivatives,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-Derivatives,9161 - Hypercube - Business Combinations - Derivatives
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinanceLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinanceLeases,9162 - Hypercube - Business Combinations - Finance Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinanceLiabilities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinanceLiabilities,9163 - Hypercube - Business Combinations - Financial Liabilities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-FinanceLiabilities-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-FinanceLiabilities-Analysis1,91631 - Hypercube - Business Combinations - Financial Liabilities Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-Provisions,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-Provisions,9165 - Hypercube - Business Combinations - Provisions
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BusinessCombinations-ContingentLiabilities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BusinessCombinations-ContingentLiabilities,9166 - Hypercube - Business Combinations - Contingent Liabilities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-IncomeTax,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-IncomeTax,9170 - Hypercube - Income Tax
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-IncomeTax-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-IncomeTax-Analysis1,91701 - Hypercube - Income Tax Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-IncomeTax-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-IncomeTax-Segments,9172 - Hypercube - Income Tax - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors,9180 - Hypercube - Debtors
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-Analysis1,91801 - Hypercube - Debtors - Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-Segments,9181 - Hypercube - Debtors - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-Parents,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-Parents,9182 - Hypercube - Debtors - Parents
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-Subsidiaries,9183 - Hypercube - Debtors - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-Associates,9184 - Hypercube - Debtors - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-JointVentures,9185 - Hypercube - Debtors - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-OtherParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-OtherParties,9186 - Hypercube - Debtors - Other Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-FinanceLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-FinanceLeases,9187 - Hypercube - Debtors - Finance Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Debtors-OperatingLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Debtors-OperatingLeases,9188 - Hypercube - Debtors - Operating Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors,9190 - Hypercube - Creditors
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-Analysis1,91901 - Hypercube - Creditors - Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-Segments,9191 - Hypercube - Creditors - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-Parents,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-Parents,9192 - Hypercube - Creditors - Parents
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-Subsidiaries,9193 - Hypercube - Creditors - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-Associates,9194 - Hypercube - Creditors - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-JointVentures,9195 - Hypercube - Creditors - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-OtherParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-OtherParties,9196 - Hypercube - Creditors - Other Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Creditors-FinanceLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Creditors-FinanceLeases,9197 - Hypercube - Creditors - Finance Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-MarketRisk,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-MarketRisk,9200 - Hypercube - Market Risk
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-FairValueMovement,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FairValueMovement,9202 - Hypercube - Fair Value Movement
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentMovements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentMovements,9205 - Hypercube - Investment Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-InvestmentMovements-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InvestmentMovements-Analysis1,92051 - Hypercube - Investment Movements Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-Parents,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-Parents,9206 - Hypercube - Investments - Parents
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-Subsidiaries,9207 - Hypercube - Investments - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-Associates,9208 - Hypercube - Investments - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-JointVentures,9209 - Hypercube - Investments - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-OtherParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-OtherParties,9210 - Hypercube - Investments - Other Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Investments-Equities,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Investments-Equities,9211 - Hypercube - Investments - Equities
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Subsidiaries,9214 - Hypercube - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Subsidiaries-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Subsidiaries-Grouping1,92141 - Hypercube - Subsidiaries Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Subsidiaries-Countries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Subsidiaries-Countries,9215 - Hypercube - Subsidiaries - Countries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Associates,9216 - Hypercube - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Associates-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Associates-Grouping1,92161 - Hypercube - Associates Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Associates-Countries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Associates-Countries,9217 - Hypercube - Associates - Countries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-JointVentures,9218 - Hypercube - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-JointVentures-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-JointVentures-Grouping1,92181 - Hypercube - Joint Ventures Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-JointVentures-Countries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-JointVentures-Countries,9219 - Hypercube - Joint Ventures - Countries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-USEs,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-USEs,9220 - Hypercube - USEs
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-IntermediaryPayment-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-IntermediaryPayment-Grouping1,9221 - Hypercube - Intermediary Payment Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Pensions,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Pensions,9230 - Hypercube - Pensions
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Pensions-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Pensions-Analysis1,92301 - Hypercube - Pensions - Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Pensions-Grouping1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Pensions-Grouping1,92302 - Hypercube - Pensions - Grouping 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-Pensions-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Pensions-Segments,9231 - Hypercube - Pensions - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EquitySOCI,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EquitySOCI,9240 - Hypercube - Equity and SOCI
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EquitySOCI-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EquitySOCI-Analysis1,92401 - Hypercube - Equity and SOCI Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EquitySOCI-PPE,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EquitySOCI-PPE,9241 - Hypercube - Equity and SOCI - PPE
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EquitySOCI-Shares,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EquitySOCI-Shares,9242 - Hypercube - Equity and SOCI - Shares
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-EquitySOCI-Segments,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-EquitySOCI-Segments,9243 - Hypercube - Equity and SOCI - Segments
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-SOCI-Tax,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-SOCI-Tax,9244 - Hypercube - SOCI - Tax
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-SOCI-Tax-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-SOCI-Tax-Analysis1,92441 - Hypercube - SOCI - Tax Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow,9250 - Hypercube - Cash Flow
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-Analysis1,92501 - Hypercube - Cash Flow Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-Parents,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-Parents,9251 - Hypercube - Cash Flow - Parents
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-Subsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-Subsidiaries,9252 - Hypercube - Cash Flow - Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-Associates,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-Associates,9253 - Hypercube - Cash Flow - Associates
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-JointVentures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-JointVentures,9254 - Hypercube - Cash Flow - Joint Ventures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-OtherRelatedParties,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-OtherRelatedParties,9255 - Hypercube - Cash Flow - Other Related Parties
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-FinanceLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-FinanceLeases,9256 - Hypercube - Cash Flow - Finance Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-CashFlow-ShareClasses,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-CashFlow-ShareClasses,9257 - Hypercube - Cash Flow - Share Classes
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BalanceSheet-Basic,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BalanceSheet-Basic,9260 - Hypercube - Balance Sheet - Basic
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BalanceSheet-Analysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BalanceSheet-Analysis1,92601 - Hypercube - Balance Sheet Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Hypercube-BalanceSheet-OwnShares,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BalanceSheet-OwnShares,9261 - Hypercube - Balance Sheet - Own Shares
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Cross-References,http://xbrl.frc.org.uk/fr/core/roles/Cross-References,9991 - Cross-References
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Inflows,http://xbrl.frc.org.uk/fr/core/roles/Inflows,9992 - Inflows
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,Outflows,http://xbrl.frc.org.uk/fr/core/roles/Outflows,9993 - Outflows
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionFinancialAssetsImpairmentStage,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialAssetsImpairmentStage,6160 - Dimension - Financial Assets Impairment Stage
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionCreditRiskInternalGradeRatings,http://xbrl.frc.org.uk/fr/core/roles/Dimension-CreditRiskInternalGradeRatings,6161 - Dimension - Credit Risk Internal Grade Ratings
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionIntangibleAssetsOwnershipType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-IntangibleAssetsOwnershipType,6162 - Dimension - Intangible Assets Ownership Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionContractType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ContractType,6163 - Dimension - Contract Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionContractDuration,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ContractDuration,6164 - Dimension - Contract Duration
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionGoodsServicesTransfersTiming,http://xbrl.frc.org.uk/fr/core/roles/Dimension-GoodsServicesTransfersTiming,6165 - Dimension - Goods And Services Transfers Timing
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionSalesChannel,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SalesChannel,6166 - Dimension - Sales Channel
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionOriginalRevisedData,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Original-Revised-Data,6009 - Dimension - Original and Revised Data
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionDSEPSubsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DSEPSubsidiaries,6712 - Dimension - DSEP Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubePayRatioInformation_3d5fac39,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Pay-Ratio-Information,9300 - Hypercube - Pay Ratio Information
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionPayRatioPercentiles,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Pay-Ratio-Percentiles,6170 - Dimension - Pay Ratio Percentiles
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionLoansAdvancesProductGrouping,http://xbrl.frc.org.uk/fr/2027-01-01/core/roles/Dimension-LoansAdvancesProductGrouping,6708 - Dimension - Loans and advances product grouping
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionDrawnUndrawnLoansAdvances,http://xbrl.frc.org.uk/fr/2027-01-01/core/roles/Dimension-DrawnUndrawnLoansAdvances,6709 - Dimension - Drawn and undrawn loans and advances
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-STLVOperatingLeases,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-STLVOperatingLeases,90951 - Hypercube - Income - ST and LV Operating Leases
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeBalanceSheet-CurrentNon-CurrentAnalysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BalanceSheet-CurrentNon-CurrentAnalysis1,92621 - Hypercube - Balance sheet - Current And Non-Current Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-BySex,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-BySex,9611 - Hypercube - Income - Main - By Sex
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-BySexMainAnalysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-BySexMainAnalysis1,96111 - Hypercube - Income - Main - By Sex Main Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-ByGender,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-ByGender,9612 - Hypercube - Income - Main - By Gender
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-ByGenderMainAnalysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-ByGenderMainAnalysis1,96121 - Hypercube - Income - Main - By Gender Main Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-ByEthnicity,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-ByEthnicity,9613 - Hypercube - Income - Main - By Ethnicity
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-ByEthnicityMainAnalysis1,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-ByEthnicityMainAnalysis1,96131 - Hypercube - Income - Main - By Ethnicity Main Analysis 1
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeSupplierFinanceArrangements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-SupplierFinanceArrangements,9614 - Hypercube - Supplier Finance Arrangements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeSupplierFinanceArrangements-CarryingAmounts,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-SupplierFinanceArrangements-CarryingAmounts,9615 - Hypercube - Supplier Finance Arrangements - Carrying amounts
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeDSEPSubsidiaries,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DSEPSubsidiaries,9700 - Hypercube - DSEP Subsidiaries
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionMajorCustomerType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-MajorCustomerType,6060 - Dimension - Major Customer Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionFinancialLiabilitiesReclassification,http://xbrl.frc.org.uk/fr/core/roles/Dimension-FinancialLiabilitiesReclassification,6121 - Dimension - Financial Liabilities Reclassification
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionNaturePromise,http://xbrl.frc.org.uk/fr/core/roles/Dimension-NaturePromise,6167 - Dimension - Nature Of Promise
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionDerecognitionEquityInstrumentsMeasuredFairValueThroughOCI,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DerecognitionEquityInstrumentsMeasuredFairValueThroughOCI,6104 - Dimension - Derecognition of equity instruments measured at fair value through OCI
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionDirectInsurancePremiumType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-DirectInsurancePremiumType,6803 - Dimension - Components of direct insurance premium type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionGeneralBusinessClass,http://xbrl.frc.org.uk/fr/core/roles/Dimension-GeneralBusinessClass,6804 - Dimension - General Business Class
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionLong-termBusinessLiabilityType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Long-termBusinessLiabilityType,6805 - Dimension - Long-term business liability type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionLong-termBusinessContractType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Long-termBusinessContractType,6806 - Dimension - Long-term business contract type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionLong-termBusinessFundBusinessType,http://xbrl.frc.org.uk/fr/core/roles/Dimension-Long-termBusinessFundBusinessType,6807 - Dimension - Long-term business fund and business type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionSourceUnderlyingBusiness,http://xbrl.frc.org.uk/fr/core/roles/Dimension-SourceUnderlyingBusiness,6810 - Dimension - Source of underlying business
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionComponentsDirectInsuranceParticipation,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ComponentsDirectInsuranceParticipation,6811 - Dimension - Components of direct insurance participation
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionClassesClaimsOutstanding2,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ClassesClaimsOutstanding,6812 - Dimension - Classes of claims outstanding
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionClaimsDevelopmentOriginYear,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ClaimsDevelopmentOriginYear,6813 - Dimension - Claims development origin year
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionClaimsDevelopmentPeriod,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ClaimsDevelopmentPeriod,6814 - Dimension - Claims development period
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionClaimsDevelopmentReinsuranceBasis,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ClaimsDevelopmentReinsuranceBasis,6815 - Dimension - Claims development reinsurance basis
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionClaimsDevelopmentOriginBasis,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ClaimsDevelopmentOriginBasis,6816 - Dimension - Claims development origin basis
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,dimensionExpensesByNature,http://xbrl.frc.org.uk/fr/core/roles/Dimension-ExpensesByNature,6820 - Dimension - Expenses by nature
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-ExpensesByNature,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-ExpensesByNature,9086 - Hypercube - Income - Expenses by nature
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeBalanceSheet-Basic-Insurance,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-BalanceSheet-Basic-Insurance,9860 - Hypercube - Balance Sheet - Basic - Insurance
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-GeneralBusinessInsurance,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-GeneralBusinessInsurance,9880 - Hypercube - Income - Main - General Business Insurance
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercubeIncome-Main-Long-termBusinessInsurance,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Income-Main-Long-termBusinessInsurance,9881 - Hypercube - Income - Main - Long-term Business Insurance
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-GeneralBusinessParticulars-SourceUnderlyingBusiness,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-GeneralBusinessParticulars-SourceUnderlyingBusiness,9890 - Hypercube - General Business Particulars - Source of Underlying Business
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-GeneralBusinessParticulars-DirectBusinessByClass,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-GeneralBusinessParticulars-DirectBusinessByClass,9891 - Hypercube - General Business Particulars - direct business by class
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-ClaimsProvisionComponents-Balances,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-ClaimsProvisionComponents-Balances,9892 - Hypercube - Claims Provision Components - Balances
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-ClaimsProvisionComponents-Movements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-ClaimsProvisionComponents-Movements,9893 - Hypercube - Claims Provision Components - Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termGrossPremiums-SourceUnderlyingBusiness,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termGrossPremiums-SourceUnderlyingBusiness,9894 - Hypercube - Long-term Gross Premiums - Source of Underlying Business
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termDirectGrossPremiums-PolicyholderArrangement,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termDirectGrossPremiums-PolicyholderArrangement,9895 - Hypercube - Long-term Direct Gross Premiums - Policyholder Arrangement
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termDirectGrossPremiums-PremiumType,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termDirectGrossPremiums-PremiumType,9896 - Hypercube - Long-term Direct Gross Premiums - Premium Type
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termDirectGrossPremiums-Participation,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termDirectGrossPremiums-Participation,9897 - Hypercube - Long-term Direct Gross Premiums - Participation
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-DeferredAcquisitionCosts-Movements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DeferredAcquisitionCosts-Movements,9898 - Hypercube - Deferred Acquisition Costs - Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termTechnicalProvisions,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termTechnicalProvisions,9899 - Hypercube - Long-term Technical Provisions
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termWith-profitsRecognisedAmounts-Allocation,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termWith-profitsRecognisedAmounts-Allocation,9900 - Hypercube - Long-term With-profits Recognised Amounts - Allocation
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-GrossDirectPremiumsWritten-Geography,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-GrossDirectPremiumsWritten-Geography,9901 - Hypercube - Gross Direct Premiums Written - Geography
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-FundForFutureAppropriations-Disclosures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-FundForFutureAppropriations-Disclosures,9902 - Hypercube - Fund for Future Appropriations - Disclosures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-DiscountedClaims-Disclosures,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-DiscountedClaims-Disclosures,9903 - Hypercube - Discounted Claims - Disclosures
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-UnearnedPremiumProvision-Movements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-UnearnedPremiumProvision-Movements,9904 - Hypercube - Unearned Premium Provision - Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-ClaimsProvision-Movements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-UnearnedPremiumProvisio,9905 - Hypercube - Claims Provision - Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-Long-termTechnicalProvisions-Movements,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-Long-termTechnicalProvisions-Movements,9906 - Hypercube - Long-term Technical Provisions - Movements
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-ClaimsDevelopment-CurrentPositionByOriginYear,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-ClaimsDevelopment-CurrentPositionByOriginYear,9907 - Hypercube - Claims Development - Current Position by Origin Year
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-ClaimsDevelopment-OriginYearDevelopmentPeriod,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-ClaimsDevelopment-OriginYearDevelopmentPeriod,9908 - Hypercube - Claims Development - Origin Year and Development Period
+fr\2027-01-01\core\frc-core-2027-01-01.xsd,roleType,hypercube-InsuranceNarrativeDisclosure,http://xbrl.frc.org.uk/fr/core/roles/Hypercube-InsuranceNarrativeDisclosure,9909 - Hypercube - Insurance Narrative Disclosure
+general\2027-01-01\types\types-2027-01-01.xsd,arcroleType,crossref,http://xbrl.frc.org.uk/general/types/arcroles/crossref,
+general\2027-01-01\types\types-2027-01-01.xsd,arcroleType,inflow,http://xbrl.frc.org.uk/general/types/arcroles/inflow,
+general\2027-01-01\types\types-2027-01-01.xsd,arcroleType,outflow,http://xbrl.frc.org.uk/general/types/arcroles/outflow,
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Taxonomy-Tagging-Information,http://xbrl.frc.org.uk/cd/roles/Taxonomy-Tagging-Information,001 - Taxonomy and Tagging Information
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Entity-Information,http://xbrl.frc.org.uk/cd/roles/Entity-Information,002 - Entity Information
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Report-Information,http://xbrl.frc.org.uk/cd/roles/Report-Information,003 - Report Information
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimensions-Content,http://xbrl.frc.org.uk/cd/roles/Dimensions-Content,500 - Dimensions Content
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-GroupCompanyData,http://xbrl.frc.org.uk/cd/roles/Dimension-GroupCompanyData,6010 - Dimension - Group and Company Data
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-MainIndustrySector,http://xbrl.frc.org.uk/cd/roles/Dimension-MainIndustrySector,6011 - Dimension - Main Industry Sector
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-LegalFormEntity,http://xbrl.frc.org.uk/cd/roles/Dimension-LegalFormEntity,6012 - Dimension - Legal Form of Entity
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntityTradingStatus,http://xbrl.frc.org.uk/cd/roles/Dimension-EntityTradingStatus,6013 - Dimension - Entity Trading Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntitySpecialLegalStatus,http://xbrl.frc.org.uk/cd/roles/Dimension-EntitySpecialLegalStatus,6014 - Dimension - Entity Special Legal Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntityShareClasses,http://xbrl.frc.org.uk/cd/roles/Dimension-EntityShareClasses,6015 - Dimension - Entity Share Classes
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-ShareTypes,http://xbrl.frc.org.uk/cd/roles/Dimension-ShareTypes,6016 - Dimension - Share Types
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntityOfficers,http://xbrl.frc.org.uk/cd/roles/Dimension-EntityOfficers,6017 - Dimension - Entity Officers
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntityOfficerStatus,http://xbrl.frc.org.uk/cd/roles/Dimension-EntityOfficerStatus,6018 - Dimension - Entity Officer Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-EntityContactType,http://xbrl.frc.org.uk/cd/roles/Dimension-EntityContactType,6019 - Dimension - Entity Contact Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-AddressType,http://xbrl.frc.org.uk/cd/roles/Dimension-AddressType,6020 - Dimension - Address Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-PhoneNumberType,http://xbrl.frc.org.uk/cd/roles/Dimension-PhoneNumberType,6021 - Dimension - Phone Number Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-FormOfContact,http://xbrl.frc.org.uk/cd/roles/Dimension-FormOfContact,6022 - Dimension - Form of Contact
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-ThirdPartyAgentStatus,http://xbrl.frc.org.uk/cd/roles/Dimension-ThirdPartyAgentStatus,6023 - Dimension - Third Party Agent Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-ScopeAccounts,http://xbrl.frc.org.uk/cd/roles/Dimension-ScopeAccounts,6024 - Dimension - Scope of Accounts
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-AccountingStandards,http://xbrl.frc.org.uk/cd/roles/Dimension-AccountingStandards,6025 - Dimension - Accounting Standards
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-SORPs,http://xbrl.frc.org.uk/cd/roles/Dimension-SORPs,6026 - Dimension - SORPs
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-ApplicableLegislation,http://xbrl.frc.org.uk/cd/roles/Dimension-ApplicableLegislation,6027 - Dimension - Applicable Legislation
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-AccountsStatus,http://xbrl.frc.org.uk/cd/roles/Dimension-AccountsStatus,6028 - Dimension - Accounts Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-AccountsType,http://xbrl.frc.org.uk/cd/roles/Dimension-AccountsType,6029 - Dimension - Accounts Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Dimension-ReportPeriod,http://xbrl.frc.org.uk/cd/roles/Dimension-ReportPeriod,6030 - Dimension - Report Period
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Basic,http://xbrl.frc.org.uk/cd/roles/Hypercube-Basic,9000 - Hypercube - Basic
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-BasicGrouping1,http://xbrl.frc.org.uk/cd/roles/Hypercube-Basic-Grouping1,90001 - Hypercube - Basic Grouping 1
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Countries,http://xbrl.frc.org.uk/cd/roles/Hypercube-Countries,9001 - Hypercube - Countries
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Currencies,http://xbrl.frc.org.uk/cd/roles/Hypercube-Currencies,9002 - Hypercube - Currencies
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Languages,http://xbrl.frc.org.uk/cd/roles/Hypercube-Languages,9003 - Hypercube - Languages
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-MainIndustrySector,http://xbrl.frc.org.uk/cd/roles/Hypercube-MainIndustrySector,9009 - Hypercube - Main Industry Sector
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-LegalFormEntity,http://xbrl.frc.org.uk/cd/roles/Hypercube-LegalFormEntity,9010 - Hypercube - Legal Form of Entity
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Shares,http://xbrl.frc.org.uk/cd/roles/Hypercube-Shares,9011 - Hypercube - Shares
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-EntityTradingStatus,http://xbrl.frc.org.uk/cd/roles/Hypercube-EntityTradingStatus,9012 - Hypercube - Entity Trading Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-EntitySpecialLegalStatus,http://xbrl.frc.org.uk/cd/roles/Hypercube-EntitySpecialLegalStatus,9013 - Hypercube - Entity Special Legal Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-EntityOfficers,http://xbrl.frc.org.uk/cd/roles/Hypercube-EntityOfficers,9014 - Hypercube - Entity Officers
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-GeneralContactInfo,http://xbrl.frc.org.uk/cd/roles/Hypercube-EntityContactInfo,9015 - Hypercube - Entity Contact Info
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-ThirdPartyAgentContactInfo,http://xbrl.frc.org.uk/cd/roles/Hypercube-ThirdPartyAgents,9016 - Hypercube - Third Party Agents
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-ScopeAccounts,http://xbrl.frc.org.uk/cd/roles/Hypercube-ScopeAccounts,9020 - Hypercube - Scope of Accounts
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-AccountingStandardsApplied,http://xbrl.frc.org.uk/cd/roles/Hypercube-AccountingStandardsApplied,9021 - Hypercube - Accounting Standards Applied
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-SORPsApplied,http://xbrl.frc.org.uk/cd/roles/Hypercube-SORPsApplied,9022 - Hypercube - SORPs Applied
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-ApplicableLegislation,http://xbrl.frc.org.uk/cd/roles/Hypercube-ApplicableLegislation,9023 - Hypercube - Applicable Legislation
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-AccountsStatus,http://xbrl.frc.org.uk/cd/roles/Hypercube-AccountsStatus,9024 - Hypercube - Accounts Status
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-AccountsType,http://xbrl.frc.org.uk/cd/roles/Hypercube-AccountsType,9025 - Hypercube - Accounts Type
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-ReportPeriod,http://xbrl.frc.org.uk/cd/roles/Hypercube-ReportPeriod,9026 - Hypercube - Report Period
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,Hypercube-Empty,http://xbrl.frc.org.uk/cd/roles/Hypercube-Empty,9990 - Hypercube - Empty
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,hypercubeAuditFirmContactInfo,http://xbrl.frc.org.uk/cd/business/roles/Hypercube-AuditFirmContactInfo,9017 - Hypercube - Audit Firm Contact Info
+cd\2027-01-01\business\bus-2027-01-01.xsd,roleType,dimensionKeyAuditMatters,http://xbrl.frc.org.uk/cd/business/roles/Dimension-KeyAuditMatters,6031 - Dimension - Key audit matters
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,Standard,http://xbrl.frc.org.uk/general/ref/roles/Standard,Standard
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,CompaniesAct,http://xbrl.frc.org.uk/general/ref/roles/CompaniesAct,Companies Act
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,AuditRegs,http://xbrl.frc.org.uk/general/ref/roles/AuditRegs,Audit Regulations
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,fullFRS101,http://xbrl.frc.org.uk/general/ref/roles/fullFRS101,Full / FRS101
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,fRS102,http://xbrl.frc.org.uk/general/ref/roles/FRS102,FRS 102
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,fRS101,http://xbrl.frc.org.uk/general/ref/roles/FRS101,FRS 101
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,full,http://xbrl.frc.org.uk/general/ref/roles/Full,Full
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,Cic34,http://xbrl.frc.org.uk/general/ref/roles/Cic34,CIC 34
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,fRS103,http://xbrl.frc.org.uk/general/ref/roles/FRS103,FRS 103
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,imFRS103,http://xbrl.frc.org.uk/general/ref/roles/ImFRS103,Implementation Guidance to FRS 103
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,s3format,http://xbrl.frc.org.uk/general/ref/roles/S3format,S3 Format
+general\2027-01-01\ref\ref-2027-01-01.xsd,roleType,s3additional,http://xbrl.frc.org.uk/general/ref/roles/S3additional,S3 Additional
+cd\2027-01-01\currencies\currencies-2027-01-01.xsd,roleType,Dimension-Currencies,http://xbrl.frc.org.uk/cd/roles/Dimension-Currencies,6002 - Dimension - Currencies
+cd\2027-01-01\countries-regions\countries-2027-01-01.xsd,roleType,Dimension-CountriesAndRegions,http://xbrl.frc.org.uk/cd/roles/Dimension-CountriesAndRegions,6001 - Dimension - Countries And Regions
+cd\2027-01-01\languages\languages-2027-01-01.xsd,roleType,Dimension-Languages,http://xbrl.frc.org.uk/cd/roles/Dimension-Languages,6003 - Dimension - Languages
+reports\2027-01-01\accrep\accrep-2027-01-01.xsd,roleType,AccountantReport,http://xbrl.frc.org.uk/accrep/roles/AccountantReport,016 - Accountant's Report
+reports\2027-01-01\aurep\aurep-2027-01-01.xsd,roleType,AuditReport,http://xbrl.frc.org.uk/aurep/roles/AuditReport,015 - Auditor's Report
+reports\2027-01-01\aurep\aurep-2027-01-01.xsd,roleType,hypercubeKeyAuditMatters,http://xbrl.frc.org.uk/reports/aurep/roles/Hypercube-KeyAuditMatters,9018 - Hypercube - Key Audit Matters
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,DirectorsReport,http://xbrl.frc.org.uk/direp/roles/DirectorsReport,010 - Directors'/Strategic Report
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,Hypercube-BasicGrouping2,http://xbrl.frc.org.uk/dir/roles/Hypercube-Basic-Grouping2,90002 - Hypercube - Basic Grouping 2
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,Hypercube-BasicGrouping3,http://xbrl.frc.org.uk/dir/roles/Hypercube-Basic-Grouping3,90003 - Hypercube - Basic Grouping 3
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,Hypercube-EntityOfficersGrouping1,http://xbrl.frc.org.uk/direp/roles/Hypercube-EntityOfficersGrouping1,90141 - Hypercube - Entity Officers Grouping 1
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,Hypercube-EntityOfficersGrouping2,http://xbrl.frc.org.uk/direp/roles/Hypercube-EntityOfficersGrouping2,90142 - Hypercube - Entity Officers Grouping 2
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,Hypercube-EntityOfficersAnalysis1,http://xbrl.frc.org.uk/direp/roles/Hypercube-EntityOfficersAnalysis1,90143 - Hypercube - Entity Officers Analysis 1
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionReportingRegion,http://xbrl.frc.org.uk/direp/roles/Dimension-ReportingRegion,6500 - Dimension - Reporting Region
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingBasic,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-Basic,9500 - Hypercube - Streamlined Energy and Carbon Reporting - Basic
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingBasicGrouping1,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-BasicGrouping1,95001 - Hypercube - Streamlined Energy and Carbon Reporting - Basic Grouping 1
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingReportingRegion,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-ReportingRegion,9510 - Hypercube - Streamlined Energy and Carbon Reporting - Reporting Region
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingReportingRegionGrouping1,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-ReportingRegionGrouping1,95101 - Hypercube - Streamlined Energy and Carbon Reporting - Reporting Region Grouping 1
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingDualReportingType,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-DualReportingType,9511 - Hypercube - Streamlined Energy and Carbon Reporting - Dual Reporting Type
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStreamlinedEnergyCarbonReportingDualReportingTypeEmissionsSource,http://xbrl.frc.org.uk/direp/roles/Hypercube-StreamlinedEnergyCarbonReporting-DualReportingType-EmissionsSource,9512 - Hypercube - Streamlined Energy and Carbon Reporting - Dual Reporting Type - Emissions Source
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionDualReportingType,http://xbrl.frc.org.uk/direp/roles/Dimension-DualReportingType,6510 - Dimension - Dual Reporting Type
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionEmissionsSource,http://xbrl.frc.org.uk/direp/roles/Dimension-EmissionsSource,6520 - Dimension - Emissions Source
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeBonusPayInformation,http://xbrl.frc.org.uk/reports/2027-01-01/direp/roles/Hypercube-BonusPayInformation,9400 - Hypercube - Bonus Pay Information
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeHourlyPayInformation,http://xbrl.frc.org.uk/reports/2027-01-01/direp/roles/Hypercube-HourlyPayInformation,9401 - Hypercube - Hourly Pay Information
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionQuartiles,http://xbrl.frc.org.uk/direp/roles/Dimension-Quartiles,6180 - Dimension - Quartiles
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionGender_53061546,http://xbrl.frc.org.uk/direp/roles/Dimension-GPGGender,6181 - Dimension - GPG Gender
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStaffBySex,http://xbrl.frc.org.uk/direp/roles/Hypercube-Staff-BySex,9603 - Hypercube - Staff - By Sex
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeStaffByGender,http://xbrl.frc.org.uk/direp/roles/Hypercube-Staff-ByGender,9604 - Hypercube - Staff - By Gender
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeDiversityAndInclusionReportingBoardAndExecutiveManagementBySex,http://xbrl.frc.org.uk/direp/roles/Hypercube-DiversityAndInclusionReporting-BoardAndExecutiveManagement-BySex,9600 - Hypercube - Diversity and Inclusion Reporting -  Board and Executive Management - By Sex
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeDiversityAndInclusionReportingBoardAndExecutiveManagementByGender,http://xbrl.frc.org.uk/direp/roles/Hypercube-DiversityAndInclusionReporting-BoardAndExecutiveManagement-ByGender,9601 - Hypercube - Diversity and Inclusion Reporting -  Board and Executive Management - By Gender
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeDiversityAndInclusionReportingBoardAndExecutiveManagementByEthnicity,http://xbrl.frc.org.uk/direp/roles/Hypercube-DiversityAndInclusionReporting-BoardAndExecutiveManagement-ByEthnicity,9602 - Hypercube - Diversity and Inclusion Reporting -  Board and Executive Management- By Ethnicity
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionSex,http://xbrl.frc.org.uk/direp/roles/Dimension-Sex,6600 - Dimension - Sex
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionGender,http://xbrl.frc.org.uk/direp/roles/Dimension-Gender,6601 - Dimension - Gender
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionEthnicity,http://xbrl.frc.org.uk/direp/roles/Dimension-Ethnicity,6602 - Dimension - Ethnicity
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionAlternativePerformanceMeasures,http://xbrl.frc.org.uk/direp/roles/Dimension-AlternativePerformanceMeasures,6610 - Dimension - Alternative Performance Measures
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionReconcilingAdjustments,http://xbrl.frc.org.uk/direp/roles/Dimension-ReconcilingAdjustments,6611 - Dimension - Reconciling Adjustments
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionTypeOfExchangeRate,http://xbrl.frc.org.uk/direp/roles/Dimension-TypeOfExchangeRate,6612 - Dimension - Type of exchange rate
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionTypeOfGrowthRate,http://xbrl.frc.org.uk/direp/roles/Dimension-TypeOfGrowthRate,6613 - Dimension - Type of growth rate
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionInsuranceNetInsuranceContractAssetsLiabilitiesAnalysis,http://xbrl.frc.org.uk/direp/roles/Dimension-Insurance-NetInsuranceContractAssetsLiabilitiesAnalysis,6700 - Dimension - Insurance - Net insurance contract assets (liabilities) analysis
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionMovementAnalysisInsuranceNetInsurance,http://xbrl.frc.org.uk/direp/roles/Dimension-MovementAnalysisInsurance-NetInsurance,6701 - Dimension - Movement analysis Insurance - Net Insurance
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionNetReinsuranceContractsHeldAnalysis,http://xbrl.frc.org.uk/direp/roles/Dimension-NetReinsuranceContractsHeldAnalysis,6702 - Dimension - Net reinsurance contracts held analysis
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionOnerousNononerousInsuranceContracts,http://xbrl.frc.org.uk/direp/roles/Dimension-OnerousNon-onerousInsuranceContracts,6703 - Dimension - Onerous and non-onerous insurance contracts
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionAcquiredIssuedInsuranceContracts,http://xbrl.frc.org.uk/direp/roles/Dimension-AcquiredIssuedInsuranceContracts,6704 - Dimension - Acquired and issued insurance contracts
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionInsuranceContractsIssuedReinsuranceContractsHeld,http://xbrl.frc.org.uk/direp/roles/Dimension-InsuranceContractsIssuedReinsuranceContractsHeld,6705 - Dimension - Insurance contracts issued / reinsurance contracts held
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionContractTypeInsuranceSpecific,http://xbrl.frc.org.uk/direp/roles/Dimension-ContractTypeInsuranceSpecific,6706 - Dimension - Contract type (insurance specific)
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,dimensionContractualServiceMarginInsuranceRevenue,http://xbrl.frc.org.uk/direp/roles/Dimension-ContractualServiceMarginInsuranceRevenue,6707 - Dimension - Contractual service margin and insurance revenue
+reports\2027-01-01\direp\direp-2027-01-01.xsd,roleType,hypercubeAlternativePerformanceMeasuresReconciliation,http://xbrl.frc.org.uk/direp/roles/Hypercube-AlternativePerformanceMeasuresReconciliation,9610 - Hypercube - Alternative Performance Measures Reconciliation
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,fullDetailedProfitLoss,http://xbrl.frc.org.uk/dpl/roles/FullDetailedProfitLoss,031 - Full Detailed Profit and Loss (UK)
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,hypercubeDetailedProfitLoss,http://xbrl.frc.org.uk/dpl/roles/Hypercube-DetailedProfitLoss,850 - Hypercube - Detailed Profit and Loss
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,dimensionActivity,http://xbrl.frc.org.uk/dpl/roles/Dimension-Activity,550 - Dimension - Activity
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,dimensionExpenseType,http://xbrl.frc.org.uk/dpl/roles/Dimension-ExpenseType,551 - Dimension - Expense Type
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,dimensionDetailedAnalysis,http://xbrl.frc.org.uk/dpl/roles/Dimension-DetailedAnalysis,553 - Dimension - Detailed Analysis
+dpl\2027-01-01\dpl-core-2027-01-01.xsd,roleType,dimensionIntraExtraGroupTransactions,http://xbrl.frc.org.uk/dpl/roles/Dimension-IntraExtraGroupTransactions,554 - Dimension - Intra / extra group transactions
+cic\2027-01-01\cic-2027-01-01.xsd,roleType,ShortCIC34Report,http://xbrl.frc.org.uk/cic/roles/ShortCIC34Report,111 - Short CIC 34 Report
+cic\2027-01-01\cic-2027-01-01.xsd,roleType,DetailedCIC34Report,http://xbrl.frc.org.uk/cic/roles/DetailedCIC34Report,112 - Detailed CIC 34 Report
+dsep\2027-01-01\dsep-2027-01-01.xsd,roleType,DSEPStatementGuaranteeAA06,http://xbrl.frc.org.uk/dsep/roles/DSEPStatementGuaranteeAA06,113 - DSEP Statement of Guarantee (AA06)
+dsep\2027-01-01\dsep-2027-01-01.xsd,roleType,DSEPAgreement,http://xbrl.frc.org.uk/dsep/roles/DSEPAgreement,114 - DSEP Agreement

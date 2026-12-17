@@ -1,0 +1,19 @@
+id,scenario,expected
+1,Import completed sample,Pass; net assets 22000/18000; profit 4000/4000
+2,Change current equity to 22001,Reject balance mismatch
+3,Blank comparative,Reject in two-year scope
+4,Duplicate field,Reject
+5,Unknown field,Reject
+6,Invalid number or formula,Reject
+7,Missing disclosure confirmation,Block approval
+8,Approval date before period end,Reject
+9,Edit approved figures,Invalidate approval
+10,API 429,Back off; no fabricated data
+11,Missing QName,Block generation
+12,Wrong context or unit,Reject validation
+13,Gateway pending,Poll; not accepted
+14,Gateway rejected,Record reason; correct and reapprove
+15,Timeout after submission,Reconcile before retry
+16,Duplicate submission,Block
+17,Test credentials absent,Mock only
+18,Production attempt in test mode,Block

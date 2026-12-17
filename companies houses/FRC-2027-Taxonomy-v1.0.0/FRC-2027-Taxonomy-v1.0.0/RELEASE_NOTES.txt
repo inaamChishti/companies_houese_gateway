@@ -1,0 +1,25 @@
+FRC 2027 Taxonomy
+Version: 1.0.0
+Formal Version Date: 2027-01-01
+Release Date: 2026-11-17
+
+Change History:
+v1.0.0 (2026-11-17):
+* Changes from consultation:
+** Added new FRS 103 and S3 references
+** Updated format of FRS 103 section within FRS 102-entry point
+
+v0.1.0 (2026-07-24):
+Created from FRC 2026
+* Initial taxonomy for public consultation with entry points:
+** All content: "https://xbrl.frc.org.uk/fr/2027-01-01/core/frc-core-full-2027-01-01.xsd";
+** FRS-101: "https://xbrl.frc.org.uk/FRS-101/2027-01-01/FRS-101-2027-01-01.xsd";
+** FRS-102: "https://xbrl.frc.org.uk/FRS-102/2027-01-01/FRS-102-2027-01-01.xsd";
+** IFRS: "https://xbrl.frc.org.uk/IFRS/2027-01-01/IFRS-2027-01-01.xsd";
+** FRS-102-UKSEF: "https://xbrl.frc.org.uk/FRS-102/2027-01-01/UKSEF/FRS-102-2027-01-01.xsd";
+** IFRS-UKSEF: "https://xbrl.frc.org.uk/IFRS/2027-01-01/UKSEF/IFRS-2027-01-01.xsd";
+** Core: "https://xbrl.frc.org.uk/fr/2027-01-01/core/frc-core-2027-01-01.xsd";
+** DPL: "https://xbrl.frc.org.uk/dpl/2027-01-01/dpl-2027-01-01.xsd".
+** CIC-34: "https://xbrl.frc.org.uk/cic/2027-01-01/cic34/cic34-2027-01-01.xsd";
+** DSEP-AA06: "https://xbrl.frc.org.uk/dsep/2027-01-01/AA06/AA06-2027-01-01.xsd";
+** DSEP-Agreement: "https://xbrl.frc.org.uk/dsep/2027-01-01/agreement/agreement-2027-01-01.xsd".

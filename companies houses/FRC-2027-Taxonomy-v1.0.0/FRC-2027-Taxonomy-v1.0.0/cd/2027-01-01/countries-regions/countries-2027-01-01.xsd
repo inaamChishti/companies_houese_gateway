@@ -1,0 +1,65 @@
+<!--
+UK-Countries-Basic Schema  Version 1.0
+Copyright and other information - see http://xbrl.frc.org.uk/legal.html
+--><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:countries="http://xbrl.frc.org.uk/cd/2027-01-01/countries" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:types="http://xbrl.frc.org.uk/general/2027-01-01/types" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" blockDefault="" elementFormDefault="qualified" finalDefault="" targetNamespace="http://xbrl.frc.org.uk/cd/2027-01-01/countries">
+  <annotation>
+    <appinfo>
+      <link:roleType id="Dimension-CountriesAndRegions" roleURI="http://xbrl.frc.org.uk/cd/roles/Dimension-CountriesAndRegions">
+        <link:definition>6001 - Dimension - Countries And Regions</link:definition>
+        <link:usedOn>link:definitionLink</link:usedOn>
+      </link:roleType>
+      <link:linkbaseRef xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase" xlink:href="countries-2027-01-01-label.xml" xlink:role="http://www.xbrl.org/2003/role/labelLinkbaseRef" xlink:title="Label Links, all" xlink:type="simple"/>
+      <link:linkbaseRef xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase" xlink:href="countries-2027-01-01-reference.xml" xlink:role="http://www.xbrl.org/2003/role/referenceLinkbaseRef" xlink:title="Reference Links, all" xlink:type="simple"/>
+      <link:linkbaseRef xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase" xlink:href="countries-2027-01-01-definition.xml" xlink:role="http://www.xbrl.org/2003/role/definitionLinkbaseRef" xlink:title="Definition Links, all" xlink:type="simple"/>
+    </appinfo>
+  </annotation>
+  <import namespace="http://www.xbrl.org/2003/instance" schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <import namespace="http://www.xbrl.org/dtr/type/non-numeric" schemaLocation="http://www.xbrl.org/dtr/type/nonNumeric-2009-12-16.xsd"/>
+  <import namespace="http://xbrl.org/2005/xbrldt" schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <import namespace="http://xbrl.frc.org.uk/general/2027-01-01/types" schemaLocation="../../../general/2027-01-01/types/types-2027-01-01.xsd"/>
+  <import namespace="http://www.xbrl.org/dtr/type/numeric" schemaLocation="http://www.xbrl.org/dtr/type/numeric-2009-12-16.xsd"/>
+  <import namespace="http://xbrl.frc.org.uk/general/2027-01-01/ref" schemaLocation="../../../general/2027-01-01/ref/ref-2027-01-01.xsd"/>
+  <import namespace="http://xbrl.frc.org.uk/general/2027-01-01/common" schemaLocation="../../../general/2027-01-01/common/common-2027-01-01.xsd"/>
+  <import namespace="http://www.xbrl.org/2006/ref" schemaLocation="http://www.xbrl.org/2006/ref-2006-02-27.xsd"/>
+  <element abstract="true" id="countries_Africa" name="Africa" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_AllCountries" name="AllCountries" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Americas" name="Americas" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Asia" name="Asia" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Australasia" name="Australasia" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Caribbean" name="Caribbean" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_CentralAmerica" name="CentralAmerica" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_ChannelIslands" name="ChannelIslands" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_CountriesRegionsDimension" name="CountriesRegionsDimension" nillable="true" substitutionGroup="xbrldt:dimensionItem" type="xbrli:stringItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_CountriesRegionsHeading" name="CountriesRegionsHeading" nillable="true" substitutionGroup="xbrli:item" type="types:headingItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_CountryListHeading" name="CountryListHeading" nillable="true" substitutionGroup="xbrli:item" type="types:headingItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_England" name="England" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_EnglandWales" name="EnglandWales" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Europe" name="Europe" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_EuropeMiddleEastAfrica" name="EuropeMiddleEastAfrica" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_EuropeanCommunity" name="EuropeanCommunity" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" name="FurtherSpecificRegion1ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" name="FurtherSpecificRegion2ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" name="FurtherSpecificRegion3ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" name="FurtherSpecificRegion4ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" name="FurtherSpecificRegion5ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion6ComponentAllCountriesRegions" name="FurtherSpecificRegion6ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion7ComponentAllCountriesRegions" name="FurtherSpecificRegion7ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_FurtherSpecificRegion8ComponentAllCountriesRegions" name="FurtherSpecificRegion8ComponentAllCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_GreatBritain" name="GreatBritain" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_HomeCountriesHeading" name="HomeCountriesHeading" nillable="true" substitutionGroup="xbrli:item" type="types:headingItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_LatinAmerica" name="LatinAmerica" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_LatinAmericaCaribbean" name="LatinAmericaCaribbean" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_MainRegionsHeading" name="MainRegionsHeading" nillable="true" substitutionGroup="xbrli:item" type="types:headingItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_MiddleEast" name="MiddleEast" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_NorthAmerica" name="NorthAmerica" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_NorthernIreland" name="NorthernIreland" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_OtherChannelIslands" name="OtherChannelIslands" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_OtherCountriesRegions" name="OtherCountriesRegions" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_RestEuropeOutsideUK" name="RestEuropeOutsideUK" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_RestWorldOutsideUK" name="RestWorldOutsideUK" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Scotland" name="Scotland" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_South-eastAsia" name="South-eastAsia" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_SouthAmerica" name="SouthAmerica" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_Wales" name="Wales" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+  <element abstract="true" id="countries_RestWorldOutsideEurope" name="RestWorldOutsideEurope" nillable="true" substitutionGroup="xbrli:item" type="nonnum:domainItemType" xbrli:periodType="duration"/>
+</schema>

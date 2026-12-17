@@ -1,0 +1,5 @@
+field_code,source_label,candidate_taxonomy_concept,required_context_or_dimensions,unit,period_type,confidence,status,notes
+fixed_assets,Fixed assets,core:FixedAssets,Entity + balance sheet instant,GBP,instant,High,Provisional,Observed in genuine FRS105 sample and present in FRC 2027 core schema
+current_assets,Current assets,core:CurrentAssets,Entity + balance sheet instant,GBP,instant,High,Provisional,Observed in genuine FRS105 sample and present in FRC 2027 core schema
+creditors_due_within_one_year,Creditors: amounts falling due within one year,core:Creditors,Entity + balance sheet instant + maturity/current dimension (verify exact dimension members),GBP,instant,Medium,Provisional,Concept alone is not sufficient; sample uses dimensions to express within-one-year/current classification
+capital_and_reserves,Capital and reserves,core:Equity,Entity + balance sheet instant,GBP,instant,High,Provisional,Observed in genuine FRS105 sample and present in FRC 2027 core schema

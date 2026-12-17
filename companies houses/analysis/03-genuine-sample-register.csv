@@ -1,0 +1,4 @@
+sample_file,confirmed_frs105_evidence,schema_ref,distinct_fact_names,notes
+Prod223_4373_00101765_20260331.html,Yes - explicit micro-entity provisions and FRS 105 statement,https://xbrl.frc.org.uk/FRS-102/2025-01-01/FRS-102-2025-01-01.xsd,34,Includes balance sheet facts and statutory declarations; creditors fact uses dimensions
+Prod223_4373_00316505_20260331.html,Yes - MicroEntityUnderFRS105 metadata,https://xbrl.frc.org.uk/FRS-102/2025-01-01/FRS-102-2025-01-01.xsd,33,Includes current assets and employee disclosure
+Prod223_4373_00322250_20260405.html,Yes - explicit micro-entity provisions and FRS 105 statement,https://xbrl.frc.org.uk/FRS-102/2026-01-01/FRS-102-2026-01-01.xsd,39,Includes accountant-related facts and director-related disclosures

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FormSubmission xmlns="http://xmlgw.companieshouse.gov.uk/Header">
+  <FormHeader>
+    <CompanyNumber>00000006</CompanyNumber>
+    <CompanyName>EXAMPLE TEST LIMITED</CompanyName>
+    <PackageReference>TESTPKG</PackageReference>
+    <Language>EN</Language>
+    <FormIdentifier>Accounts</FormIdentifier>
+    <SubmissionNumber>T00001</SubmissionNumber>
+  </FormHeader>
+  <DateSigned>2026-12-17</DateSigned>
+  <Form/>
+  <Document>
+    <Data>VGVzdA==</Data>
+    <ContentType>application/xml</ContentType>
+    <Category>ACCOUNTS</Category>
+  </Document>
+</FormSubmission>

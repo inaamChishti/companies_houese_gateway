@@ -1,0 +1,168 @@
+<!--
+UK-Countries-Reference Linkbase Version 1.0
+Copyright and other information - see http://xbrl.frc.org.uk/legal.html
+--><linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:countries="http://xbrl.frc.org.uk/cd/2027-01-01/countries" xmlns:id="http://www.corefiling.com/ns/id" xmlns:ref="http://www.xbrl.org/2006/ref" xmlns:uk-ref="http://xbrl.frc.org.uk/general/2027-01-01/ref" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.xbrl.org/2003/linkbase http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd http://xbrl.frc.org.uk/cd/2027-01-01/countries countries-2027-01-01.xsd http://xbrl.frc.org.uk/cd/2027-01-01/countries countries-2027-01-01.xsd http://xbrl.frc.org.uk/general/2027-01-01/ref ../../../general/2027-01-01/ref/ref-2027-01-01.xsd http://www.xbrl.org/2006/ref http://www.xbrl.org/2006/ref-2006-02-27.xsd">
+  <roleRef roleURI="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:href="../../../general/2027-01-01/ref/ref-2027-01-01.xsd#Standard" xlink:type="simple"/>
+  <referenceLink xlink:role="http://www.xbrl.org/2003/role/link" xlink:type="extended">
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Africa" xlink:label="countries_Africa" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Africa" xlink:to="countries_Africa_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Africa_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_AllCountries" xlink:label="countries_AllCountries" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_AllCountries" xlink:to="countries_AllCountries_ref" xlink:type="arc"/>
+    <reference id="id_171d8b1" xlink:label="countries_AllCountries_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Americas" xlink:label="countries_Americas" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Americas" xlink:to="countries_Americas_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Americas_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Asia" xlink:label="countries_Asia" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Asia" xlink:to="countries_Asia_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Asia_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Australasia" xlink:label="countries_Australasia" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Australasia" xlink:to="countries_Australasia_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Australasia_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Caribbean" xlink:label="countries_Caribbean" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Caribbean" xlink:to="countries_Caribbean_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Caribbean_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_CentralAmerica" xlink:label="countries_CentralAmerica" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_CentralAmerica" xlink:to="countries_CentralAmerica_ref" xlink:type="arc"/>
+    <reference id="id_99a2c0" xlink:label="countries_CentralAmerica_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_ChannelIslands" xlink:label="countries_ChannelIslands" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_ChannelIslands" xlink:to="countries_ChannelIslands_ref" xlink:type="arc"/>
+    <reference id="id_1dcb4fc" xlink:label="countries_ChannelIslands_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_England" xlink:label="countries_England" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_England" xlink:to="countries_England_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_England_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_EnglandWales" xlink:label="countries_EnglandWales" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_EnglandWales" xlink:to="countries_EnglandWales_ref" xlink:type="arc"/>
+    <reference id="id_dffcb2" xlink:label="countries_EnglandWales_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_EuropeMiddleEastAfrica" xlink:label="countries_EuropeMiddleEastAfrica" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_EuropeMiddleEastAfrica" xlink:to="countries_EuropeMiddleEastAfrica_ref" xlink:type="arc"/>
+    <reference id="id_4c8abf" xlink:label="countries_EuropeMiddleEastAfrica_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Europe" xlink:label="countries_Europe" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Europe" xlink:to="countries_Europe_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Europe_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_EuropeanCommunity" xlink:label="countries_EuropeanCommunity" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_EuropeanCommunity" xlink:to="countries_EuropeanCommunity_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_EuropeanCommunity_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_FurtherSpecificRegion1ComponentAllCountriesRegions" xlink:to="countries_FurtherSpecificRegion1ComponentAllCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_151f448" xlink:label="countries_FurtherSpecificRegion1ComponentAllCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_FurtherSpecificRegion2ComponentAllCountriesRegions" xlink:to="countries_FurtherSpecificRegion2ComponentAllCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_12fc8ab" xlink:label="countries_FurtherSpecificRegion2ComponentAllCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_FurtherSpecificRegion3ComponentAllCountriesRegions" xlink:to="countries_FurtherSpecificRegion3ComponentAllCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_3880d3" xlink:label="countries_FurtherSpecificRegion3ComponentAllCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_FurtherSpecificRegion4ComponentAllCountriesRegions" xlink:to="countries_FurtherSpecificRegion4ComponentAllCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_3a9e73" xlink:label="countries_FurtherSpecificRegion4ComponentAllCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:label="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_FurtherSpecificRegion5ComponentAllCountriesRegions" xlink:to="countries_FurtherSpecificRegion5ComponentAllCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_17e5491" xlink:label="countries_FurtherSpecificRegion5ComponentAllCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_GreatBritain" xlink:label="countries_GreatBritain" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_GreatBritain" xlink:to="countries_GreatBritain_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_GreatBritain_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_LatinAmericaCaribbean" xlink:label="countries_LatinAmericaCaribbean" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_LatinAmericaCaribbean" xlink:to="countries_LatinAmericaCaribbean_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_LatinAmericaCaribbean_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_LatinAmerica" xlink:label="countries_LatinAmerica" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_LatinAmerica" xlink:to="countries_LatinAmerica_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_LatinAmerica_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_MiddleEast" xlink:label="countries_MiddleEast" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_MiddleEast" xlink:to="countries_MiddleEast_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_MiddleEast_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_NorthAmerica" xlink:label="countries_NorthAmerica" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_NorthAmerica" xlink:to="countries_NorthAmerica_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_NorthAmerica_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_NorthernIreland" xlink:label="countries_NorthernIreland" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_NorthernIreland" xlink:to="countries_NorthernIreland_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_NorthernIreland_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_OtherChannelIslands" xlink:label="countries_OtherChannelIslands" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_OtherChannelIslands" xlink:to="countries_OtherChannelIslands_ref" xlink:type="arc"/>
+    <reference id="id_e0f7d2" xlink:label="countries_OtherChannelIslands_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_OtherCountriesRegions" xlink:label="countries_OtherCountriesRegions" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_OtherCountriesRegions" xlink:to="countries_OtherCountriesRegions_ref" xlink:type="arc"/>
+    <reference id="id_11240d3" xlink:label="countries_OtherCountriesRegions_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_RestEuropeOutsideUK" xlink:label="countries_RestEuropeOutsideUK" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_RestEuropeOutsideUK" xlink:to="countries_RestEuropeOutsideUK_ref" xlink:type="arc"/>
+    <reference id="id_9a4b24" xlink:label="countries_RestEuropeOutsideUK_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_RestWorldOutsideUK" xlink:label="countries_RestWorldOutsideUK" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_RestWorldOutsideUK" xlink:to="countries_RestWorldOutsideUK_ref" xlink:type="arc"/>
+    <reference id="id_8df091" xlink:label="countries_RestWorldOutsideUK_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Scotland" xlink:label="countries_Scotland" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Scotland" xlink:to="countries_Scotland_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Scotland_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_South-eastAsia" xlink:label="countries_South-eastAsia" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_South-eastAsia" xlink:to="countries_South-eastAsia_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_South-eastAsia_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_SouthAmerica" xlink:label="countries_SouthAmerica" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_SouthAmerica" xlink:to="countries_SouthAmerica_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_SouthAmerica_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+    <loc xlink:href="countries-2027-01-01.xsd#countries_Wales" xlink:label="countries_Wales" xlink:type="locator"/>
+    <referenceArc order="1.0" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-reference" xlink:from="countries_Wales" xlink:to="countries_Wales_ref" xlink:type="arc"/>
+    <reference xlink:label="countries_Wales_ref" xlink:role="http://xbrl.frc.org.uk/general/ref/roles/Standard" xlink:type="resource">
+      <ref:Name>UK XBRL standard</ref:Name>
+    </reference>
+  </referenceLink>
+</linkbase>
