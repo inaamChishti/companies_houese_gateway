@@ -31,11 +31,6 @@ class FilingWorkflowTest extends TestCase
 
         TaxonomyMapping::query()->get()->each(function (TaxonomyMapping $mapping) {
             $mapping->forceFill([
-                'qname' => 'ch:'.str_replace('_', '', ucwords($mapping->field_code, '_')),
-                'namespace' => 'https://example.test/taxonomy',
-                'taxonomy_version' => 'TEST-TAXONOMY-1',
-                'sign_rule' => 'as_reported',
-                'dimensions' => null,
                 'status' => 'APPROVED',
                 'verified_by' => 'test-accountant',
                 'verified_at' => now(),
@@ -94,7 +89,7 @@ class FilingWorkflowTest extends TestCase
 
     public function test_frc_2026_candidate_mapping_register_is_seeded_but_not_auto_approved(): void
     {
-        $this->assertSame(23, TaxonomyMapping::count());
+        $this->assertSame(26, TaxonomyMapping::count());
 
         $withinYear = TaxonomyMapping::where('field_code', 'creditors_due_within_one_year')->firstOrFail();
         $this->assertSame('core:Creditors', $withinYear->qname);
@@ -104,6 +99,9 @@ class FilingWorkflowTest extends TestCase
         $companyName = TaxonomyMapping::where('field_code', 'company_name')->firstOrFail();
         $this->assertSame('bus:EntityCurrentLegalOrRegisteredName', $companyName->qname);
         $this->assertSame('PENDING', $companyName->status);
+        $technical = app(\App\Services\TaxonomyMappingService::class)->validateTechnicalRegister();
+        $this->assertTrue($technical['valid'], json_encode($technical));
+        $this->assertSame(26, $technical['checked']);
     }
 
     public function test_only_assigned_accountant_can_approve_a_taxonomy_mapping(): void
@@ -218,8 +216,12 @@ class FilingWorkflowTest extends TestCase
         $this->assertTrue($document->loadXML(Storage::disk('local')->get($relative)));
         $this->assertSame('html', $document->documentElement->localName);
         $this->assertStringStartsWith('<?xml version="1.0"?>', Storage::disk('local')->get($relative));
-        $this->assertStringContainsString('<ix:nonNumeric', Storage::disk('local')->get($relative));
-        $this->assertStringContainsString('00000006', Storage::disk('local')->get($relative));
+        $generated = Storage::disk('local')->get($relative);
+        $this->assertStringContainsString('<ix:nonNumeric', $generated);
+        $this->assertStringContainsString('core:GeneralDescriptionAnyOff-balanceSheetArrangementsIncludingNaturePurposeFinancialImpactOnEntity', $generated);
+        $this->assertStringContainsString('Going concern and critical estimates', $generated);
+        $this->assertStringContainsString('Current year', $generated);
+        $this->assertStringContainsString('00000006', $generated);
     }
 
     public function test_ixbrl_generation_creates_explicit_dimension_contexts_for_creditor_maturities(): void
@@ -231,8 +233,8 @@ class FilingWorkflowTest extends TestCase
 
         TaxonomyMapping::where('field_code', 'creditors_due_within_one_year')->firstOrFail()->forceFill([
             'dimensions' => [[
-                'dimension' => 'ch:FinancialInstrumentCurrentNon-currentDimension',
-                'member' => 'ch:WithinOneYear',
+                'dimension' => 'core:FinancialInstrumentCurrentNon-currentDimension',
+                'member' => 'core:WithinOneYear',
             ]],
         ])->save();
 
@@ -245,8 +247,9 @@ class FilingWorkflowTest extends TestCase
         $xpath = new \DOMXPath($document);
         $xpath->registerNamespace('xbrli', 'http://www.xbrl.org/2003/instance');
         $xpath->registerNamespace('xbrldi', 'http://xbrl.org/2006/xbrldi');
-        $this->assertSame('ch:FinancialInstrumentCurrentNon-currentDimension', $xpath->evaluate('string((//xbrli:context[xbrli:scenario]/xbrli:scenario/xbrldi:explicitMember)[1]/@dimension)'));
-        $this->assertSame('ch:WithinOneYear', $xpath->evaluate('string((//xbrli:context[xbrli:scenario]/xbrli:scenario/xbrldi:explicitMember)[1])'));
+        $this->assertSame('core:FinancialInstrumentCurrentNon-currentDimension', $xpath->evaluate('string((//xbrli:context[xbrli:scenario]/xbrli:scenario/xbrldi:explicitMember)[1]/@dimension)'));
+        $this->assertSame('core:WithinOneYear', $xpath->evaluate('string((//xbrldi:explicitMember[text()="core:WithinOneYear"])[1])'));
+        $this->assertSame('core:FinancialInstrumentCurrentNon-currentDimension', $xpath->evaluate('string((//xbrldi:explicitMember[text()="core:WithinOneYear"])[1]/@dimension)'));
     }
 
     public function test_arelle_service_reports_missing_binary_without_claiming_validation_passed(): void
@@ -264,6 +267,28 @@ class FilingWorkflowTest extends TestCase
 
         $this->assertFalse($result['passed']);
         $this->assertSame('not-installed', $result['engine']);
+    }
+
+    public function test_arelle_cli_runs_against_a_generated_ixbrl_instance_when_installed(): void
+    {
+        $binary = config('services.arelle.binary');
+        if (! $binary || ! is_file($binary)) {
+            $this->markTestSkipped('Arelle CLI is not installed in this environment.');
+        }
+
+        $owner = User::factory()->create();
+        $accountant = User::factory()->create(['is_accountant' => true]);
+        $this->actingAs($owner);
+        $draft = $this->makeReadyDraft($owner, $accountant);
+        app(FilingSnapshotService::class)->create($draft);
+        config(['services.companies_house.taxonomy_schema' => '../../../../companies houses/FRC-2026-Taxonomy-v1.0.0/FRC-2026-Taxonomy-v1.0.0/FRS-102/2026-01-01/FRS-102-2026-01-01.xsd']);
+        app(IxbrlGenerationService::class)->generate($draft->fresh());
+
+        $result = app(ArelleValidationService::class)->validate($draft->fresh());
+
+        $this->assertTrue($result['passed'], json_encode($result));
+        $this->assertSame('Arelle CLI', $result['engine']);
+        $this->assertNotEmpty($result['file_sha256']);
     }
 
     public function test_govtalk_xml_envelope_contains_xsd_validated_form_submission_and_stays_test_only(): void
@@ -284,6 +309,7 @@ class FilingWorkflowTest extends TestCase
             'test_package_reference' => '0012', 'test_contact_name' => 'Test Contact',
             'test_contact_number' => '01234567890',
             'form_submission_schema' => resource_path('schemas/companies-house/FormSubmission-v2-11.xsd'),
+            'envelope_schema' => resource_path('schemas/companies-house/Egov_ch-v2-0.xsd'),
         ]]);
         $relativeIxbrl = app(IxbrlGenerationService::class)->generate($draft->fresh());
         $absoluteIxbrl = Storage::disk('local')->path($relativeIxbrl);
@@ -304,12 +330,12 @@ class FilingWorkflowTest extends TestCase
         $xpath = new \DOMXPath($document);
         $xpath->registerNamespace('gov', 'http://www.govtalk.gov.uk/CM/envelope');
         $xpath->registerNamespace('ch', 'http://xmlgw.companieshouse.gov.uk/Header');
-        $this->assertSame('AA', $xpath->evaluate('string(//gov:Class)'));
+        $this->assertSame('Accounts', $xpath->evaluate('string(//gov:Class)'));
         $this->assertSame('1', $xpath->evaluate('string(//gov:GatewayTest)'));
         $this->assertSame('AA', $xpath->evaluate('string(//ch:FormIdentifier)'));
         $this->assertSame('0012', $xpath->evaluate('string(//ch:PackageReference)'));
         $this->assertMatchesRegularExpression('/^[0-9]{6}$/', $xpath->evaluate('string(//ch:SubmissionNumber)'));
-        $this->assertMatchesRegularExpression('/^[0-9]{16}$/', $xpath->evaluate('string(//gov:TransactionID)'));
+        $this->assertMatchesRegularExpression('/^[A-F0-9]{24}$/', $xpath->evaluate('string(//gov:TransactionID)'));
         $this->assertNotSame('', $xpath->evaluate('string(//ch:Document/ch:Data)'));
         $this->assertSame('application/xml', $xpath->evaluate('string(//ch:Document/ch:ContentType)'));
         $this->assertSame(md5('12345678901'), $xpath->evaluate('string(//gov:SenderID)'));
@@ -437,6 +463,7 @@ class FilingWorkflowTest extends TestCase
             'test_email' => 'gateway-test@example.test',
             'test_package_reference' => '0012',
             'form_submission_schema' => resource_path('schemas/companies-house/FormSubmission-v2-11.xsd'),
+            'envelope_schema' => resource_path('schemas/companies-house/Egov_ch-v2-0.xsd'),
         ]]);
 
         $this->expectException(RuntimeException::class);

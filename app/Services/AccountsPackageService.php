@@ -30,7 +30,7 @@ class AccountsPackageService
             throw new RuntimeException('The iXBRL file changed after Arelle validation. Re-run validation before packaging.');
         }
         if (! $draft->company_auth_code || ! preg_match('/^[A-Za-z0-9]{6,8}$/', $draft->company_auth_code)) {
-            throw new RuntimeException('A valid 6–8 character company authentication code must be saved in disclosures.');
+            throw new RuntimeException('A valid 6-8 character company authentication code must be saved in disclosures.');
         }
 
         $xmlConfig = config('services.companies_house.xml', []);
@@ -64,7 +64,7 @@ class AccountsPackageService
 
         $schemaPath = $xmlConfig['form_submission_schema'] ?? null;
         if (! $schemaPath || ! is_file($schemaPath)) {
-            throw new RuntimeException('The live FormSubmission-v2-11 XSD is missing. XML packaging is blocked until the schema is installed.');
+            throw new RuntimeException('The FormSubmission-v2-11 XSD is missing. XML packaging is blocked until the schema is installed.');
         }
 
         $ixbrl = Storage::disk('local')->get($draft->ixbrl_path);
@@ -76,12 +76,13 @@ class AccountsPackageService
             $submissionNumber = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         } while (FilingDraft::where('gateway_submission_number', $submissionNumber)->exists());
         do {
-            $transactionId = (string) ((int) floor(microtime(true) * 1000)).str_pad((string) random_int(0, 999), 3, '0', STR_PAD_LEFT);
+            $transactionId = strtoupper(substr(hash('sha256', uniqid((string) mt_rand(), true)), 0, 24));
         } while (FilingDraft::where('gateway_transaction_id', $transactionId)->exists());
 
         $formSubmission = $this->buildFormSubmission($draft, $ixbrl, $submissionNumber, $packageReference, $xmlConfig);
         $this->validateFormSubmission($formSubmission, $schemaPath);
         $envelope = $this->buildGovTalkEnvelope($formSubmission, $presenterId, $authValue, $email, $transactionId);
+        $this->validateGovTalkEnvelope($envelope, $xmlConfig['envelope_schema'] ?? null);
 
         $relative = 'filings/'.$draft->id.'/govtalk-accounts-'.$submissionNumber.'.xml';
         Storage::disk('local')->put($relative, $envelope);
@@ -142,6 +143,23 @@ class AccountsPackageService
 
     private function validateFormSubmission(DOMDocument $document, string $schemaPath): void
     {
+        $this->validateAgainstSchema($document, $schemaPath, 'FormSubmission-v2-11');
+    }
+
+    private function validateGovTalkEnvelope(string $xml, ?string $schemaPath): void
+    {
+        if (! $schemaPath || ! is_file($schemaPath)) {
+            throw new RuntimeException('The official GovTalk envelope-v2.0 XSD is missing; envelope packaging is blocked.');
+        }
+        $document = new DOMDocument('1.0', 'UTF-8');
+        if (! $document->loadXML($xml, LIBXML_NONET)) {
+            throw new RuntimeException('Generated GovTalk envelope is not well-formed XML.');
+        }
+        $this->validateAgainstSchema($document, $schemaPath, 'GovTalk envelope-v2.0');
+    }
+
+    private function validateAgainstSchema(DOMDocument $document, string $schemaPath, string $label): void
+    {
         libxml_use_internal_errors(true);
         $valid = $document->schemaValidate($schemaPath);
         $errors = libxml_get_errors();
@@ -150,8 +168,7 @@ class AccountsPackageService
 
         if (! $valid) {
             $messages = array_map(fn ($error) => trim($error->message), $errors);
-
-            throw new RuntimeException('FormSubmission-v2-11 XSD validation failed: '.implode(' | ', $messages));
+            throw new RuntimeException($label.' XSD validation failed: '.implode(' | ', $messages));
         }
     }
 
@@ -167,12 +184,12 @@ class AccountsPackageService
         $root->appendChild($header);
         $details = $document->createElementNS(self::GOVTALK_NAMESPACE, 'MessageDetails');
         $header->appendChild($details);
-        $this->appendText($document, $details, 'Class', 'AA');
+        $this->appendText($document, $details, 'Class', 'Accounts');
         $this->appendText($document, $details, 'Qualifier', 'request');
         $this->appendText($document, $details, 'Function', 'submit');
+        $this->appendText($document, $details, 'TransactionID', $transactionId);
         $this->appendText($document, $details, 'Transformation', 'XML');
         $this->appendText($document, $details, 'GatewayTest', '1');
-        $this->appendText($document, $details, 'TransactionID', $transactionId);
 
         $senderDetails = $document->createElementNS(self::GOVTALK_NAMESPACE, 'SenderDetails');
         $header->appendChild($senderDetails);
@@ -184,6 +201,10 @@ class AccountsPackageService
         $this->appendText($document, $authentication, 'Method', 'clear');
         $this->appendText($document, $authentication, 'Value', $authValue);
         $this->appendText($document, $senderDetails, 'EmailAddress', $email);
+
+        $govTalkDetails = $document->createElementNS(self::GOVTALK_NAMESPACE, 'GovTalkDetails');
+        $root->appendChild($govTalkDetails);
+        $govTalkDetails->appendChild($document->createElementNS(self::GOVTALK_NAMESPACE, 'Keys'));
 
         $body = $document->createElementNS(self::GOVTALK_NAMESPACE, 'Body');
         $root->appendChild($body);

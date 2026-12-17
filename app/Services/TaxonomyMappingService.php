@@ -3,23 +3,115 @@
 namespace App\Services;
 
 use App\Models\TaxonomyMapping;
+use DOMDocument;
+use DOMXPath;
 
 class TaxonomyMappingService
 {
     public function readiness(): array
     {
         $mappings = TaxonomyMapping::orderBy('field_code')->get();
-        $missing = $mappings->filter(function ($mapping) {
-            return ! $mapping->isUsable()
-                || ! in_array($mapping->context_type, ['instant', 'duration'], true)
-                || ! in_array($mapping->unit, ['GBP', 'pure'], true);
-        })->pluck('field_code')->values()->all();
+        $technical = $this->validateTechnicalRegister($mappings->all());
+        $unapproved = $mappings->filter(fn ($mapping) => $mapping->status !== 'APPROVED')
+            ->pluck('field_code')->values()->all();
 
         return [
             'total' => $mappings->count(),
-            'approved' => $mappings->count() - count($missing),
-            'missing' => $missing,
-            'ready' => $mappings->isNotEmpty() && $missing === [],
+            'approved' => $mappings->count() - count($unapproved),
+            'unapproved' => $unapproved,
+            'technical' => $technical,
+            'missing' => array_values(array_unique(array_merge($unapproved, $technical['invalid_fields']))),
+            'ready' => $mappings->isNotEmpty() && $unapproved === [] && $technical['valid'],
         ];
+    }
+
+    public function validateTechnicalRegister(?array $mappings = null): array
+    {
+        $mappings ??= TaxonomyMapping::all()->all();
+        $root = config('services.companies_house.taxonomy_root');
+        if (! $root || ! is_dir($root)) {
+            return ['valid' => false, 'checked' => 0, 'invalid_fields' => [], 'errors' => ['Local taxonomy root is not configured or does not exist.']];
+        }
+
+        $concepts = [];
+        $errors = [];
+        foreach (glob(rtrim($root, DIRECTORY_SEPARATOR).'/**/*.xsd') ?: [] as $schemaPath) {
+            $this->indexSchema($schemaPath, $concepts, $errors);
+        }
+        // RecursiveDirectoryIterator is used because glob's ** behaviour differs between platforms.
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            if (strtolower($file->getExtension()) === 'xsd') {
+                $this->indexSchema($file->getPathname(), $concepts, $errors);
+            }
+        }
+
+        $invalid = [];
+        foreach ($mappings as $mapping) {
+            $field = is_array($mapping) ? ($mapping['field_code'] ?? 'unknown') : $mapping->field_code;
+            $qname = is_array($mapping) ? ($mapping['qname'] ?? null) : $mapping->qname;
+            $namespace = is_array($mapping) ? ($mapping['namespace'] ?? null) : $mapping->namespace;
+            $dimensions = is_array($mapping) ? ($mapping['dimensions'] ?? []) : ($mapping->dimensions ?? []);
+            $context = is_array($mapping) ? ($mapping['context_type'] ?? null) : $mapping->context_type;
+            $unit = is_array($mapping) ? ($mapping['unit'] ?? null) : $mapping->unit;
+
+            if (! is_string($qname) || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $qname, $match)
+                || ! isset($concepts[$namespace.'|'.$match[1]])) {
+                $invalid[] = $field;
+
+                continue;
+            }
+            if (! in_array($context, ['instant', 'duration'], true) || ! in_array($unit, ['GBP', 'pure'], true)) {
+                $invalid[] = $field;
+
+                continue;
+            }
+            if (is_string($dimensions)) {
+                $dimensions = json_decode($dimensions, true) ?: [];
+            }
+            if (is_array($dimensions) && isset($dimensions['dimension'], $dimensions['member'])) {
+                $dimensions = [$dimensions];
+            }
+            foreach (is_array($dimensions) ? $dimensions : [] as $dimension) {
+                foreach (['dimension', 'member'] as $part) {
+                    $dimensionQName = $dimension[$part] ?? '';
+                    if (! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $dimensionQName, $dimMatch)
+                        || ! isset($concepts[($dimension['namespace'] ?? $namespace).'|'.$dimMatch[1]])) {
+                        $invalid[] = $field;
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        $invalid = array_values(array_unique($invalid));
+
+        return [
+            'valid' => $invalid === [] && $errors === [],
+            'checked' => count($mappings),
+            'concepts_indexed' => count($concepts),
+            'invalid_fields' => $invalid,
+            'errors' => array_slice($errors, 0, 20),
+        ];
+    }
+
+    private function indexSchema(string $path, array &$concepts, array &$errors): void
+    {
+        $document = new DOMDocument;
+        $document->preserveWhiteSpace = false;
+        if (! @$document->load($path, LIBXML_NONET)) {
+            $errors[] = 'Could not parse taxonomy schema: '.basename($path);
+
+            return;
+        }
+        $xpath = new DOMXPath($document);
+        $xpath->registerNamespace('xs', 'http://www.w3.org/2001/XMLSchema');
+        $namespace = $document->documentElement?->getAttribute('targetNamespace');
+        if (! $namespace) {
+            return;
+        }
+        foreach ($xpath->query('/xs:schema/xs:element[@name]') ?: [] as $element) {
+            $concepts[$namespace.'|'.$element->getAttribute('name')] = true;
+        }
     }
 }

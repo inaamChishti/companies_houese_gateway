@@ -4,16 +4,15 @@ Updated: 17 December 2026
 
 ## Implemented
 
-### 1. Statutory disclosures form
-- Structured disclosure capture covers company identity/legal form, accounting and comparative periods, GBP/rounding, trading and excluded-entity confirmations, micro-entity evidence, audit exemption, s476, directors' responsibilities, FRS 105 basis, employees, off-balance-sheet matters, director advances/guarantees, commitments, pensions, security, going concern/restatements, filing-copy basis, board approval, signing director and authorised filer.
+### 1. Statutory disclosures
+- Structured capture covers company identity/legal form, accounting and comparative periods, GBP/rounding, trading and excluded-entity confirmations, micro-entity evidence, audit exemption, s476, directors' responsibilities, FRS 105 basis, employees, off-balance-sheet matters, director advances/guarantees, commitments, pensions, security, going concern/restatements, filing-copy basis, board approval, signing director and authorised filer.
 - Company authentication code is encrypted at rest and excluded from approved snapshots and change logs.
 - Editing figures or disclosures clears prior accountant and director approvals.
 
 ### 2. Financial and eligibility validation
-- Added period/comparative continuity and length checks, whole-GBP CSV validation, balance sheet reconciliation and comparative-value checks.
-- Added micro-entity tests for turnover, balance-sheet total and average employees.
-- Uses the post-6-April-2025 thresholds and transitional comparative-year treatment when the current financial year begins on/after that date.
-- Applies the two-consecutive-year qualification rule and proportionate turnover limits for non-annual periods.
+- Period/comparative continuity and length checks, whole-GBP CSV validation, balance sheet reconciliation and comparative-value checks.
+- Micro-entity tests use post-6-April-2025 thresholds and transitional comparative-year treatment where applicable.
+- Two-consecutive-year qualification and proportionate turnover limits for non-annual periods.
 - Non-standard periods and cases requiring professional judgement remain blocked pending a documented accountant review note.
 
 ### 3. Director approval workflow
@@ -21,53 +20,57 @@ Updated: 17 December 2026
 - Approval date, user and timestamp are recorded.
 - Figure/disclosure changes invalidate previous approvals.
 
-### 4–5. Immutable snapshot and SHA-256
-- Stores a separate immutable snapshot record containing source figures, calculations, disclosures, director/accountant approval evidence and the taxonomy mapping version.
+### 4-5. Approved snapshot and SHA-256
+- Stores a separate immutable snapshot record containing source figures, calculations, disclosures, director/accountant approval evidence and taxonomy mapping version.
 - SHA-256 is checked against both the draft and immutable snapshot record.
 - Approved filing data cannot be edited/deleted through Eloquent model operations; user deletion is blocked where it would break snapshot ownership/creator references.
 
-### 6. Taxonomy mapping framework and candidate mapping
-- Added 23 mapping rows: the 21 proposed financial/calculated fields plus company name and Companies House number.
-- Researched candidate QNames against the FRC 2026 FRS 102 taxonomy workbook, including the creditors current/non-current explicit dimensions.
-- Candidate namespace, QName, context, unit and sign rule are stored with taxonomy version FRC-2026-v1.0.0.
-- Every row remains PENDING. No mapping is auto-approved; an assigned accountant must verify the candidates.
-- The TIS December 2026 states FRS 105 submissions use the FRS 102 entry point. The configured default schemaRef is the FRS 102 2026-01-01 entry point listed in that TIS.
+### 6. Taxonomy mapping technical verification
+- 26 candidate mappings: 21 financial/calculated fields, company identity and 3 narrative disclosure candidates.
+- QName, namespace, context type, unit, dimension QName and dimension member declarations are checked against the local FRC 2026 taxonomy XSD set.
+- Current local technical check: all 26 mappings resolve against the local taxonomy.
+- All mappings remain PENDING; no mapping is auto-approved. Accountant approval of accounting meaning, sign rules and disclosure suitability remains outstanding.
+- December 2026 Companies House accounts TIS states FRS 105 submissions use the FRS 102 entry point.
 
-### 7. iXBRL generation framework
-- Generates two-year numeric facts, company identity facts, instant/duration contexts, GBP/pure units, sign rules, namespaces and explicit creditor maturity dimensions from the frozen snapshot.
-- Blocks generation unless all 23 mappings are approved and a confirmed taxonomy schema is configured.
-- Narrative disclosure tagging and final statutory visual rendering remain incomplete; generated XHTML is a technical draft, not a final filing document.
+### 7. iXBRL generation
+- Generates two-year numeric facts, company identity facts, instant/duration contexts, GBP/pure units, sign rules and explicit creditor maturity dimensions from the frozen snapshot.
+- Adds mapped narrative tags for off-balance-sheet arrangements, going-concern/critical-estimate matters and directors' guarantees.
+- Generates a human-readable XHTML document with current/comparative periods and labelled financial facts.
+- Blocks generation unless required mappings are approved and the confirmed taxonomy schema is configured.
+- Arelle integration test now validates a generated iXBRL instance against the local FRC 2026 FRS 102 entry point with no validation errors.
+- Accountant still needs to approve the narrative wording, taxonomy semantics, final accounts presentation and accounting treatment.
 
 ### 8. Arelle integration
-- Added configurable Arelle CLI invocation, output capture, exit status and SHA-256 of the exact validated file.
-- XML packaging refuses to proceed without a passing Arelle result for that exact file.
-- Arelle is not installed/configured on this development machine; tests verify fail-closed behaviour.
+- Installed arelle-release 2.48.1 on the development machine.
+- Laravel invokes the configurable Arelle CLI, captures its version, exit code and log, and records the SHA-256 of the exact validated file.
+- Error-level log entries fail validation even if the CLI exits with code zero.
+- XML packaging refuses to proceed unless the exact iXBRL file has a passing Arelle result.
+- Added requirements-arelle.txt and docs/ARELLE-SETUP.md for repeatable installation/configuration.
 
-### 9. GovTalk XML envelope
-- Builds a test-mode GovTalk v2.0 envelope containing a FormSubmission v2.11 payload.
-- Validates the FormSubmission payload against the live FormSubmission-v2-11 XSD before packaging.
-- Includes company details/authentication code, package reference, unique six-digit submission number, transaction ID, DateSigned and base64 iXBRL Document/Data.
-- Company authentication code is encrypted at rest. Presenter credentials are read only from test environment configuration.
-- Envelope generation is local only. The GovTalk base-envelope XSD is not yet validated and no HTTP request is sent.
+### 9. XML packaging
+- Builds a test-mode GovTalk v2.0 envelope containing a FormSubmission v2.11 payload and the base64 iXBRL attachment.
+- Added the GovTalk Egov_ch-v2-0.xsd and validates both the FormSubmission payload and complete envelope against their XSDs.
+- Envelope structure includes GovTalkDetails/Keys, schema-ordered message details, Class=Accounts, unique six-character submission number and unique uppercase-hex transaction ID.
+- Test presenter credentials are read only from environment configuration. No external HTTP request is made.
 
 ### 10. Simulated gateway and submission history
-- Adds idempotent simulated submission creation, queued/processing/accepted test states and append-only status events.
-- No external Companies House submission is sent. Simulated acceptance is not official acceptance.
+- Idempotent simulated submission creation, queued/processing/accepted test states and append-only status events.
+- Simulated acceptance is not official Companies House acceptance.
 
 ## Verification
 
-- Migrations 000006–000015 applied.
-- Laravel Pint passed on the changed PHP files.
-- Full test suite: **55 tests passed, 198 assertions**.
-- Tests cover permissions, disclosure approval invalidation, director approval, micro-entity transition rules, 23 candidate mappings remaining pending, mapping approval roles, snapshot immutability/tamper detection, dimension contexts, Arelle fail-closed behaviour, GovTalk/FormSubmission XSD validation, encrypted company auth code, unique envelope identifiers and simulated submission history.
-- git diff --check passed.
+- All 16 project migrations applied.
+- Laravel Pint passed on changed PHP files.
+- Full test suite: **56 tests passed, 207 assertions**.
+- Includes actual Arelle CLI integration test against generated iXBRL and local FRC taxonomy.
+- FormSubmission v2.11 and GovTalk envelope v2.0 XSD checks pass in the XML packaging feature test.
+- git diff --check must pass before commit.
 
-## Still blocked / not release-ready
+## External dependencies / not release-ready
 
-1. Accountant must verify all 23 candidate QName, dimension, sign, context and unit mappings, plus accounting treatments, disclosures and eligibility rules.
-2. Arelle must be installed and run against the accepted taxonomy.
-3. GovTalk base-envelope schema validation and official test presenter credentials/test URL are still outstanding.
-4. No official test submission/response has been received.
-5. Production presenter credentials, live gateway integration, and release approvals are not available.
+1. Accountant must approve the 26 candidate taxonomy mappings, their accounting meaning, sign/context choices, disclosures and eligibility rules.
+2. Official Companies House test presenter credentials, issued package reference and test endpoint are still required for an official test submission.
+3. Official test submission and Companies House response/review are not yet complete.
+4. Production presenter credentials and release approval are not available.
 
-The Companies House REST API key is separate from XML gateway presenter credentials. Live filing remains disabled; only local envelope generation and the simulator are implemented.
+Live filing remains disabled. Local Arelle validation, local XSD validation and simulated acceptance do not prove Companies House gateway acceptance.

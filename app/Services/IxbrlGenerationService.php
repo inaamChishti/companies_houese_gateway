@@ -99,8 +99,32 @@ class IxbrlGenerationService
                     default => false,
                 };
                 $sign = $negative ? ' sign="-"' : '';
-                $facts .= '<ix:nonFraction name="'.e($mapping['qname']).'" contextRef="'.$context.'" unitRef="'.$unit.'" decimals="0"'.$sign.'>'.abs($number).'</ix:nonFraction>';
+                $label = ucwords(str_replace('_', ' ', $field));
+                $periodLabel = $period === 'current_year' ? 'Current year' : 'Previous year';
+                $facts .= '<p><strong>'.e($label).' ('.e($periodLabel).'):</strong> <ix:nonFraction name="'.e($mapping['qname']).'" contextRef="'.$context.'" unitRef="'.$unit.'" decimals="0"'.$sign.'>'.abs($number).'</ix:nonFraction></p>';
             }
+        }
+
+        $narrativeHtml = '';
+        $narrativeFields = [
+            'disclosure_off_balance_sheet' => ['off_balance_sheet', 'Off-balance-sheet arrangements'],
+            'disclosure_going_concern_restating_matters' => ['going_concern_restating_matters', 'Going concern and critical estimates'],
+            'disclosure_director_guarantees' => ['director_guarantees', 'Directors&#39; guarantees'],
+        ];
+        foreach ($narrativeFields as $mappingCode => [$disclosureKey, $heading]) {
+            $mapping = $mappings->get($mappingCode);
+            $narrative = trim((string) data_get($snapshot, 'disclosures.'.$disclosureKey, ''));
+            if ($narrative === '') {
+                continue;
+            }
+            if (! $mapping || ($mapping['status'] ?? null) !== 'APPROVED'
+                || ($mapping['context_type'] ?? null) !== 'duration'
+                || ($mapping['unit'] ?? null) !== 'pure'
+                || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($mapping['qname'] ?? ''))) {
+                throw new RuntimeException('Narrative disclosure mapping '.$mappingCode.' must be technically complete and accountant-approved before tagging.');
+            }
+            $context = $this->contextId($mapping, 'current_year');
+            $narrativeHtml .= '<div class="disclosure"><h2>'.e($heading).'</h2><p><ix:nonNumeric name="'.e($mapping['qname']).'" contextRef="'.$context.'">'.e($narrative).'</ix:nonNumeric></p></div>';
         }
 
         $header = '<ix:header><ix:references><link:schemaRef xlink:type="simple" xlink:href="'.e($schemaRef).'" /></ix:references><ix:resources>'
@@ -109,12 +133,14 @@ class IxbrlGenerationService
             .'<xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>'
             .'</ix:resources></ix:header>';
 
-        $body = '<h1><ix:nonNumeric name="'.e($identityNameMapping['qname']).'" contextRef="'.$nameContext.'">'.e($company['name']).'</ix:nonNumeric></h1>'
+        $body = '<div style="display:none">'.$header.'</div><div class="accounts-document"><h1><ix:nonNumeric name="'.e($identityNameMapping['qname']).'" contextRef="'.$nameContext.'">'.e($company['name']).'</ix:nonNumeric></h1>'
             .'<p>Company number: <ix:nonNumeric name="'.e($identityNumberMapping['qname']).'" contextRef="'.$numberContext.'">'.e($company['number']).'</ix:nonNumeric></p>'
-            .'<p>Development draft. Statutory narrative disclosures and final visual presentation still require mapping and review.</p>'.$facts;
+            .'<p>Current period: '.e($snapshot['period']['start']).' to '.e($snapshot['period']['end']).'</p>'
+            .'<p>Comparative period: '.e(data_get($snapshot, 'disclosures.comparative_period_start')).' to '.e(data_get($snapshot, 'disclosures.comparative_period_end')).'</p>'
+            .'<h2>Financial statements</h2>'.$facts.$narrativeHtml.'</div>';
 
         $html = '<?xml version="1.0"?>'."\n"
-            .'<html'.$namespaceAttrs.'><head><title>Micro-entity accounts draft</title><meta charset="UTF-8" /></head><body>'.$header.$body.'</body></html>';
+            .'<html'.$namespaceAttrs.'><head><title>Micro-entity accounts draft</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /></head><body>'.$body.'</body></html>';
 
         $relative = 'filings/'.$draft->id.'/accounts-'.$draft->snapshot_hash.'.xhtml';
         Storage::disk('local')->put($relative, $html);

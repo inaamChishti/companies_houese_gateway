@@ -18,28 +18,62 @@ class ArelleValidationService
         }
 
         $binary = config('services.arelle.binary');
-        if (! $binary) {
-            $validation = ['passed' => false, 'engine' => 'not-installed', 'errors' => ['Arelle is not configured. Install Arelle and set ARELLE_BINARY.']];
+        if (! $binary || (! str_ends_with(strtolower($binary), '.py') && ! is_file($binary))) {
+            $validation = ['passed' => false, 'engine' => 'not-installed', 'errors' => ['Arelle CLI is not installed or ARELLE_BINARY does not point to an executable.']];
         } else {
             $path = Storage::disk('local')->path($draft->ixbrl_path);
+            $hash = hash_file('sha256', $path);
+            $logRelative = 'filings/'.$draft->id.'/arelle-'.$hash.'.log';
+            $logPath = Storage::disk('local')->path($logRelative);
             try {
-                $result = Process::timeout(120)->run([$binary, '--file', $path, '--validate']);
-                $output = trim($result->output().' '.$result->errorOutput());
+                $result = Process::timeout((int) config('services.arelle.timeout', 180))->run([
+                    $binary,
+                    '--file', $path,
+                    '--validate',
+                    '--logFile', $logPath,
+                    '--logFileMode', 'w',
+                ]);
+                $log = is_file($logPath) ? file_get_contents($logPath) : '';
+                $output = trim($result->output().' '.$result->errorOutput().' '.$log);
+                $lines = preg_split('/\R/', $output) ?: [];
+                $hasErrors = collect($lines)->contains(fn ($line) => str_starts_with($line, '[')
+                    && ! str_starts_with(strtolower($line), '[info]')
+                    && ! str_contains(strtolower($line), 'warning'));
+                $passed = $result->successful() && ! $hasErrors;
                 $validation = [
-                    'passed' => $result->successful(),
+                    'passed' => $passed,
                     'engine' => 'Arelle CLI',
+                    'version' => $this->version($binary),
                     'exit_code' => $result->exitCode(),
-                    'output' => mb_substr($output, 0, 12000),
-                    'errors' => $result->successful() ? [] : ['Arelle reported validation failure; inspect the captured output.'],
+                    'output' => mb_substr($output, 0, 20000),
+                    'errors' => $passed ? [] : ['Arelle returned a non-zero exit code or reported validation errors. Inspect the captured output.'],
                     'validated_at' => now()->toISOString(),
-                    'file_sha256' => hash_file('sha256', $path),
+                    'file_sha256' => $hash,
+                    'log_path' => $logRelative,
                 ];
             } catch (\Throwable $exception) {
-                $validation = ['passed' => false, 'engine' => 'Arelle CLI', 'errors' => ['Arelle execution failed: '.mb_substr($exception->getMessage(), 0, 1000)], 'validated_at' => now()->toISOString()];
+                $validation = [
+                    'passed' => false,
+                    'engine' => 'Arelle CLI',
+                    'errors' => ['Arelle execution failed: '.mb_substr($exception->getMessage(), 0, 1000)],
+                    'validated_at' => now()->toISOString(),
+                    'file_sha256' => $hash,
+                ];
             }
         }
         $draft->forceFill(['ixbrl_validation' => $validation])->save();
 
         return $validation;
+    }
+
+    private function version(string $binary): ?string
+    {
+        try {
+            $result = Process::timeout(15)->run([$binary, '--version']);
+
+            return $result->successful() ? trim($result->output().' '.$result->errorOutput()) : null;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }
