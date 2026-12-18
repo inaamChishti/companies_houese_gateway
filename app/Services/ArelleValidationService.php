@@ -17,6 +17,21 @@ class ArelleValidationService
             return ['passed' => false, 'engine' => 'not-run', 'errors' => ['Generated iXBRL file is missing.']];
         }
 
+        $reconciliation = app(IxbrlFactsReconciliationService::class)->reconcile($draft);
+        if (! $reconciliation['passed']) {
+            $validation = [
+                'passed' => false,
+                'engine' => 'fact-reconciliation',
+                'reconciliation' => $reconciliation,
+                'errors' => ['Extracted iXBRL facts do not reconcile to the immutable approved snapshot.'],
+                'validated_at' => now()->toISOString(),
+                'file_sha256' => $reconciliation['file_sha256'] ?? null,
+            ];
+            $draft->forceFill(['ixbrl_validation' => $validation])->save();
+
+            return $validation;
+        }
+
         $binary = config('services.arelle.binary');
         if (! $binary || (! str_ends_with(strtolower($binary), '.py') && ! is_file($binary))) {
             $validation = ['passed' => false, 'engine' => 'not-installed', 'errors' => ['Arelle CLI is not installed or ARELLE_BINARY does not point to an executable.']];
@@ -61,6 +76,7 @@ class ArelleValidationService
                 ];
             }
         }
+        $validation['reconciliation'] = $reconciliation;
         $draft->forceFill(['ixbrl_validation' => $validation])->save();
 
         return $validation;

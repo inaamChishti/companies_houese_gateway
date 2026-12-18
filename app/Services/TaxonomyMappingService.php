@@ -52,8 +52,10 @@ class TaxonomyMappingService
             $qname = is_array($mapping) ? ($mapping['qname'] ?? null) : $mapping->qname;
             $namespace = is_array($mapping) ? ($mapping['namespace'] ?? null) : $mapping->namespace;
             $dimensions = is_array($mapping) ? ($mapping['dimensions'] ?? []) : ($mapping->dimensions ?? []);
+            $requiresDimension = is_array($mapping) ? (bool) ($mapping['requires_dimension'] ?? false) : (bool) ($mapping->requires_dimension ?? false);
             $context = is_array($mapping) ? ($mapping['context_type'] ?? null) : $mapping->context_type;
             $unit = is_array($mapping) ? ($mapping['unit'] ?? null) : $mapping->unit;
+            $factType = is_array($mapping) ? ($mapping['fact_type'] ?? 'numeric') : ($mapping->fact_type ?? 'numeric');
 
             if (! is_string($qname) || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $qname, $match)
                 || ! isset($concepts[$namespace.'|'.$match[1]])) {
@@ -61,7 +63,25 @@ class TaxonomyMappingService
 
                 continue;
             }
-            if (! in_array($context, ['instant', 'duration'], true) || ! in_array($unit, ['GBP', 'pure'], true)) {
+            $concept = $concepts[$namespace.'|'.$match[1]];
+            $conceptType = substr((string) ($concept['type'] ?? ''), strrpos((string) ($concept['type'] ?? ''), ':') + 1);
+            $allowedTypes = [
+                'numeric' => ['monetaryItemType', 'decimalItemType', 'integerItemType', 'nonNegativeIntegerItemType', 'positiveIntegerItemType', 'nonNegativeDecimalItemType', 'sharesItemType', 'pureItemType'],
+                'text' => ['stringItemType', 'normalizedStringItemType', 'tokenItemType'],
+                'date' => ['dateItemType'],
+                'boolean' => ['booleanItemType'],
+                'empty' => ['fixedItemType'],
+            ];
+            if (($concept['period_type'] ?? null) !== $context
+                || ! in_array($conceptType, $allowedTypes[$factType] ?? [], true)) {
+                $invalid[] = $field;
+
+                continue;
+            }
+            if (! in_array($context, ['instant', 'duration'], true)
+                || ! in_array($unit, ['GBP', 'pure'], true)
+                || ! in_array($factType, ['numeric', 'text', 'date', 'boolean', 'empty'], true)
+                || ($factType !== 'numeric' && $unit !== 'pure')) {
                 $invalid[] = $field;
 
                 continue;
@@ -72,14 +92,31 @@ class TaxonomyMappingService
             if (is_array($dimensions) && isset($dimensions['dimension'], $dimensions['member'])) {
                 $dimensions = [$dimensions];
             }
+            if ($requiresDimension && (! is_array($dimensions) || $dimensions === [])) {
+                $invalid[] = $field;
+
+                continue;
+            }
             foreach (is_array($dimensions) ? $dimensions : [] as $dimension) {
-                foreach (['dimension', 'member'] as $part) {
-                    $dimensionQName = $dimension[$part] ?? '';
-                    if (! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $dimensionQName, $dimMatch)
-                        || ! isset($concepts[($dimension['namespace'] ?? $namespace).'|'.$dimMatch[1]])) {
-                        $invalid[] = $field;
-                        break 2;
-                    }
+                $dimensionQName = $dimension['dimension'] ?? '';
+                $memberQName = $dimension['member'] ?? '';
+                $dynamicAccountsStatus = $field === 'metadata_accounts_status' && ! filled($memberQName);
+                if (! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $dimensionQName, $dimensionMatch)
+                    || (! $dynamicAccountsStatus && ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:([A-Za-z_][A-Za-z0-9_.-]*)$/', $memberQName, $memberMatch))) {
+                    $invalid[] = $field;
+                    break;
+                }
+                $dimensionNamespace = $dimension['namespace'] ?? $namespace;
+                $dimensionConcept = $concepts[$dimensionNamespace.'|'.$dimensionMatch[1]] ?? null;
+                $memberConcept = $dynamicAccountsStatus ? true : ($concepts[$dimensionNamespace.'|'.$memberMatch[1]] ?? null);
+                $allowedAccountsStatusMembersExist = $dynamicAccountsStatus
+                    && isset($concepts[$dimensionNamespace.'|AuditExempt-NoAccountantsReport'], $concepts[$dimensionNamespace.'|AuditExemptWithAccountantsReport']);
+                if (! $dimensionConcept || ! $memberConcept
+                    || ($dynamicAccountsStatus && ($dimensionQName !== 'bus:AccountsStatusDimension' || ! $allowedAccountsStatusMembersExist))
+                    || ! str_ends_with((string) ($dimensionConcept['substitution_group'] ?? ''), 'dimensionItem')
+                    || ($requiresDimension && ! in_array($dimension['context_element'] ?? null, ['segment', 'scenario'], true))) {
+                    $invalid[] = $field;
+                    break;
                 }
             }
         }
@@ -111,7 +148,11 @@ class TaxonomyMappingService
             return;
         }
         foreach ($xpath->query('/xs:schema/xs:element[@name]') ?: [] as $element) {
-            $concepts[$namespace.'|'.$element->getAttribute('name')] = true;
+            $concepts[$namespace.'|'.$element->getAttribute('name')] = [
+                'type' => $element->getAttribute('type'),
+                'period_type' => $element->getAttributeNS('http://www.xbrl.org/2003/instance', 'periodType'),
+                'substitution_group' => $element->getAttribute('substitutionGroup'),
+            ];
         }
     }
 }

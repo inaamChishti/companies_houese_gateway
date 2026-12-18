@@ -11,21 +11,43 @@ class FilingImportController extends Controller
 {
     public function index()
     {
-        $drafts = FilingDraft::where('user_id', auth()->id())->latest()->get();
+        $drafts = FilingDraft::where('user_id', auth()->id())->withCount(['submissions', 'snapshots'])->latest()->get();
 
         return view('filings.import', compact('drafts'));
     }
 
     public function template()
     {
+        // Illustrative figures only: users must replace these with verified company accounts data.
+        $sample = [
+            'called_up_share_capital_not_paid' => [0, 0],
+            'fixed_assets' => [10000, 8000],
+            'current_assets' => [25000, 20000],
+            'prepayments_accrued_income' => [500, 300],
+            'creditors_due_within_one_year' => [8000, 6000],
+            'creditors_due_after_one_year' => [5000, 4000],
+            'provisions' => [0, 0],
+            'accruals_deferred_income' => [500, 300],
+            'capital_and_reserves' => [22000, 18000],
+            'turnover' => [90000, 80000],
+            'other_income' => [0, 0],
+            'raw_materials_consumables' => [20000, 18000],
+            'staff_costs' => [40000, 35000],
+            'depreciation_writeoffs' => [3000, 2000],
+            'other_charges' => [22000, 20000],
+            'tax' => [1000, 1000],
+            'average_employees' => [2, 2],
+        ];
+
         $csv = "field,current_year,previous_year\r\n";
         foreach (AccountsCsvImportService::FIELDS as $field) {
-            $csv .= $field.",,\r\n";
+            [$current, $previous] = $sample[$field];
+            $csv .= "{$field},{$current},{$previous}\r\n";
         }
 
         return Response::make($csv, 200, [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename=companies-house-accounts-template.csv',
+            'Content-Disposition' => 'attachment; filename=companies-house-accounts-template-sample-data.csv',
             'X-Content-Type-Options' => 'nosniff',
         ]);
     }
@@ -33,12 +55,22 @@ class FilingImportController extends Controller
     public function store(Request $request, AccountsCsvImportService $importer)
     {
         $validated = $request->validate([
-            'company_number' => ['required', 'string', 'regex:/^[A-Za-z0-9]{2,8}$/'],
-            'company_name' => ['required', 'string', 'max:255'],
+            'company_number' => ['required', 'string', 'regex:/^[0-9]{8}$/'],
+            'company_name' => ['required', 'string', 'min:3', 'max:160'],
             'company_status' => ['nullable', 'string', 'max:100'],
             'period_start' => ['required', 'date'],
             'period_end' => ['required', 'date', 'after_or_equal:period_start'],
-            'accounts_csv' => ['required', 'file', 'mimes:csv,txt', 'max:2048'],
+            'accounts_csv' => ['required', 'file', 'mimes:csv,txt', 'extensions:csv', 'max:2048'],
+        ], [
+            'company_number.regex' => 'Enter an 8-digit England and Wales Companies House number, for example 01234567. Do not include spaces.',
+            'company_number.required' => 'Enter the Companies House company number.',
+            'company_name.required' => 'Enter the registered company name.',
+            'period_start.required' => 'Select the accounting period start date.',
+            'period_end.required' => 'Select the accounting period end date.',
+            'period_end.after_or_equal' => 'The accounting period end date must be on or after the start date.',
+            'accounts_csv.required' => 'Choose the completed accounts CSV file.',
+            'accounts_csv.mimes' => 'Upload a CSV file using the downloaded template.',
+            'accounts_csv.max' => 'The CSV file must not be larger than 2 MB.',
         ]);
 
         $result = $importer->parse($request->file('accounts_csv')->getRealPath());
@@ -46,6 +78,7 @@ class FilingImportController extends Controller
 
         $draft = FilingDraft::create([
             'user_id' => auth()->id(),
+            'organization_id' => auth()->user()->organization_id,
             'company_number' => strtoupper($validated['company_number']),
             'company_name' => $validated['company_name'],
             'company_status' => $validated['company_status'] ?? null,
@@ -55,7 +88,7 @@ class FilingImportController extends Controller
             'calculated_figures' => $result['calculated'],
             'validation_errors' => $errors,
             'status' => $errors ? 'import_errors' : 'draft',
-            'source_filename' => $request->file('accounts_csv')->getClientOriginalName(),
+            'source_filename' => substr(preg_replace('/[^A-Za-z0-9._-]/', '_', basename($request->file('accounts_csv')->getClientOriginalName())), 0, 120),
         ]);
 
         $message = $errors

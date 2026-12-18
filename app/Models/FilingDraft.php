@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use LogicException;
 
@@ -28,6 +29,12 @@ class FilingDraft extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (FilingDraft $draft) {
+            if (! $draft->organization_id && $draft->user_id) {
+                $draft->organization_id = User::whereKey($draft->user_id)->value('organization_id');
+            }
+        });
+
         static::updating(function (FilingDraft $draft) {
             if ($draft->getOriginal('approved_snapshot')) {
                 $protected = [
@@ -51,6 +58,16 @@ class FilingDraft extends Model
                 throw new LogicException('Approved filing drafts cannot be deleted.');
             }
         });
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
     }
 
     public function changes(): HasMany

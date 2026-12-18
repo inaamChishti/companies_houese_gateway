@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Local response-validation profile derived from the response declarations in
+    Companies House GetSubmissionStatus-v2-9.xsd. The upstream schema includes
+    unrelated legacy decimal types that PHP/libxml cannot compile. This file
+    intentionally validates the SubmissionStatus response subset used by this
+    accounts-filing application; it is not represented as the complete official XSD.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://xmlgw.companieshouse.gov.uk"
+           xmlns="http://xmlgw.companieshouse.gov.uk"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+    <xs:simpleType name="SubmissionNumberType">
+        <xs:restriction base="xs:string">
+            <xs:length value="6"/>
+            <xs:pattern value="[0-9]{6}"/>
+            <xs:whiteSpace value="collapse"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CompanyNumberString">
+        <xs:restriction base="xs:string">
+            <xs:length value="8"/>
+            <xs:pattern value="[A-Z0-9]{8}"/>
+            <xs:whiteSpace value="collapse"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="SubmissionStatus">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Status" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="SubmissionNumber" type="SubmissionNumberType"/>
+                            <xs:element name="StatusCode">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="ACCEPT"/>
+                                        <xs:enumeration value="REJECT"/>
+                                        <xs:enumeration value="PENDING"/>
+                                        <xs:enumeration value="PARKED"/>
+                                        <xs:enumeration value="INTERNAL_FAILURE"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="CompanyNumber" type="CompanyNumberString" minOccurs="0"/>
+                            <xs:element name="CustomerReference" type="xs:string" minOccurs="0"/>
+                            <xs:element name="Rejections" minOccurs="0">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Reject" minOccurs="0" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="RejectCode" type="xs:string"/>
+                                                    <xs:element name="Description">
+                                                        <xs:simpleType>
+                                                            <xs:restriction base="xs:string">
+                                                                <xs:minLength value="1"/>
+                                                                <xs:maxLength value="4000"/>
+                                                            </xs:restriction>
+                                                        </xs:simpleType>
+                                                    </xs:element>
+                                                    <xs:element name="InstanceNumber" type="xs:string" minOccurs="0"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="RejectReference" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:choice minOccurs="0">
+                                <xs:element name="IncorporationDetails" type="xs:anyType"/>
+                                <xs:element name="ChangeOfNameDetails" type="xs:anyType"/>
+                                <xs:element name="ChargeDetails" type="xs:anyType"/>
+                            </xs:choice>
+                            <xs:element name="Examiner" minOccurs="0">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Telephone" type="xs:string"/>
+                                        <xs:element name="Comment" type="xs:string" minOccurs="0"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

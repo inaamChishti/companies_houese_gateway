@@ -10,6 +10,7 @@ class TaxonomyMapping extends Model
 
     protected $casts = [
         'dimensions' => 'array',
+        'requires_dimension' => 'boolean',
         'verified_at' => 'datetime',
     ];
 
@@ -19,9 +20,14 @@ class TaxonomyMapping extends Model
             && filled($this->qname)
             && filled($this->namespace)
             && filled($this->taxonomy_version)
+            && filled($this->verified_by)
+            && filled($this->verified_at)
+            && filled($this->verification_notes)
             && in_array($this->sign_rule, ['positive', 'negative', 'as_reported'], true)
             && in_array($this->context_type, ['instant', 'duration'], true)
             && in_array($this->unit, ['GBP', 'pure'], true)
+            && in_array($this->fact_type, ['numeric', 'text', 'date', 'boolean', 'empty'], true)
+            && (! $this->requires_dimension || ! empty($this->dimensions))
             && $this->dimensionsAreValid();
     }
 
@@ -41,7 +47,9 @@ class TaxonomyMapping extends Model
         foreach ($dimensions as $dimension) {
             if (! is_array($dimension)
                 || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($dimension['dimension'] ?? ''))
-                || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($dimension['member'] ?? ''))) {
+                || ($this->field_code !== 'metadata_accounts_status' && ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($dimension['member'] ?? '')))
+                || ($this->field_code === 'metadata_accounts_status' && isset($dimension['member']) && ! in_array($dimension['member'], ['bus:AuditExempt-NoAccountantsReport', 'bus:AuditExemptWithAccountantsReport'], true))
+                || ($this->requires_dimension && ! in_array($dimension['context_element'] ?? null, ['segment', 'scenario'], true))) {
                 return false;
             }
         }

@@ -16,6 +16,19 @@ class IxbrlGenerationService
 
         $snapshot = $draft->approved_snapshot;
         $mappings = collect($snapshot['taxonomy_mappings'] ?? [])->keyBy('field_code');
+        $accountsStatusMapping = $mappings->get('metadata_accounts_status');
+        if ($accountsStatusMapping) {
+            $dimensions = $this->normaliseDimensions($accountsStatusMapping['dimensions'] ?? null);
+            $expectedMember = data_get($snapshot, 'disclosures.accountants_report_attached') === 'yes'
+                ? 'bus:AuditExemptWithAccountantsReport'
+                : 'bus:AuditExempt-NoAccountantsReport';
+            if (count($dimensions) !== 1 || ($dimensions[0]['dimension'] ?? null) !== 'bus:AccountsStatusDimension') {
+                throw new RuntimeException('The approved AccountsStatusDimension mapping is incomplete.');
+            }
+            $dimensions[0]['member'] = $expectedMember;
+            $accountsStatusMapping['dimensions'] = $dimensions;
+            $mappings->put('metadata_accounts_status', $accountsStatusMapping);
+        }
         if ($mappings->isEmpty()) {
             throw new RuntimeException('Snapshot contains no approved taxonomy mapping register.');
         }
@@ -39,7 +52,9 @@ class IxbrlGenerationService
                 || ! preg_match('/^([A-Za-z_][A-Za-z0-9_.-]*):([A-Za-z_][A-Za-z0-9_.-]*)$/', (string) ($mapping['qname'] ?? ''), $match)
                 || ! in_array($mapping['sign_rule'] ?? null, ['positive', 'negative', 'as_reported'], true)
                 || ! in_array($mapping['context_type'] ?? null, ['instant', 'duration'], true)
-                || ! in_array($mapping['unit'] ?? null, ['GBP', 'pure'], true)) {
+                || ! in_array($mapping['unit'] ?? null, ['GBP', 'pure'], true)
+                || ! in_array($mapping['fact_type'] ?? 'numeric', ['numeric', 'text', 'date', 'boolean', 'empty'], true)
+                || (! empty($mapping['requires_dimension']) && $this->normaliseDimensions($mapping['dimensions'] ?? null) === [])) {
                 throw new RuntimeException('Mapping '.$mapping['field_code'].' has not passed QName, sign, context and unit checks.');
             }
 
@@ -63,6 +78,7 @@ class IxbrlGenerationService
         $identityNumberMapping = $mappings->get('company_number');
         foreach (['company_name' => $identityNameMapping, 'company_number' => $identityNumberMapping] as $identityField => $mapping) {
             if (! $mapping || ($mapping['status'] ?? null) !== 'APPROVED'
+                || ($mapping['fact_type'] ?? 'numeric') !== 'text'
                 || ! in_array($mapping['context_type'] ?? null, ['instant', 'duration'], true)) {
                 throw new RuntimeException('Approved taxonomy mapping is required for '.$identityField.'.');
             }
@@ -80,8 +96,8 @@ class IxbrlGenerationService
 
         foreach ($values as $field => $periodValues) {
             $mapping = $mappings->get($field);
-            if (! $mapping) {
-                throw new RuntimeException('No approved taxonomy mapping exists for '.$field.'.');
+            if (! $mapping || ($mapping['fact_type'] ?? 'numeric') !== 'numeric') {
+                throw new RuntimeException('A numeric approved taxonomy mapping is required for '.$field.'.');
             }
 
             foreach (['current_year', 'previous_year'] as $period) {
@@ -105,19 +121,98 @@ class IxbrlGenerationService
             }
         }
 
+        $metadataValues = [
+            'metadata_balance_sheet_date' => [$snapshot['period']['end'], 'current_year'],
+            'metadata_approval_date' => [data_get($snapshot, 'disclosures.board_approval_date'), 'current_year'],
+            'metadata_director_signing' => ['', 'current_year'],
+            'metadata_company_dormant' => ['false', 'current_year'],
+            'metadata_period_start' => [$snapshot['period']['start'], 'current_year'],
+            'metadata_period_end' => [$snapshot['period']['end'], 'current_year'],
+            'metadata_trading_status' => ['', 'current_year'],
+            'metadata_accounts_status' => ['', 'current_year'],
+            'metadata_accounts_type' => ['', 'current_year'],
+            'metadata_accounting_standards' => ['', 'current_year'],
+        ];
+        $yearEnd = \Carbon\Carbon::parse($snapshot['period']['end'])->format('j F Y');
+        if (data_get($snapshot, 'disclosures.company_s477_confirmed') === 'yes') {
+            $metadataValues['statement_section_477'] = ['For the year ending '.$yearEnd.' the company was entitled to exemption under section 477 of the Companies Act 2006 relating to small companies.', 'current_year'];
+        }
+        if (data_get($snapshot, 'disclosures.members_s476') === 'yes') {
+            $metadataValues['statement_s476_audit'] = ['The members have not required the company to obtain an audit in accordance with section 476 of the Companies Act 2006.', 'current_year'];
+        }
+        if (data_get($snapshot, 'disclosures.directors_responsibilities') === 'yes') {
+            $metadataValues['statement_directors_responsibilities'] = ['The directors acknowledge their responsibilities for complying with the requirements of the Companies Act 2006 with respect to accounting records and the preparation of accounts.', 'current_year'];
+        }
+        if (data_get($snapshot, 'disclosures.micro_entity_provisions_confirmed') === 'yes') {
+            $metadataValues['statement_micro_entity_provisions'] = ['These accounts have been prepared in accordance with the micro-entity provisions.', 'current_year'];
+        }
+
+        foreach ($metadataValues as $field => [$value, $period]) {
+            $mapping = $mappings->get($field);
+            if (! $mapping || ($mapping['status'] ?? null) !== 'APPROVED'
+                || ! in_array($mapping['fact_type'] ?? null, ['text', 'date', 'boolean', 'empty'], true)
+                || ! in_array($mapping['context_type'] ?? null, ['instant', 'duration'], true)
+                || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($mapping['qname'] ?? ''))) {
+                throw new RuntimeException('Mandatory Companies House metadata mapping '.$field.' must be technically complete and accountant-approved before tagging.');
+            }
+            if (! is_string($value) || (($mapping['fact_type'] ?? null) !== 'empty' && trim($value) === '')
+                || (($mapping['fact_type'] ?? null) === 'empty' && $value !== '')) {
+                throw new RuntimeException('Mandatory Companies House metadata value '.$field.' is missing or invalid.');
+            }
+            if (($mapping['fact_type'] ?? null) === 'date' && ! preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $value)) {
+                throw new RuntimeException('Metadata date '.$field.' must use YYYY-MM-DD format.');
+            }
+            if (($mapping['fact_type'] ?? null) === 'boolean' && ! in_array($value, ['true', 'false'], true)) {
+                throw new RuntimeException('Metadata boolean '.$field.' must be true or false.');
+            }
+            if ($field === 'metadata_accounts_status') {
+                $dimension = $this->normaliseDimensions($mapping['dimensions'] ?? null)[0] ?? [];
+                $expectedMember = data_get($snapshot, 'disclosures.accountants_report_attached') === 'yes'
+                    ? 'bus:AuditExemptWithAccountantsReport'
+                    : 'bus:AuditExempt-NoAccountantsReport';
+                if (($dimension['dimension'] ?? null) !== 'bus:AccountsStatusDimension' || ($dimension['member'] ?? null) !== $expectedMember) {
+                    throw new RuntimeException('Accounts status dimension must match the disclosed audit-exempt / accountants-report position.');
+                }
+            }
+            if ($field === 'metadata_accounts_type') {
+                $dimension = $this->normaliseDimensions($mapping['dimensions'] ?? null)[0] ?? [];
+                if (($dimension['dimension'] ?? null) !== 'bus:AccountsTypeDimension' || ($dimension['member'] ?? null) !== 'bus:FullAccounts') {
+                    throw new RuntimeException('Initial scope requires the accountant-approved FullAccounts dimension.');
+                }
+            }
+            if ($field === 'metadata_accounting_standards') {
+                $dimension = $this->normaliseDimensions($mapping['dimensions'] ?? null)[0] ?? [];
+                if (($dimension['dimension'] ?? null) !== 'bus:AccountingStandardsDimension' || ($dimension['member'] ?? null) !== 'bus:Micro-entities') {
+                    throw new RuntimeException('Initial scope requires the accountant-approved Micro-entities / FRS 105 dimension.');
+                }
+            }
+            if ($field === 'metadata_trading_status' && $this->normaliseDimensions($mapping['dimensions'] ?? null) !== []) {
+                throw new RuntimeException('The TIS default trading-status member must not be explicitly dimensioned.');
+            }
+            $context = $this->contextId($mapping, $period);
+            $displayValue = ($mapping['fact_type'] ?? null) === 'empty' ? '' : e($value);
+            $facts .= '<p><strong>'.e(ucwords(str_replace('_', ' ', $field))).':</strong> <ix:nonNumeric name="'.e($mapping['qname']).'" contextRef="'.$context.'">'.$displayValue.'</ix:nonNumeric></p>';
+        }
+        $facts .= '<p>Signing director: '.e((string) data_get($snapshot, 'disclosures.signing_director')).'</p>';
+
         $narrativeHtml = '';
         $narrativeFields = [
-            'disclosure_off_balance_sheet' => ['off_balance_sheet', 'Off-balance-sheet arrangements'],
-            'disclosure_going_concern_restating_matters' => ['going_concern_restating_matters', 'Going concern and critical estimates'],
-            'disclosure_director_guarantees' => ['director_guarantees', 'Directors&#39; guarantees'],
+            'disclosure_off_balance_sheet' => [['off_balance_sheet'], 'Off-balance-sheet arrangements'],
+            'disclosure_going_concern_restating_matters' => [['going_concern_restating_matters'], 'Going concern and critical estimates'],
+            'disclosure_director_guarantees' => [['director_guarantees', 'director_guarantees_paid_or_incurred'], 'Directors&#39; guarantees'],
+            'disclosure_director_advances' => [['director_advances'], 'Directors&#39; advances and credits'],
+            'disclosure_commitments' => [['commitments_contingencies', 'pension_group_commitments', 'security'], 'Financial commitments, pension and related commitments, and security'],
+            'disclosure_contingencies' => [['contingencies_details'], 'Contingent liabilities'],
         ];
-        foreach ($narrativeFields as $mappingCode => [$disclosureKey, $heading]) {
+        foreach ($narrativeFields as $mappingCode => [$disclosureKeys, $heading]) {
             $mapping = $mappings->get($mappingCode);
-            $narrative = trim((string) data_get($snapshot, 'disclosures.'.$disclosureKey, ''));
+            $narrativeParts = array_map(fn ($key) => trim((string) data_get($snapshot, 'disclosures.'.$key, '')), $disclosureKeys);
+            $narrative = trim(implode(' | ', array_filter($narrativeParts, fn ($part) => $part !== '')));
             if ($narrative === '') {
                 continue;
             }
             if (! $mapping || ($mapping['status'] ?? null) !== 'APPROVED'
+                || ($mapping['fact_type'] ?? 'numeric') !== 'text'
                 || ($mapping['context_type'] ?? null) !== 'duration'
                 || ($mapping['unit'] ?? null) !== 'pure'
                 || ! preg_match('/^[A-Za-z_][A-Za-z0-9_.-]*:[A-Za-z_][A-Za-z0-9_.-]*$/', (string) ($mapping['qname'] ?? ''))) {
@@ -125,6 +220,21 @@ class IxbrlGenerationService
             }
             $context = $this->contextId($mapping, 'current_year');
             $narrativeHtml .= '<div class="disclosure"><h2>'.e($heading).'</h2><p><ix:nonNumeric name="'.e($mapping['qname']).'" contextRef="'.$context.'">'.e($narrative).'</ix:nonNumeric></p></div>';
+        }
+
+        $guaranteeMapping = $mappings->get('disclosure_director_guarantees_paid_amount');
+        if (! $guaranteeMapping || ($guaranteeMapping['status'] ?? null) !== 'APPROVED'
+            || ($guaranteeMapping['fact_type'] ?? null) !== 'numeric' || ($guaranteeMapping['context_type'] ?? null) !== 'duration'
+            || ($guaranteeMapping['unit'] ?? null) !== 'GBP' || ($guaranteeMapping['sign_rule'] ?? null) !== 'positive') {
+            throw new RuntimeException('The directors guarantee amount mapping must be technically complete and accountant-approved.');
+        }
+        foreach (['current_year' => 'director_guarantees_paid_amount', 'previous_year' => 'director_guarantees_paid_amount_previous'] as $period => $amountField) {
+            $guaranteeAmount = data_get($snapshot, 'disclosures.'.$amountField);
+            if (! is_numeric($guaranteeAmount) || (string) (int) $guaranteeAmount !== (string) $guaranteeAmount || (int) $guaranteeAmount < 0) {
+                throw new RuntimeException('Directors guarantee paid/incurred amounts must be non-negative whole GBP values for both years.');
+            }
+            $guaranteeContext = $this->contextId($guaranteeMapping, $period);
+            $facts .= '<p><strong>Amount paid or liability incurred fulfilling directors guarantees ('.e(ucwords(str_replace('_', ' ', $period))).'):</strong> <ix:nonFraction name="'.e($guaranteeMapping['qname']).'" contextRef="'.$guaranteeContext.'" unitRef="GBP" decimals="0">'.(int) $guaranteeAmount.'</ix:nonFraction></p>';
         }
 
         $header = '<ix:header><ix:references><link:schemaRef xlink:type="simple" xlink:href="'.e($schemaRef).'" /></ix:references><ix:resources>'
@@ -220,13 +330,23 @@ class IxbrlGenerationService
                     ? '<xbrli:instant>'.$dates['end'].'</xbrli:instant>'
                     : '<xbrli:startDate>'.$dates['start'].'</xbrli:startDate><xbrli:endDate>'.$dates['end'].'</xbrli:endDate>';
 
-                $dimensionsXml = '';
+                $segmentXml = '';
+                $scenarioXml = '';
                 foreach ($this->normaliseDimensions($mapping['dimensions'] ?? null) as $dimension) {
-                    $dimensionsXml .= '<xbrldi:explicitMember dimension="'.e($dimension['dimension']).'">'.e($dimension['member']).'</xbrldi:explicitMember>';
+                    $memberXml = '<xbrldi:explicitMember dimension="'.e($dimension['dimension']).'">'.e($dimension['member']).'</xbrldi:explicitMember>';
+                    $contextElement = $dimension['context_element'] ?? 'scenario';
+                    if ($contextElement === 'segment') {
+                        $segmentXml .= $memberXml;
+                    } elseif ($contextElement === 'scenario') {
+                        $scenarioXml .= $memberXml;
+                    } else {
+                        throw new RuntimeException('Unsupported XBRL dimension context element in mapping '.$mapping['field_code'].'.');
+                    }
                 }
-                $scenario = $dimensionsXml !== '' ? '<xbrli:scenario>'.$dimensionsXml.'</xbrli:scenario>' : '';
+                $entitySegment = $segmentXml !== '' ? '<xbrli:segment>'.$segmentXml.'</xbrli:segment>' : '';
+                $scenario = $scenarioXml !== '' ? '<xbrli:scenario>'.$scenarioXml.'</xbrli:scenario>' : '';
 
-                $contexts[$id] = '<xbrli:context id="'.$id.'"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier></xbrli:entity><xbrli:period>'.$periodXml.'</xbrli:period>'.$scenario.'</xbrli:context>';
+                $contexts[$id] = '<xbrli:context id="'.$id.'"><xbrli:entity><xbrli:identifier scheme="'.$scheme.'">'.$company.'</xbrli:identifier>'.$entitySegment.'</xbrli:entity><xbrli:period>'.$periodXml.'</xbrli:period>'.$scenario.'</xbrli:context>';
             }
         }
 

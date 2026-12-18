@@ -28,7 +28,34 @@ class GatewayWorkspaceTest extends TestCase
         $this->get(route('filings.template'))
             ->assertOk()
             ->assertHeader('content-type', 'text/csv; charset=UTF-8')
-            ->assertSee('field,current_year,previous_year');
+            ->assertHeader('content-disposition', 'attachment; filename=companies-house-accounts-template-sample-data.csv')
+            ->assertSee('field,current_year,previous_year')
+            ->assertSee('fixed_assets,10000,8000')
+            ->assertSee('capital_and_reserves,22000,18000');
+    }
+
+    public function test_downloaded_sample_csv_can_be_uploaded_without_header_or_line_ending_errors(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $template = $this->get(route('filings.template'))->assertOk();
+        $file = UploadedFile::fake()->createWithContent('sample-accounts.csv', $template->getContent());
+
+        $this->post(route('filings.import.store'), [
+            'company_number' => '00000006',
+            'company_name' => 'Example Trading Ltd',
+            'company_status' => 'active',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+            'accounts_csv' => $file,
+        ])->assertRedirect(route('filings.import'))
+            ->assertSessionHas('status', 'CSV imported and preliminary financial checks passed for draft #1. Accountant approval is still required.');
+
+        $draft = FilingDraft::firstOrFail();
+        $this->assertSame('draft', $draft->status);
+        $this->assertSame([], $draft->validation_errors);
+        $this->assertCount(17, $draft->imported_figures);
+        $this->assertSame(22000, $draft->calculated_figures['current_year']['net_assets']);
     }
 
     public function test_non_admin_cannot_open_gateway_settings(): void
@@ -103,6 +130,26 @@ class GatewayWorkspaceTest extends TestCase
             && $request->hasHeader('Authorization'));
     }
 
+    public function test_csv_import_shows_company_number_format_guidance_and_rejects_invalid_length(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('filings.import'))
+            ->assertOk()
+            ->assertSee('e.g. 01234567')
+            ->assertSee('Exactly 8 digits for an England and Wales private company.');
+
+        $this->from(route('filings.import'))->post(route('filings.import.store'), [
+            'company_number' => '1234567',
+            'company_name' => 'Example Trading Ltd',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+        ])->assertRedirect(route('filings.import'))
+            ->assertSessionHasErrors([
+                'company_number' => 'Enter an 8-digit England and Wales Companies House number, for example 01234567. Do not include spaces.',
+            ]);
+    }
+
     public function test_completed_developer_pack_csv_imports_and_calculates_both_years(): void
     {
         $owner = User::factory()->create();
@@ -140,6 +187,97 @@ class GatewayWorkspaceTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('filings.show', $draft))
             ->assertNotFound();
+    }
+
+    public function test_owner_can_delete_an_unapproved_filing_draft_from_the_import_page(): void
+    {
+        $owner = User::factory()->create();
+        $this->actingAs($owner);
+
+        $csv = file_get_contents(base_path('companies houses/Companies_House_Developer_Pack/03_completed_accounts.csv'));
+        $file = UploadedFile::fake()->createWithContent('completed_accounts.csv', $csv);
+
+        $this->post(route('filings.import.store'), [
+            'company_number' => '00000006',
+            'company_name' => 'Example Trading Ltd',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+            'accounts_csv' => $file,
+        ])->assertRedirect(route('filings.import'));
+
+        $draft = FilingDraft::firstOrFail();
+
+        $this->get(route('filings.import'))
+            ->assertOk()
+            ->assertSee(route('filings.destroy', $draft))
+            ->assertSee('Delete');
+
+        $this->delete(route('filings.destroy', $draft))
+            ->assertRedirect(route('filings.import'))
+            ->assertSessionHas('status', 'Filing draft #'.$draft->id.' deleted successfully.');
+
+        $this->assertDatabaseMissing('filing_drafts', ['id' => $draft->id]);
+    }
+
+    public function test_user_cannot_delete_another_users_filing_draft(): void
+    {
+        $owner = User::factory()->create();
+        $this->actingAs($owner);
+
+        $csv = file_get_contents(base_path('companies houses/Companies_House_Developer_Pack/03_completed_accounts.csv'));
+        $file = UploadedFile::fake()->createWithContent('completed_accounts.csv', $csv);
+
+        $this->post(route('filings.import.store'), [
+            'company_number' => '00000006',
+            'company_name' => 'Example Trading Ltd',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+            'accounts_csv' => $file,
+        ]);
+
+        $draft = FilingDraft::firstOrFail();
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('filings.destroy', $draft))
+            ->assertNotFound();
+
+        $this->assertDatabaseHas('filing_drafts', ['id' => $draft->id]);
+    }
+
+    public function test_csv_import_rejects_formula_injection_in_financial_values(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $csv = file_get_contents(base_path('companies houses/Companies_House_Developer_Pack/03_completed_accounts.csv'));
+        $csv = str_replace('turnover,90000,80000', 'turnover,=1+1,80000', $csv);
+        $file = UploadedFile::fake()->createWithContent('formula.csv', $csv);
+
+        $this->post(route('filings.import.store'), [
+            'company_number' => '00000006',
+            'company_name' => 'Example Trading Ltd',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+            'accounts_csv' => $file,
+        ])->assertRedirect(route('filings.import'));
+
+        $draft = FilingDraft::firstOrFail();
+        $this->assertSame('import_errors', $draft->status);
+        $this->assertStringContainsString('without commas, currency symbols, decimals or formulas', implode(' ', $draft->validation_errors));
+    }
+
+    public function test_csv_import_rejects_files_larger_than_two_megabytes(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $file = UploadedFile::fake()->create('too-large.csv', 2049, 'text/csv');
+
+        $this->post(route('filings.import.store'), [
+            'company_number' => '00000006',
+            'company_name' => 'Example Trading Ltd',
+            'period_start' => '2025-12-01',
+            'period_end' => '2026-11-30',
+            'accounts_csv' => $file,
+        ])->assertSessionHasErrors('accounts_csv');
+
+        $this->assertDatabaseCount('filing_drafts', 0);
     }
 
     public function test_csv_import_rejects_a_balance_sheet_mismatch(): void

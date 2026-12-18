@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FilingDraft;
 use App\Models\FilingDraftChange;
+use App\Models\FilingSubmission;
 use App\Services\AccountsCsvImportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +13,96 @@ class FilingDraftController extends Controller
 {
     private function authorizeDraft(FilingDraft $draft): void
     {
+        $sameOrganizationAccountant = auth()->user()->is_accountant
+            && $draft->organization_id !== null
+            && $draft->organization_id === auth()->user()->organization_id;
+        abort_unless($draft->user_id === auth()->id() || auth()->user()->is_admin || $sameOrganizationAccountant, 404);
+    }
+
+    private function authorizeDraftMutation(FilingDraft $draft): void
+    {
         abort_unless($draft->user_id === auth()->id() || auth()->user()->is_admin, 404);
+    }
+
+    public function approvalQueue()
+    {
+        abort_unless(auth()->user()->is_accountant || auth()->user()->is_admin, 403);
+
+        $drafts = FilingDraft::query()
+            ->when(! auth()->user()->is_admin, fn ($query) => $query->where('organization_id', auth()->user()->organization_id))
+            ->whereNotNull('disclosures')
+            ->whereNull('approved_snapshot')
+            ->where(function ($query) {
+                $query->whereNull('accountant_review_status')->orWhere('accountant_review_status', 'pending');
+            })
+            ->with('user')
+            ->latest()
+            ->get();
+
+        return view('filings.approval-queue', compact('drafts'));
+    }
+
+    public function createCorrection(FilingDraft $filingDraft, FilingSubmission $submission)
+    {
+        abort_unless($filingDraft->user_id === auth()->id() || auth()->user()->is_admin, 404);
+        abort_unless($submission->filing_draft_id === $filingDraft->id && $submission->status === 'rejected', 404);
+
+        $correction = DB::transaction(function () use ($filingDraft, $submission) {
+            $original = FilingDraft::whereKey($filingDraft->id)->lockForUpdate()->firstOrFail();
+
+            return FilingDraft::create([
+                'user_id' => $original->user_id,
+                'organization_id' => $original->organization_id,
+                'correction_of_draft_id' => $original->id,
+                'correction_of_submission_id' => $submission->id,
+                'company_number' => $original->company_number,
+                'company_name' => $original->company_name,
+                'company_status' => $original->company_status,
+                'period_start' => $original->period_start?->toDateString(),
+                'period_end' => $original->period_end?->toDateString(),
+                'imported_figures' => $original->imported_figures,
+                'calculated_figures' => $original->calculated_figures,
+                'validation_errors' => $original->validation_errors,
+                'disclosures' => $original->disclosures,
+                'source_filename' => $original->source_filename,
+                'accountant_review_status' => 'pending',
+                'accountant_review_notes' => null,
+                'accountant_reviewed_by' => null,
+                'accountant_reviewed_at' => null,
+                'director_name' => $original->director_name,
+                'director_approval_date' => $original->director_approval_date?->toDateString(),
+                'director_approved_at' => null,
+                'director_approved_by' => null,
+                'status' => 'draft',
+            ]);
+        });
+
+        FilingDraftChange::create([
+            'filing_draft_id' => $correction->id,
+            'user_id' => auth()->id(),
+            'action' => 'created_from_rejected_submission',
+            'before_data' => ['source_draft_id' => $filingDraft->id, 'rejected_submission_id' => $submission->id],
+            'after_data' => ['correction_draft_id' => $correction->id, 'accountant_review_status' => 'pending'],
+        ]);
+
+        return redirect()->route('filings.show', $correction)
+            ->with('status', 'Correction draft #'.$correction->id.' created from rejected submission. Previous approvals and generated filing artifacts were not copied; review and approve this new version.');
+    }
+
+    public function destroy(FilingDraft $filingDraft)
+    {
+        $this->authorizeDraftMutation($filingDraft);
+
+        abort_if(
+            $filingDraft->approved_snapshot || $filingDraft->snapshots()->exists() || $filingDraft->submissions()->exists(),
+            409,
+            'This draft cannot be deleted because it has an approved snapshot or submission history.'
+        );
+
+        $draftId = $filingDraft->id;
+        $filingDraft->delete();
+
+        return redirect()->route('filings.import')->with('status', 'Filing draft #'.$draftId.' deleted successfully.');
     }
 
     public function show(FilingDraft $filingDraft)
@@ -32,7 +122,7 @@ class FilingDraftController extends Controller
 
     public function edit(FilingDraft $filingDraft)
     {
-        $this->authorizeDraft($filingDraft);
+        $this->authorizeDraftMutation($filingDraft);
         abort_if($filingDraft->approved_snapshot, 409, 'Approved snapshots are immutable. Create a new draft to make changes.');
 
         return view('filings.edit', ['draft' => $filingDraft, 'fields' => AccountsCsvImportService::FIELDS]);
@@ -40,11 +130,11 @@ class FilingDraftController extends Controller
 
     public function update(Request $request, FilingDraft $filingDraft, AccountsCsvImportService $importer)
     {
-        $this->authorizeDraft($filingDraft);
+        $this->authorizeDraftMutation($filingDraft);
         abort_if($filingDraft->approved_snapshot, 409, 'Approved snapshots are immutable. Create a new draft to make changes.');
 
         $validated = $request->validate([
-            'company_name' => ['required', 'string', 'max:255'],
+            'company_name' => ['required', 'string', 'min:3', 'max:160'],
             'company_status' => ['nullable', 'string', 'max:100'],
             'period_start' => ['required', 'date'],
             'period_end' => ['required', 'date', 'after_or_equal:period_start'],

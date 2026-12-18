@@ -26,6 +26,14 @@ class AccountsCsvImportService
 
     public function parse(string $path): array
     {
+        if (! is_file($path) || ! is_readable($path)) {
+            return ['figures' => [], 'calculated' => [], 'errors' => ['Unable to read the uploaded CSV.']];
+        }
+        $size = filesize($path);
+        if ($size === false || $size === 0 || $size > 2 * 1024 * 1024) {
+            return ['figures' => [], 'calculated' => [], 'errors' => ['CSV file must be non-empty and no larger than 2 MB.']];
+        }
+
         $handle = fopen($path, 'r');
         if ($handle === false) {
             return ['figures' => [], 'calculated' => [], 'errors' => ['Unable to read the uploaded CSV.']];
@@ -46,8 +54,12 @@ class AccountsCsvImportService
         $errors = [];
         $line = 1;
 
-        while (($row = fgetcsv($handle)) !== false) {
+        while (($row = fgetcsv($handle, 0, ',', '"', '')) !== false) {
             $line++;
+            if ($line > count(self::FIELDS) + 1) {
+                $errors[] = 'CSV contains more rows than the 17 supported account fields.';
+                break;
+            }
             if ($row === [null] || $row === []) {
                 continue;
             }

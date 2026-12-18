@@ -25,7 +25,6 @@
             <button type="submit" class="sign-in-button">Sign in <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </form>
         <div class="auth-security"><span><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Your connection is protected with secure authentication.</div>
-        <div class="auth-register-prompt">New to the workspace? <a href="{{ route('register') }}">Create an account</a></div>
         <div class="auth-copyright">© {{ date('Y') }} Companies House Gateway. All rights reserved.</div>
     </div></section>
 </div>

@@ -17,6 +17,22 @@
     <span class="readiness-status">SETUP REQUIRED</span>
 </div>
 
+<div class="workflow-grid" style="margin-top:18px">
+    <article class="workflow-card"><span class="section-kicker">YOUR WORKSPACE</span><h3>{{ $totalDrafts }}</h3><p>Filing drafts created by your account.</p></article>
+    <article class="workflow-card"><span class="section-kicker">REJECTED FILINGS</span><h3>{{ $rejectedCount }}</h3><p>Submissions requiring correction and a new filing version.</p></article>
+    <article class="workflow-card"><span class="section-kicker">UNKNOWN OUTCOMES</span><h3>{{ $unknownCount }}</h3><p>Must be reconciled before a new submission is prepared.</p></article>
+    <article class="workflow-card"><span class="section-kicker">UPCOMING ESTIMATES</span><h3>{{ $upcomingDeadlines->count() }}</h3><p>Drafts with an estimated subsequent-accounts deadline in the next 120 days.</p></article>
+</div>
+
+@if($upcomingDeadlines->isNotEmpty())
+<section class="content-card" style="margin-top:18px">
+    <div class="card-heading"><div><span class="section-kicker">DEADLINE WATCH</span><h2>Upcoming estimated deadlines</h2><p>Estimates use nine months after the period end for subsequent private-company accounts. First accounts and extensions need separate confirmation.</p></div></div>
+    @foreach($upcomingDeadlines as $item)
+        <div class="scope-included"><span>!</span><div><strong>Draft #{{ $item['draft']->id }} — {{ $item['draft']->company_name }}</strong><small>Estimated deadline: {{ $item['due_date']->format('d M Y') }} ({{ $item['days_remaining'] }} days remaining)</small></div><a class="workflow-action" href="{{ route('filings.show',$item['draft']) }}">Open draft →</a></div>
+    @endforeach
+</section>
+@endif
+
 <div class="workflow-heading">
     <div><span class="section-kicker">YOUR FILING JOURNEY</span><h2>Accounts filing workflow</h2><p>Follow each stage in order. A filing cannot be submitted until it has passed validation and received authorised approval.</p></div>
 </div>
@@ -40,28 +56,28 @@
         <div class="workflow-card-top"><span class="workflow-number">03</span><span class="workflow-step-state">CHECK INPUT</span></div>
         <div class="workflow-icon icon-check"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6"/></svg></div>
         <h3>Validate and review</h3>
-        <p>Current checks cover CSV structure and decimal formats only. Full statutory, accounting identity and taxonomy validation is still pending.</p>
+        <p>CSV structure, required fields, whole-pound values and preliminary balance-sheet calculations are checked. Statutory and taxonomy validation still require approved mappings and accountant review.</p>
         <a class="workflow-action" href="{{ route('filings.import') }}#drafts">Review imported drafts <span>→</span></a>
     </article>
     <article class="workflow-card" id="approval">
         <div class="workflow-card-top"><span class="workflow-number">04</span><span class="workflow-step-state">AUTHORISATION</span></div>
         <div class="workflow-icon icon-approval"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h10v4H7zM5 7h14v14H5zM9 14l2 2 4-4"/></svg></div>
         <h3>Approve accounts</h3>
-        <p>Approval is locked until the official accounts preview, required declarations and authorised approval record are implemented.</p>
+        <p>Complete statutory disclosures, independent accountant review and director confirmation before creating an immutable filing snapshot.</p>
         <span class="workflow-action">Approval record <span>→</span></span>
     </article>
     <article class="workflow-card" id="submission">
         <div class="workflow-card-top"><span class="workflow-number">05</span><span class="workflow-step-state">GATEWAY</span></div>
         <div class="workflow-icon icon-send"><svg viewBox="0 0 24 24" fill="none"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></div>
         <h3>Submit to Companies House</h3>
-        <p>Submission is disabled until the official accounts TIS, iXBRL taxonomy, gateway schemas and approved test credentials are integrated.</p>
+        <p>Local package preparation and simulated submission are available. External Companies House transmission remains disabled pending approved configuration and explicit authorisation.</p>
         <span class="workflow-action">Gateway submission <span>→</span></span>
     </article>
     <article class="workflow-card" id="tracking">
         <div class="workflow-card-top"><span class="workflow-number">06</span><span class="workflow-step-state">TRACK RESULT</span></div>
         <div class="workflow-icon icon-track"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5M4 4v4.5h4.5M12 7v5l3 2"/></svg></div>
         <h3>Track filing status</h3>
-        <p>Gateway status polling is not connected yet. Once implemented, final acceptance—not the initial acknowledgement—will determine filed status.</p>
+        <p>Mock status polling and a guarded test-status workflow are implemented. Only a confirmed final ACCEPT response can mark a submission as accepted; this has not been verified against Companies House.</p>
         <a class="workflow-action" href="{{ route('filings.import') }}#drafts">View filing drafts <span>→</span></a>
     </article>
 </div>
