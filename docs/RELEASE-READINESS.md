@@ -120,3 +120,31 @@ Assessment basis: local source, configured FRC 2026 taxonomy package, supplied D
 - [x] PHP syntax checks passed for modified PHP files and backup script.
 - [x] Route list enumerated 57 routes; protected filing routes are grouped under authentication middleware.
 - [x] Accountant review instructions documented in `docs/ACCOUNTANT-APPROVAL-CHECKLIST.md`; this does not substitute for accountant sign-off.
+
+## Developer execution close-out (18 December 2026)
+
+The following developer-owned local tasks have been re-run or verified after the security and workflow changes. These checks use local synthetic fixtures and do not represent accountant approval or Companies House acceptance.
+
+- [x] Full PHP 8.1 / Laravel 10 regression suite: 96 tests passed, 405 assertions (including Arelle CLI validation, iXBRL snapshot reconciliation, mocked gateway acknowledgement/status polling, rejection and timeout paths).
+- [x] FRC-2026 candidate taxonomy structural scan: 44/44 records checked; 8,030 concepts indexed; no invalid fields or scan errors. This is structural validation only; it does not grant approval or establish accounting suitability.
+- [x] Per-filing AccountsStatusDimension branch is covered by regression tests for both accountants-report disclosure values.
+- [x] Frontend production build: `npm run build` passed.
+- [x] Blade view cache compiled successfully.
+- [x] Laravel Pint check: 140 files passed.
+- [x] Local HTTP smoke: `/login` returned 200 and unauthenticated `/dashboard` returned 302.
+- [x] Route inventory: 54 application route rows.
+- [x] Local encrypted backup and isolated restore drill recorded above: 14 database tables and 635 storage files verified; live database/storage were not overwritten.
+- [x] Companies House test and live transmission remain disabled; no external submission or status poll was made.
+
+### Remaining items not assigned to developer execution
+
+- Accountant must log in and personally approve applicable taxonomy mappings and FRS 105 disclosures. Current approval count remains 0/44.
+- Admin/business owner must complete the interactive administration, operational and production sign-offs, and arrange portable/off-device backup-secret escrow and off-site backup custody.
+- Independent third-party security review remains an external professional task.
+
+### Developer limitation still open
+
+- Browser-driven end-to-end journey was not executed: the connected browser extension did not provide an originating browser context, and no Playwright/Selenium automation package is installed in this project. Server-side feature coverage and HTTP smoke checks passed, but they are not represented as browser E2E.
+- Composer audit still reports 38 advisories. PHP 8.1 / Laravel 10 remain unchanged as instructed; this baseline is not cleared for public production deployment.
+
+**Decision remains: local developer verification is complete for the checks listed above, but production release is blocked by the outstanding accountant, owner, independent security and dependency-support gates.**

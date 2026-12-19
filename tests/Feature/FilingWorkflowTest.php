@@ -161,6 +161,29 @@ class FilingWorkflowTest extends TestCase
         $this->assertTrue($mapping->fresh()->isUsable());
     }
 
+    public function test_assigned_accountant_can_save_pending_taxonomy_verification_notes_without_approving(): void
+    {
+        $mapping = TaxonomyMapping::firstOrFail();
+        $accountant = User::factory()->create(['is_accountant' => true]);
+
+        $this->actingAs($accountant)
+            ->put(route('admin.taxonomy-mappings.update', $mapping), [
+                'qname' => $mapping->qname,
+                'namespace' => $mapping->namespace,
+                'taxonomy_version' => $mapping->taxonomy_version,
+                'sign_rule' => $mapping->sign_rule,
+                'dimensions' => $mapping->dimensions ? json_encode($mapping->dimensions) : '',
+                'verification_notes' => 'Checked taxonomy concept and dimensions; formal approval is still pending.',
+                'status' => 'PENDING',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('status', 'Taxonomy mapping saved.');
+
+        $this->assertSame('PENDING', $mapping->fresh()->status);
+        $this->assertNull($mapping->fresh()->verified_by);
+        $this->assertNull($mapping->fresh()->verified_at);
+        $this->assertSame('Checked taxonomy concept and dimensions; formal approval is still pending.', $mapping->fresh()->verification_notes);
+    }
     public function test_taxonomy_mapping_cannot_be_approved_without_accountant_verification_notes(): void
     {
         $mapping = TaxonomyMapping::firstOrFail();

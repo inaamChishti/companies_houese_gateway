@@ -84,8 +84,8 @@ class FilingWorkflowController extends Controller
             'director_advances' => ['required', 'string', 'max:5000'],
             'director_guarantees' => ['required', 'string', 'max:5000'],
             'director_guarantees_paid_or_incurred' => ['required', 'string', 'max:5000'],
-            'director_guarantees_paid_amount' => ['required', 'regex:/^\\d{1,12}$/'],
-            'director_guarantees_paid_amount_previous' => ['required', 'regex:/^\\d{1,12}$/'],
+            'director_guarantees_paid_amount' => ['required', 'integer','min:0','max:999999999999'],
+            'director_guarantees_paid_amount_previous' => ['required', 'integer','min:0','max:999999999999'],
             'commitments_contingencies' => ['required', 'string', 'max:5000'],
             'contingencies_details' => ['required', 'string', 'max:5000'],
             'pension_group_commitments' => ['required', 'string', 'max:5000'],
@@ -278,8 +278,10 @@ class FilingWorkflowController extends Controller
         ]);
         if ($data['status'] === 'APPROVED') {
             $this->accountantOnly();
-        } else {
+        } elseif ($data['status'] === 'REJECTED') {
             $this->adminOnly();
+        } else {
+            abort_unless(auth()->user()->is_admin || auth()->user()->is_accountant, 403);
         }
         $dimensions = null;
         if (filled($data['dimensions'] ?? null)) {
@@ -317,7 +319,7 @@ class FilingWorkflowController extends Controller
             'taxonomy_version' => $data['taxonomy_version'], 'sign_rule' => $data['sign_rule'] ?? null, 'status' => $data['status'],
             'verified_by' => $data['status'] === 'APPROVED' ? auth()->user()->email : null,
             'verified_at' => $data['status'] === 'APPROVED' ? now() : null,
-            'verification_notes' => $data['status'] === 'APPROVED' ? trim($data['verification_notes']) : null,
+            'verification_notes' => in_array($data['status'], ['PENDING', 'APPROVED'], true) ? (filled($data['verification_notes'] ?? null) ? trim($data['verification_notes']) : null) : null,
         ])->save();
 
         return back()->with('status', 'Taxonomy mapping saved.');
